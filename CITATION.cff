@@ -6,6 +6,6 @@ authors:
   - family-names: "Chanes Espigares"
     given-names: "Antonio"
 license: CC-BY-NC-SA-4.0
-url: "https://achanesespigares.github.io/lean-acinstitut/"
+url: "https://lean.antonychanes.com/"
 repository-code: "https://github.com/achanesespigares/lean-acinstitut"
 keywords: ["Lean 4", "Lean", "Mathlib", "demostración", "matemáticas", "lógica", "educación", "visualización de código", "Jupyter Book"]
