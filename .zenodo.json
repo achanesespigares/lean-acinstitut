@@ -6,5 +6,5 @@
   "license": "cc-by-nc-sa-4.0",
   "language": "spa",
   "keywords": ["Lean 4", "Lean", "Mathlib", "demostración", "matemáticas", "lógica", "educación", "visualización de código", "Jupyter Book"],
-  "related_identifiers": [{ "identifier": "https://achanesespigares.github.io/lean-acinstitut/", "relation": "isDocumentedBy", "resource_type": "publication-book" }]
+  "related_identifiers": [{ "identifier": "https://lean.antonychanes.com/", "relation": "isDocumentedBy", "resource_type": "publication-book" }]
 }
