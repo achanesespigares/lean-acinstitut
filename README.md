@@ -64,4 +64,4 @@ npx myst start                           # vista previa en el navegador
 
 ## Licencia
 
-Texto y código del libro: CC BY-NC-SA 4.0. © Antonio Chanes Espigares · AC Institut.
+Licencia: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es). Además, los programas y las demostraciones de ejemplo del libro y del laboratorio pueden copiarse, modificarse y compartirse libremente para aprender o enseñar. © Antonio Chanes Espigares · AC Institut.

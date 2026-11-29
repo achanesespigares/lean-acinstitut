@@ -3,7 +3,7 @@
   "upload_type": "lesson",
   "description": "Libro interactivo para aprender a demostrar con Lean 4 y Mathlib viendo el panel de metas después de cada táctica, sacado de Lean de verdad. Dos rutas en cada capítulo (base y a fondo) y la misma idea en Lean, Rocq e Isabelle. AC Institut.",
   "creators": [{ "name": "Chanes Espigares, Antonio" }],
-  "license": "cc-by-nc-sa-4.0",
+  "license": "cc-by-nc-nd-4.0",
   "language": "spa",
   "keywords": ["Lean 4", "Lean", "Mathlib", "demostración", "matemáticas", "lógica", "educación", "visualización de código", "Jupyter Book"],
   "related_identifiers": [{ "identifier": "https://lean.antonychanes.com/", "relation": "isDocumentedBy", "resource_type": "publication-book" }]

@@ -36,3 +36,7 @@ El libro acaba de empezar. Ya puedes leer [Cómo leer este libro](capitulos/00-c
 | Proyectos | **[Demostrar que el fabricante de ejercicios funciona](capitulos/26-fabricante.md)** · **[RSA demostrado](capitulos/27-rsa.md)** |
 
 Los dos proyectos cierran lo que el libro de SageMath dejó abierto. Allí, un fabricante de ejercicios comprobaba con ejemplos que el discriminante siempre salía un cuadrado, y RSA descifraba bien todos los mensajes que se probaban. Aquí se demuestra que tiene que ser así, siempre.
+
+:::{note} Licencia
+Texto, diagramas, diseño y laboratorio: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) © Antonio Chanes Espigares. Además, los programas y las demostraciones de ejemplo del libro y del laboratorio pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.
+:::
