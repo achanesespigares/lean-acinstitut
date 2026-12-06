@@ -24,16 +24,16 @@ Elige aquí tu ruta. La elección se recuerda en todo el libro, y puedes cambiar
 
 ## Lo que hay ahora
 
-El libro acaba de empezar. Ya puedes leer [Cómo leer este libro](capitulos/00-como-leer.md), con la primera demostración visualizada, y los primeros capítulos, desde [Lean como calculadora](capitulos/01-calculadora.md). El plan completo (en negrita, lo que ya está escrito):
+El libro está completo: cinco partes y dos proyectos. Empieza por [Cómo leer este libro](capitulos/00-como-leer.md), con la primera demostración visualizada, y sigue con [Lean como calculadora](capitulos/01-calculadora.md). El plan completo:
 
 | Parte | Capítulos |
 |---|---|
-| I · Primeros pasos | **[Lean como calculadora](capitulos/01-calculadora.md)** · **[Funciones y definiciones](capitulos/02-funciones.md)** · **[Proposiciones y pruebas](capitulos/03-proposiciones.md)** · **[El panel de metas](capitulos/04-panel.md)** · **[Reescribir: `rw` y `simp`](capitulos/05-reescribir.md)** |
-| II · Lógica | **[Implicación y conjunción](capitulos/06-implicacion.md)** · **[Disyunción y casos](capitulos/07-disyuncion.md)** · **[Negación y absurdo](capitulos/08-negacion.md)** · **[Para todo y existe](capitulos/09-cuantificadores.md)** · **[Igualdad y `calc`](capitulos/10-calc.md)** |
-| III · Inducción y números | **[Inducción](capitulos/11-induccion.md)** · **[Divisibilidad y primos](capitulos/12-divisibilidad.md)** · **[Desigualdades](capitulos/13-desigualdades.md)** · **[Álgebra con `ring`](capitulos/14-ring.md)** · **[Congruencias y Fermat](capitulos/15-congruencias.md)** |
-| IV · Matemáticas con Mathlib | **[Conjuntos](capitulos/16-conjuntos.md)** · **[Funciones: inyectiva y sobreyectiva](capitulos/17-inyectivas.md)** · **[Sucesiones y límites](capitulos/18-sucesiones.md)** · **[Continuidad y derivadas](capitulos/19-continuidad.md)** · **[Buscar en Mathlib](capitulos/20-buscar.md)** |
-| V · Lean por dentro | **[Proposiciones como tipos](capitulos/21-prop-tipos.md)** · **[Tipos dependientes y universos](capitulos/22-universos.md)** · **[Qué hacen `simp`, `omega` y `decide`](capitulos/23-automaticas.md)** · **[El núcleo y los axiomas](capitulos/24-nucleo.md)** · **[Tus propias tácticas](capitulos/25-tacticas.md)** |
-| Proyectos | **[Demostrar que el fabricante de ejercicios funciona](capitulos/26-fabricante.md)** · **[RSA demostrado](capitulos/27-rsa.md)** |
+| I · Primeros pasos | [Lean como calculadora](capitulos/01-calculadora.md) · [Funciones y definiciones](capitulos/02-funciones.md) · [Proposiciones y pruebas](capitulos/03-proposiciones.md) · [El panel de metas](capitulos/04-panel.md) · [Reescribir: `rw` y `simp`](capitulos/05-reescribir.md) |
+| II · Lógica | [Implicación y conjunción](capitulos/06-implicacion.md) · [Disyunción y casos](capitulos/07-disyuncion.md) · [Negación y absurdo](capitulos/08-negacion.md) · [Para todo y existe](capitulos/09-cuantificadores.md) · [Igualdad y `calc`](capitulos/10-calc.md) |
+| III · Inducción y números | [Inducción](capitulos/11-induccion.md) · [Divisibilidad y primos](capitulos/12-divisibilidad.md) · [Desigualdades](capitulos/13-desigualdades.md) · [Álgebra con `ring`](capitulos/14-ring.md) · [Congruencias y Fermat](capitulos/15-congruencias.md) |
+| IV · Matemáticas con Mathlib | [Conjuntos](capitulos/16-conjuntos.md) · [Funciones: inyectiva y sobreyectiva](capitulos/17-inyectivas.md) · [Sucesiones y límites](capitulos/18-sucesiones.md) · [Continuidad y derivadas](capitulos/19-continuidad.md) · [Buscar en Mathlib](capitulos/20-buscar.md) |
+| V · Lean por dentro | [Proposiciones como tipos](capitulos/21-prop-tipos.md) · [Tipos dependientes y universos](capitulos/22-universos.md) · [Qué hacen `simp`, `omega` y `decide`](capitulos/23-automaticas.md) · [El núcleo y los axiomas](capitulos/24-nucleo.md) · [Tus propias tácticas](capitulos/25-tacticas.md) |
+| Proyectos | [Demostrar que el fabricante de ejercicios funciona](capitulos/26-fabricante.md) · [RSA demostrado](capitulos/27-rsa.md) |
 
 Los dos proyectos cierran lo que el libro de SageMath dejó abierto. Allí, un fabricante de ejercicios comprobaba con ejemplos que el discriminante siempre salía un cuadrado, y RSA descifraba bien todos los mensajes que se probaban. Aquí se demuestra que tiene que ser así, siempre.
 
