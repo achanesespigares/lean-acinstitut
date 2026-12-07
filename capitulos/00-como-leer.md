@@ -75,6 +75,10 @@ En este ejemplo, `obtain` saca de la hipótesis el número *k* con *n* = *k* + *
 
 Lean no se fía de nadie: si en lugar de 2*k*² hubieras propuesto 3*k*², `ring` habría fallado, y Lean marcaría el error en esa línea.
 
+## El laboratorio
+
+En el [laboratorio](laboratorio.md) tienes las demostraciones del libro reunidas en un mismo sitio. Las recorres táctica a táctica, con lo que cambia en el panel marcado en cada paso, y desde allí las abres en el editor de Lean para escribir las tuyas.
+
 ## La misma idea en tres lenguajes
 
 Lean no es el único demostrador. En algunos capítulos hay un recuadro con la misma demostración escrita en **Lean**, en **Rocq** (antes llamado Coq) y en **Isabelle**. Sirve para ver qué es propio de Lean y qué es común a todos.

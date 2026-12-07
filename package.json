@@ -4,6 +4,7 @@
   "description": "Mirar y ver · Lean 4 · cómo piensa tu código · AC Institut (Jupyter Book 2 / MyST)",
   "scripts": {
     "trazas": "python3 herramientas/trazar.py capitulos/*.md",
+    "laboratorio": "node herramientas/laboratorio.mjs",
     "build": "myst build --html",
     "start": "myst start"
   },
