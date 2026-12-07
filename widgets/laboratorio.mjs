@@ -23,7 +23,17 @@ const ESTILOS = `
 /* índice de ejemplos */
 .lb-indice{ border-right:1px solid var(--fila); padding-right:14px; min-width:0; }
 .lb-sel{ display:none; width:100%; font:600 15px var(--titulo); padding:10px; border:1px solid var(--tinta); border-radius:8px; background:#fff; color:var(--tinta); }
-.lb-lista h3{ font:700 11.5px/1.3 var(--titulo); letter-spacing:.06em; text-transform:uppercase; color:var(--banda); margin:4px 0 8px; }
+.lb-lista{ max-height:calc(100vh - 140px); overflow-y:auto; position:sticky; top:84px; padding-right:2px; }
+.lb-lista h3{ font:700 11px/1.3 var(--titulo); letter-spacing:.06em; text-transform:uppercase; color:var(--banda); margin:14px 0 4px; }
+.lb-lista h3:first-child{ margin-top:2px; }
+.lb-lista details{ margin:0 0 2px; }
+.lb-lista summary{ cursor:pointer; list-style:none; padding:7px 6px; border-radius:6px; font:600 13.5px/1.3 var(--titulo); color:var(--tinta); display:flex; gap:6px; }
+.lb-lista summary::-webkit-details-marker{ display:none; }
+.lb-lista summary::before{ content:"▸"; color:var(--acento); flex:none; transition:transform .15s; }
+.lb-lista details[open] > summary::before{ transform:rotate(90deg); }
+.lb-lista summary:hover{ background:var(--fondo); }
+.lb-lista summary .n{ color:var(--banda); font-weight:500; flex:none; }
+.lb-lista details > a{ margin-left:14px; }
 .lb-lista a{ display:block; padding:8px 9px; border-radius:6px; color:var(--tinta); text-decoration:none; font-size:14px; line-height:1.35; border-left:3px solid transparent; margin-bottom:2px; }
 .lb-lista a:hover{ background:var(--fondo); }
 .lb-lista a[aria-current]{ background:var(--suave); border-left-color:var(--acento); font-weight:700; }
@@ -251,9 +261,14 @@ function laboratorio(el, I) {
   const enlace = ruta => new URL("../" + ruta, import.meta.url).href;
 
   // índice: lista (ordenador) y desplegable (móvil)
-  q(".lb-lista").innerHTML = I.capitulos.map(c => "<h3>" + esc(c.titulo) + "</h3>" + c.ejemplos.map(e =>
-    '<a href="#' + esc(e.id) + '" data-id="' + esc(e.id) + '">' + esc(e.config.titulo || e.id) + (e.afondo ? '<span class="lb-af">A fondo</span>' : "") + "</a>").join("")).join("");
-  q(".lb-sel").innerHTML = I.capitulos.map(c => '<optgroup label="' + esc(c.titulo) + '">' + c.ejemplos.map(e =>
+  let parteAnt = null;
+  q(".lb-lista").innerHTML = I.capitulos.map(c => {
+    const cab = c.parte && c.parte !== parteAnt ? "<h3>" + esc(c.parte) + "</h3>" : "";
+    parteAnt = c.parte;
+    return cab + '<details data-cap="' + esc(c.nombre) + '"><summary>' + (c.numero ? '<span class="n">' + c.numero + "</span>" : "") + "<span>" + esc(c.titulo) + "</span></summary>" + c.ejemplos.map(e =>
+      '<a href="#' + esc(e.id) + '" data-id="' + esc(e.id) + '">' + esc(e.config.titulo || e.id) + (e.afondo ? '<span class="lb-af">A fondo</span>' : "") + "</a>").join("") + "</details>";
+  }).join("");
+  q(".lb-sel").innerHTML = I.capitulos.map(c => '<optgroup label="' + (c.numero ? c.numero + " · " : "") + esc(c.titulo) + '">' + c.ejemplos.map(e =>
     '<option value="' + esc(e.id) + '">' + esc(e.config.titulo || e.id) + (e.afondo ? " · A fondo" : "") + "</option>").join("") + "</optgroup>").join("");
   if (I.editor && I.editor.coincide === false) {
     q(".lb-aviso").hidden = false;
@@ -271,6 +286,10 @@ function laboratorio(el, I) {
     const e = EJ.find(x => x.id === id) || EJ[0];
     para(); E = e; k = 0; oculto = false;
     qa(".lb-lista a").forEach(a => a.dataset.id === e.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    qa(".lb-lista details").forEach(d => { if (d.dataset.cap === e.cap.nombre) d.open = true; });
+    const actual = q('.lb-lista a[aria-current]'), lista = q(".lb-lista");
+    if (actual && lista.clientHeight && (actual.offsetTop < lista.scrollTop || actual.offsetTop > lista.scrollTop + lista.clientHeight - 40))
+      lista.scrollTop = actual.offsetTop - lista.clientHeight / 3;
     q(".lb-sel").value = e.id;
     if (conHash) try { history.replaceState(history.state, "", "#" + e.id); } catch (_) {}
     const carga = cache[e.archivo] || (cache[e.archivo] = fetch(new URL("../" + e.archivo, import.meta.url)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }));
@@ -334,7 +353,10 @@ function laboratorio(el, I) {
     }
     const p = P[k - 1], nom = nombreTactica(p.tactica), base = nom.replace(/[!?]$/, "");
     if (oculto) return "Siguiente táctica: <code>" + esc(p.tactica.split("\n")[0]) + "</code>. ¿Qué cambiará en el panel? Piénsalo y pulsa <b>Paso ▶</b>.";
-    let t = "<code>" + esc(p.tactica.split("\n")[0]) + (p.tactica.includes("\n") ? " …" : "") + "</code> " + (TACTICAS[nom] || TACTICAS[base] || "es una táctica: cambia las metas.");
+    const mProp = nom && D.codigo.match(new RegExp('^(?:open .* in\\s*)?(macro|elab|syntax)\\s+"' + nom.replace(/[?!]/g, "\\$&") + '[ "]', "m"));
+    const propia = mProp ? (mProp[1] === "elab" ? "es una táctica definida en este mismo programa, más arriba, con <code>elab</code>: Lean ejecuta el programa de su definición." : "es una táctica definida en este mismo programa, más arriba: Lean la sustituye por lo que dice su definición.") : "";
+    let t = "<code>" + esc(p.tactica.split("\n")[0]) + (p.tactica.includes("\n") ? " …" : "") + "</code> " + (propia || TACTICAS[nom] || TACTICAS[base] || "es una táctica: cambia las metas.");
+    if (nom.endsWith("?") && !TACTICAS[nom] && TACTICAS[base]) t += " Con <code>?</code> al final, además, escribe en <b>Mensajes de Lean</b> cómo lo ha hecho.";
     if (/\sat\s+\S/.test(p.tactica.split("\n")[0])) t += " Con <code>at</code>, lo hace en una hipótesis en lugar de en la meta.";
     if (p.tactica.includes("<;>")) t += " Con <code>&lt;;&gt;</code>, la táctica de la derecha se aplica a todas las metas que deja la de la izquierda.";
     const a = p.antes.length, d = p.despues.length;
