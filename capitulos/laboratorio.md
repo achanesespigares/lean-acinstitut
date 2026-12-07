@@ -17,7 +17,7 @@ Elige una demostración del libro y recórrela táctica a táctica. A un lado es
 
 ## Cómo funciona
 
-- **Paso ▶** aplica la siguiente táctica, **◀** vuelve atrás y **Reproducir** avanza solo. Con el teclado: → y ← para moverte, P para reproducir, Inicio para volver al principio.
+- **Paso ▶** aplica la siguiente táctica (en las demostraciones sin tácticas, como las de `#eval`, la siguiente orden, y lo que contesta Lean sale en **Mensajes de Lean**), **◀** vuelve atrás y **Reproducir** avanza solo. Con el teclado: → y ← para moverte, P para reproducir, Inicio para volver al principio.
 - **Dos vistas.** En **Panel** ves el estado después de cada táctica, con los cambios marcados, y una cinta con todas las tácticas para saltar a cualquiera. En **Película** cada estado es un fotograma: ves la demostración entera de un vistazo y la recorres con la barra o tocando un fotograma. Se cambia con el interruptor o con la tecla V, y la vista elegida se recuerda.
 - **Cómo se marcan los cambios.** Lo nuevo va en verde, lo que se va sale tachado y lo que cambia va en ámbar, con lo de antes en pequeño encima. Las fichas resumen el paso: «+ h : n = 3», «− h», «✓ meta cerrada», «se parte en 2 metas».
 - **Modo predicción.** Antes de enseñar el resultado de cada táctica, el laboratorio te pregunta qué cambiará. Piénsalo y pulsa **Paso ▶**.
@@ -26,4 +26,4 @@ Elige una demostración del libro y recórrela táctica a táctica. A un lado es
 - **Ahora inténtalo tú ↗** abre la demostración en [live.lean-lang.org](https://live.lean-lang.org), con Lean 4.36.0 y Mathlib, la misma versión que el libro. Allí sí funciona Lean de verdad, en un servidor: cambia una táctica, pon el cursor al final de una línea y mira el panel de la derecha.
 - **En el libro →** te lleva al apartado del capítulo donde se explica esa demostración.
 
-Por ahora están las demostraciones del capítulo [Implicación y conjunción](06-implicacion.md). Las de los demás capítulos irán llegando.
+Por ahora están las demostraciones de las partes I (Primeros pasos) y II (Lógica), del capítulo 1 al 10. Las de las partes siguientes irán llegando. Las que el libro marca «A fondo» llevan la misma cápsula negra en la lista. Las que tienen un error a propósito te lo dicen junto al botón del editor: allí puedes arreglarlas.
