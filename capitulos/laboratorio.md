@@ -24,6 +24,8 @@ Elige una demostración del libro y recórrela táctica a táctica. A un lado es
 - **Proyectar** (tecla F) pone el laboratorio a pantalla completa para la clase.
 - **No hay nada que instalar ni nada que esperar.** Lean ha comprobado cada demostración al construir el libro y ha guardado el panel después de cada táctica. El laboratorio solo lo reproduce, así que funciona igual en el móvil.
 - **Ahora inténtalo tú ↗** abre la demostración en [live.lean-lang.org](https://live.lean-lang.org), con Lean 4.36.0 y Mathlib, la misma versión que el libro. Allí sí funciona Lean de verdad, en un servidor: cambia una táctica, pon el cursor al final de una línea y mira el panel de la derecha.
+- **Al abrir el editor**, sale un recuadro rosa («Don't trust proofs…») que tapa el panel de la derecha. Ciérralo con la ✕ o con «Don't show this again». Después pon el cursor en una línea y lee la respuesta de Lean en ese panel.
+- **Los colores del editor.** Lean subraya cada línea según lo que tenga que decir. Un subrayado **azul** es un mensaje, por ejemplo el resultado de un `#eval`: no es un error. Un subrayado **amarillo** es un aviso: Lean acepta la línea, pero algo no encaja (un `sorry`, por ejemplo). Un subrayado **rojo** es un error: esa línea no se acepta.
 - **En el libro →** te lleva al apartado del capítulo donde se explica esa demostración.
 
 Están todas las demostraciones del libro: las cinco partes y los dos proyectos. En la lista van por partes y por capítulos, con el capítulo en el que estás abierto. Las que el libro marca «A fondo» llevan la misma cápsula negra. Las que tienen un error a propósito te lo dicen junto al botón del editor: allí puedes arreglarlas.
