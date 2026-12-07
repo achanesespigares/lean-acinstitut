@@ -29,6 +29,10 @@ jobs:
           node-version: 22
       - name: Instalar MyST (versión fijada en package.json)
         run: npm ci
+      - name: Índice del laboratorio
+        # reúne los visualizadores de los capítulos en datos/laboratorio.json (una sola fuente)
+        # y avisa si el editor oficial ya no usa la misma versión de Lean y Mathlib que el libro
+        run: node herramientas/laboratorio.mjs
       - name: Construir el libro
         run: npx myst build --html
       - name: Copiar las trazas

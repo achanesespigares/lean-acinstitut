@@ -1,0 +1,186 @@
+{
+ "editor": {
+  "proyecto": "mathlib-stable",
+  "lean": null,
+  "libro": "leanprover/lean4:v4.36.0 · mathlib fc4f59e",
+  "coincide": null
+ },
+ "tacticas": {
+  "intro": "introduce lo que hay a la izquierda de la flecha como hipótesis, con el nombre que le das, y la meta pasa a ser lo de la derecha.",
+  "intros": "introduce todas las hipótesis que puede.",
+  "exact": "da exactamente la prueba de la meta: un término cuyo tipo es justo lo que se pide.",
+  "apply": "usa un resultado cuya conclusión encaja con la meta; lo que queda por demostrar son sus premisas.",
+  "rw": "reescribe: cambia el lado izquierdo de la igualdad por el derecho allí donde aparezca.",
+  "nth_rewrite": "reescribe solo una de las apariciones: la que dice el número.",
+  "subst": "sustituye una variable por su valor en todo el panel y quita la hipótesis.",
+  "rewrite": "reescribe con una igualdad.",
+  "simp": "simplifica con las reglas de simplificación que conoce Lean (y las que le des).",
+  "constructor": "parte la meta en sus piezas: para un «y», hay que demostrar cada lado por separado.",
+  "rfl": "cierra la meta porque los dos lados son iguales por definición.",
+  "decide": "deja que Lean lo compruebe calculando: sirve para afirmaciones que se pueden decidir haciendo la cuenta.",
+  "norm_num": "hace las cuentas con números y cierra lo que queda.",
+  "ring": "demuestra igualdades de anillos conmutativos: desarrolla los dos lados y comprueba que coinciden.",
+  "linarith": "combina las desigualdades lineales de las hipótesis para llegar a la meta.",
+  "nlinarith": "funciona como linarith, pero además multiplica las hipótesis entre sí.",
+  "positivity": "demuestra que algo es positivo (o no negativo) mirando cómo está construido.",
+  "omega": "resuelve aritmética lineal con enteros y naturales.",
+  "induction": "demuestra la afirmación por inducción: un caso base y un paso inductivo, cada uno con su meta.",
+  "cases": "separa los casos posibles de una hipótesis.",
+  "rcases": "desmonta una hipótesis en sus piezas: un «y» en dos hipótesis, un «o» en dos casos, un «existe» en el objeto y su propiedad.",
+  "obtain": "desmonta una hipótesis en sus piezas y les pone nombre.",
+  "use": "da el testigo de un «existe»: la meta pasa a ser que ese valor cumple la propiedad.",
+  "rintro": "es intro con patrones: supone y, a la vez, desmonta lo que supone (un «y», un «o»…).",
+  "by_cases": "parte la prueba en dos casos: la condición se cumple, o no se cumple.",
+  "left": "elige demostrar el lado izquierdo del «o».",
+  "right": "elige demostrar el lado derecho del «o».",
+  "exfalso": "cambia la meta por False: si se llega a una contradicción, cualquier cosa queda demostrada.",
+  "contradiction": "encuentra entre las hipótesis una contradicción y cierra la meta.",
+  "by_contra": "supone lo contrario de la meta como hipótesis; ahora hay que llegar a False.",
+  "push": "(aquí, push Not) empuja la negación hacia dentro hasta que desaparece: ¬(a ≤ b) pasa a b < a, ¬(p ∧ q) pasa a p → ¬q…",
+  "push_neg": "empuja la negación hacia dentro: ¬∀ pasa a ∃¬, ¬(a ≤ b) pasa a b < a…",
+  "have": "demuestra un resultado intermedio y lo añade como hipótesis.",
+  "simpa": "simplifica la meta y la hipótesis indicada con simp, y cierra si las dos coinciden.",
+  "dsimp": "simplifica solo lo que es cierto por definición; con only y sin reglas, aplica las funciones que aún están sin aplicar.",
+  "exact_mod_cast": "como exact, pero arreglando las conversiones de tipo (↑): un hecho sobre naturales sirve para la misma afirmación en los reales.",
+  "rwa": "reescribe y después cierra con una hipótesis que ya coincide con la meta.",
+  "set": "pone nombre a una expresión y la sustituye por ese nombre en todo el panel.",
+  "refine": "construye la prueba dejando huecos (?_), que pasan a ser las metas que quedan.",
+  "show": "dice en voz alta cuál es la meta (y Lean comprueba que coincide).",
+  "calc": "encadena igualdades o desigualdades paso a paso, cada una con su justificación.",
+  "unfold": "despliega una definición.",
+  "specialize": "aplica una hipótesis general a un caso concreto.",
+  "field_simp": "quita denominadores (sabiendo que no son cero).",
+  "fun_prop": "demuestra propiedades de funciones (continua, derivable…) descomponiéndolas en piezas que ya conoce: sumas, productos, composiciones.",
+  "ring_nf": "pone los dos lados en forma normal (desarrollados y ordenados) sin exigir que coincidan.",
+  "linear_combination": "comprueba que la meta es la combinación indicada de hipótesis: resta y deja el resto a ring.",
+  "noncomm_ring": "como ring, pero sin suponer que el producto conmuta.",
+  "gcongr": "reduce una desigualdad entre expresiones parecidas a desigualdades entre sus piezas.",
+  "push_cast": "mueve las conversiones de tipo (↑) hacia dentro: ↑(k + 1) pasa a ser ↑k + 1.",
+  "ext": "para demostrar que dos funciones o conjuntos son iguales, toma un elemento cualquiera.",
+  "funext": "para demostrar que dos funciones son iguales, toma un valor cualquiera.",
+  "trivial": "cierra metas sencillas.",
+  "assumption": "busca entre las hipótesis una que sea justo la meta.",
+  "sorry": "deja la meta sin demostrar: Lean lo acepta, pero avisa.",
+  "rename_i": "pone nombre a las variables inaccesibles (las de la cruz ✝).",
+  "exact?": "busca en Mathlib un teorema que cierre la meta tal cual, con las hipótesis que hay. Si lo encuentra, cierra la meta y escribe en <b>Mensajes de Lean</b> la línea que puedes copiar en su lugar.",
+  "apply?": "busca en Mathlib teoremas cuya conclusión encaje con la meta. Si uno la cierra, lo dice; si no, propone los que dejan metas pendientes.",
+  "simp?": "simplifica como simp y, además, escribe en <b>Mensajes de Lean</b> qué reglas ha usado, con un simp only que puedes copiar.",
+  "rw?": "busca igualdades de Mathlib con las que reescribir la meta y las propone, cada una con la meta que dejaría.",
+  "all_goals": "aplica la táctica que va detrás a todas las metas abiertas, no solo a la primera.",
+  "repeat": "repite la táctica mientras funcione; con repeat', también en las metas nuevas que van apareciendo.",
+  "first": "prueba las tácticas de la lista, en orden, y se queda con la primera que funciona.",
+  "try": "intenta la táctica; si falla, no pasa nada y sigue adelante.",
+  "native_decide": "hace la cuenta como decide, pero compilada y ejecutada fuera del núcleo: mucho más rápido, a cambio de confiar en el compilador (un axioma más).",
+  "hint": "prueba varias tácticas automáticas a la vez y dice cuáles cierran la meta (🎉) y cuáles solo avanzan."
+ },
+ "ordenes": {
+  "#eval": "<code>#eval</code> calcula la expresión y escribe su valor.",
+  "#check": "<code>#check</code> no calcula: escribe la expresión y, después de los dos puntos, su tipo.",
+  "#print": "<code>#print</code> enseña cómo está definido algo.",
+  "#print axioms": "<code>#print axioms</code> no enseña la prueba: lista los axiomas de los que depende, siguiendo todo lo que usa hasta el fondo.",
+  "#reduce": "<code>#reduce</code> simplifica la expresión desplegando las definiciones.",
+  "example": "<code>example</code> es una afirmación con su demostración, sin nombre.",
+  "theorem": "<code>theorem</code> es una afirmación con nombre y su demostración.",
+  "def": "<code>def</code> define algo con nombre."
+ },
+ "capitulos": [
+  {
+   "nombre": "06-implicacion",
+   "slug": "implicacion",
+   "titulo": "Implicación y conjunción",
+   "url": "capitulos/implicacion",
+   "ejemplos": [
+    {
+     "id": "implicacion-1",
+     "archivo": "datos/trazas/06-implicacion-1.json",
+     "config": {
+      "titulo": "Supongamos que…",
+      "etiqueta": "→ · intro",
+      "idea": "Para demostrar «si *p*, entonces *q*», se supone *p* y se demuestra *q*. `intro` hace las dos cosas: pone *p* entre las hipótesis y deja *q* como meta.",
+      "notas": {
+       "1": "`intro n h` hace dos cosas: «sea *n* un natural» y «supongamos que *n* = 3». El ∀ y la flecha desaparecen de la meta.",
+       "2": "Con `h`, el resto es una reescritura.",
+       "3": "«Supongamos que *x* > 2.» La flecha desaparece y `hx : x > 2` pasa a las hipótesis.",
+       "4": "`linarith` combina desigualdades lineales: de *x* > 2 saca 2*x* > 4."
+      }
+     },
+     "apartado": "1 · Demostrar un «si… entonces…»",
+     "ancla": "id-1-demostrar-un-si-entonces",
+     "afondo": false
+    },
+    {
+     "id": "implicacion-2",
+     "archivo": "datos/trazas/06-implicacion-2.json",
+     "config": {
+      "titulo": "Si se cumple la condición…",
+      "etiqueta": "→ · exact h hp · apply",
+      "idea": "Una implicación `h : p → q` se usa de dos formas: hacia delante, `h hp` es una prueba de *q*; hacia atrás, `apply h` cambia la meta *q* por *p*.",
+      "notas": {
+       "1": "`h hp`: la implicación aplicada a una prueba de *p* da una prueba de *q*. Como un teorema con su caso concreto.",
+       "2": "Hacia atrás: «para demostrar *x*² > 4, basta ver que *x* > 2». La meta cambia por la condición de `h`.",
+       "3": "Y la condición está en `hx`."
+      }
+     },
+     "apartado": "2 · Usar un «si… entonces…»",
+     "ancla": "id-2-usar-un-si-entonces",
+     "afondo": false
+    },
+    {
+     "id": "implicacion-3",
+     "archivo": "datos/trazas/06-implicacion-3.json",
+     "config": {
+      "titulo": "Una «y» se construye por partes y se usa por partes",
+      "etiqueta": "∧ · constructor · obtain · .1 .2",
+      "idea": "Para demostrar `p ∧ q`, se demuestran las dos. Si sabes `p ∧ q`, sabes cada una: `obtain` las separa en dos hipótesis.",
+      "notas": {
+       "1": "Una meta con «y» se parte en dos, como en el capítulo 4.",
+       "4": "`obtain ⟨hx, hy⟩ := h` cambia la hipótesis `h` por sus dos mitades, cada una con su nombre.",
+       "6": "Sin separar: `h.1` es la primera mitad de `h` y `h.2`, la segunda."
+      }
+     },
+     "apartado": "3 · Construir y separar una «y»",
+     "ancla": "id-3-construir-y-separar-una-y",
+     "afondo": false
+    },
+    {
+     "id": "implicacion-4",
+     "archivo": "datos/trazas/06-implicacion-4.json",
+     "config": {
+      "titulo": "De fuera hacia dentro",
+      "etiqueta": "intro · obtain · ⟨ , ⟩ · apply",
+      "idea": "La forma de la meta manda. Si es una flecha, `intro`. Si es una «y», se construye. Y lo que llega a las hipótesis se usa según su forma.",
+      "notas": {
+       "1": "La meta es una flecha: `intro`. Lo de delante, `p ∧ q`, pasa a las hipótesis.",
+       "2": "`h` es una «y»: se separa.",
+       "3": "`⟨hq, hp⟩` construye `q ∧ p` de golpe, sin `constructor`.",
+       "4": "`p → q → r` se lee «si *p*, entonces, si *q*, entonces *r*». Con las dos pruebas, `h hp hq` da *r*.",
+       "5": "Tres flechas, tres hipótesis. Queda la meta `r`.",
+       "6": "Para tener `r`, basta `q`…",
+       "7": "…y para tener `q`, basta `p`…",
+       "8": "…que está en `hp`."
+      }
+     },
+     "apartado": "4 · Juntar las dos piezas",
+     "ancla": "id-4-juntar-las-dos-piezas",
+     "afondo": false
+    },
+    {
+     "id": "implicacion-5",
+     "archivo": "datos/trazas/06-implicacion-5.json",
+     "config": {
+      "titulo": "Pruebas que transforman pruebas",
+      "etiqueta": "a fondo · fun · →",
+      "idea": "Una prueba de `p → q` es una función: toma una prueba de *p* y devuelve una de *q*. El primer ejemplo no usa tácticas: escribe la función directamente.",
+      "notas": {
+       "1": "`intro` también puede separar al entrar: `⟨hp, hq⟩` hace el `obtain` en el mismo paso.",
+       "2": "Y se construye la «y» al revés."
+      }
+     },
+     "apartado": "5 · Una implicación es una función",
+     "ancla": "id-5-una-implicaci-n-es-una-funci-n",
+     "afondo": true
+    }
+   ]
+  }
+ ]
+}

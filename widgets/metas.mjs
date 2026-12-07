@@ -420,4 +420,6 @@ function renderMetas({ model, el }) {
   return () => { para(); document.removeEventListener("fullscreenchange", alCambiarPantalla); };
 }
 
+// El laboratorio (herramientas/laboratorio.mjs) toma de aquí las frases de las tácticas: una sola fuente
+export { TACTICAS, ORDENES };
 export default { render };

@@ -24,7 +24,9 @@ index.md                      portada
 capitulos/                    un fichero por capítulo
 widgets/metas.mjs             el visualizador de metas (panel de Lean paso a paso, botón «Lean real»)
 widgets/rutas.mjs             el interruptor de las dos rutas
+widgets/laboratorio.mjs       el laboratorio (capitulos/laboratorio.md): las demostraciones de los capítulos, con lo que cambia en cada paso
 herramientas/trazar.py        traza las demostraciones de los capítulos y escribe datos/trazas/
+herramientas/laboratorio.mjs  reúne los visualizadores de los capítulos en datos/laboratorio.json y comprueba la versión del editor oficial
 herramientas/lean/            proyecto de Lean con Mathlib y el trazador Trazar.lean
 estilo/ac-institut.css        piel AC Institut (vino, Montserrat, Arimo, IBM Plex Mono) y cápsulas «A fondo»
 .github/workflows/            publicación automática
@@ -59,6 +61,7 @@ Requisitos: Node 18 o superior, Python 3 y Lean 4.36.0 con elan.
 npm ci                                   # instala MyST en la versión fijada
 cd herramientas/lean && lake update      # baja Mathlib ya compilada (unos 7 GB)
 cd ../.. && npm run trazas               # traza las demostraciones con Lean
+npm run laboratorio                      # índice del laboratorio (también lo hace la publicación)
 npx myst start                           # vista previa en el navegador
 ```
 

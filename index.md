@@ -24,7 +24,7 @@ Elige aquí tu ruta. La elección se recuerda en todo el libro, y puedes cambiar
 
 ## Lo que hay ahora
 
-El libro está completo: cinco partes y dos proyectos. Empieza por [Cómo leer este libro](capitulos/00-como-leer.md), con la primera demostración visualizada, y sigue con [Lean como calculadora](capitulos/01-calculadora.md). El plan completo:
+El libro está completo: cinco partes y dos proyectos. Empieza por [Cómo leer este libro](capitulos/00-como-leer.md), con la primera demostración visualizada, y sigue con [Lean como calculadora](capitulos/01-calculadora.md). En el [laboratorio](capitulos/laboratorio.md) tienes las demostraciones reunidas, con lo que cambia en cada paso marcado y un botón para seguir en el editor de Lean. El plan completo:
 
 | Parte | Capítulos |
 |---|---|
