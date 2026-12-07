@@ -18,8 +18,9 @@ import { dirname, join } from "node:path";
 import { TACTICAS, ORDENES } from "../widgets/metas.mjs";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
-// Los capítulos que entran en el laboratorio (piloto: el 6). Se amplía añadiendo nombres aquí.
-const LISTA = ["06-implicacion"];
+// Los capítulos que entran en el laboratorio (partes I y II). Se amplía añadiendo nombres aquí.
+const LISTA = ["01-calculadora", "02-funciones", "03-proposiciones", "04-panel", "05-reescribir",
+  "06-implicacion", "07-disyuncion", "08-negacion", "09-cuantificadores", "10-calc"];
 const PROYECTO_EDITOR = "mathlib-stable";
 
 // El identificador que MyST da a un título (comprobado con los .json de la web construida):

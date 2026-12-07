@@ -40,7 +40,7 @@ const ESTILOS = `
 .lb-barra{ background:var(--acento); color:#fff; padding:6px 12px; font:600 10.5px/1.2 var(--titulo); letter-spacing:.12em; text-transform:uppercase; display:flex; justify-content:space-between; gap:8px; }
 .lb-barra.negro{ background:var(--tinta); }
 .lb-micro{ font:600 10.5px/1.2 var(--titulo); letter-spacing:.12em; text-transform:uppercase; color:var(--banda); margin:0 0 6px !important; }
-pre.lb-codigo{ margin:0; font:400 13.5px/1.8 var(--mono); overflow-x:auto; background:var(--fondo); padding:6px 0; border:0; border-radius:0; }
+pre.lb-codigo{ position:relative; margin:0; font:400 13.5px/1.8 var(--mono); overflow-x:auto; background:var(--fondo); padding:6px 0; border:0; border-radius:0; }
 .lb .ln{ display:flex; white-space:pre; padding-right:12px; border-left:4px solid transparent; }
 .lb .ln .no{ width:2.4ch; flex:none; text-align:right; color:var(--filete); margin:0 12px 0 6px; }
 .lb .ln.activa{ border-left-color:var(--acento); background:var(--suave); }
@@ -289,6 +289,10 @@ function laboratorio(el, I) {
     q(".lb-etq").hidden = !C.etiqueta;
     q(".lb-idea").innerHTML = C.idea ? md(C.idea) : ""; q(".lb-idea").hidden = !C.idea;
     q(".lb-real").href = EDITOR + encodeURIComponent((I.editor && I.editor.proyecto) || "mathlib-stable") + "&code=" + encodeURIComponent(D.codigo);
+    q(".lb-prueba p").textContent = C.espera_error
+      ? "Este programa tiene un error a propósito. Ábrelo en el editor oficial de Lean, en el navegador, y arréglalo."
+      : modoMsg ? "¿Y si cambias una orden? Abre este mismo programa en el editor oficial de Lean, en el navegador, y prueba las tuyas."
+      : "¿Y si cambias una táctica? Abre esta misma demostración en el editor oficial de Lean, en el navegador, y escribe la tuya.";
     const libro = q(".lb-libro");
     libro.href = enlace(E.cap.url) + (E.ancla ? "#" + E.ancla : "");
     libro.textContent = "En el libro: " + E.cap.titulo + (E.apartado ? " · " + E.apartado.replace(/^\d+\s*·\s*/, "") : "") + " →";
@@ -418,6 +422,11 @@ function laboratorio(el, I) {
       return '<span class="' + clase + '"><span class="no">' + n + '</span><span class="tx">' + (html || " ") + "</span></span>";
     }).join("");
     q(".lb-donde").textContent = p ? "línea " + p.linea : "al empezar";
+    // Si la táctica queda fuera por la derecha (líneas largas, móvil), el código se desplaza hasta ella
+    const pre = q(".lb-codigo"), tac = pre.querySelector(".tac");
+    if (tac && (tac.offsetLeft + tac.offsetWidth > pre.scrollLeft + pre.clientWidth || tac.offsetLeft < pre.scrollLeft))
+      pre.scrollLeft = Math.max(0, tac.offsetLeft - 48);
+    else if (!tac) pre.scrollLeft = 0;
   }
   function pintaCinta() {
     const c = q(".lb-cinta");

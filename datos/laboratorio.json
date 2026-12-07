@@ -1,9 +1,9 @@
 {
  "editor": {
   "proyecto": "mathlib-stable",
-  "lean": null,
+  "lean": "leanprover/lean4:v4.36.0 · mathlib fc4f59e",
   "libro": "leanprover/lean4:v4.36.0 · mathlib fc4f59e",
-  "coincide": null
+  "coincide": true
  },
  "tacticas": {
   "intro": "introduce lo que hay a la izquierda de la flecha como hipótesis, con el nombre que le das, y la meta pasa a ser lo de la derecha.",
@@ -84,6 +84,484 @@
   "def": "<code>def</code> define algo con nombre."
  },
  "capitulos": [
+  {
+   "nombre": "01-calculadora",
+   "slug": "calculadora",
+   "titulo": "Lean como calculadora",
+   "url": "capitulos/calculadora",
+   "ejemplos": [
+    {
+     "id": "calculadora-1",
+     "archivo": "datos/trazas/01-calculadora-1.json",
+     "config": {
+      "titulo": "Cuentas con números naturales",
+      "etiqueta": "#eval · Nat",
+      "idea": "Cada `#eval` es una pregunta, y Lean contesta en **Mensajes de Lean**. Todos estos números son naturales: no hay negativos ni fracciones.",
+      "notas": {
+       "2": "Es la **división entera**: 7 entre 2 cabe 3 veces.",
+       "3": "`%` es el **resto** de la división: 7 = 2 · 3 + 1.",
+       "4": "En los naturales no hay negativos: la resta se queda en 0. Se llama **resta truncada**.",
+       "5": "Dividir entre 0 da 0. Es una convención, y no rompe nada: los teoremas sobre la división piden que el divisor no sea 0.",
+       "6": "Los naturales de Lean no tienen límite de cifras: 2¹⁰⁰ sale entero, con sus 31 cifras."
+      }
+     },
+     "apartado": "1 · Las cuentas con naturales",
+     "ancla": "id-1-las-cuentas-con-naturales",
+     "afondo": false
+    },
+    {
+     "id": "calculadora-2",
+     "archivo": "datos/trazas/01-calculadora-2.json",
+     "config": {
+      "titulo": "El tipo decide la cuenta",
+      "etiqueta": "#check · Int · Float",
+      "idea": "`#check` dice el tipo sin calcular. Con `Int`, los enteros, sí hay negativos. Con `Float`, los decimales del ordenador, las cuentas son aproximadas.",
+      "notas": {
+       "3": "En los enteros, 2 − 5 sí es −3.",
+       "4": "−7 = 2 · (−4) + 1: Lean elige el cociente para que el resto nunca sea negativo.",
+       "5": "El resto es 1, no −1: siempre está entre 0 y el divisor.",
+       "6": "Un número con punto decimal es un `Float`, un decimal del ordenador, como los de una calculadora.",
+       "7": "Lean escribe seis decimales: 0.300000. Pero dentro guarda algo más.",
+       "8": "`==` pregunta si son iguales, y la respuesta es `false`: 0.1 + 0.2 y 0.3 no son el mismo `Float`."
+      }
+     },
+     "apartado": "2 · El tipo manda",
+     "ancla": "id-2-el-tipo-manda",
+     "afondo": false
+    },
+    {
+     "id": "calculadora-3",
+     "archivo": "datos/trazas/01-calculadora-3.json",
+     "config": {
+      "titulo": "Fracciones que no se redondean",
+      "etiqueta": "ℚ · import Mathlib",
+      "idea": "La primera línea, `import Mathlib`, carga la biblioteca de matemáticas. En `ℚ`, las divisiones dan fracciones exactas, y hasta 0.1 es exactamente un décimo.",
+      "notas": {
+       "3": "En `ℚ`, 0.1 es la fracción 1/10, exacta. Por eso la suma da 3/10.",
+       "4": "Ahora sí: en `ℚ`, 0.1 + 0.2 es exactamente 0.3."
+      }
+     },
+     "apartado": "3 · Fracciones exactas",
+     "ancla": "id-3-fracciones-exactas",
+     "afondo": false
+    },
+    {
+     "id": "calculadora-4",
+     "archivo": "datos/trazas/01-calculadora-4.json",
+     "config": {
+      "titulo": "Cuatro afirmaciones, cuatro demostraciones",
+      "etiqueta": "example · decide · norm_num",
+      "idea": "Cada `example` es una afirmación con su demostración. Mira el panel: la meta es la afirmación, y cada táctica la cierra.",
+      "notas": {
+       "1": "`decide` hace la cuenta en los naturales y comprueba que los dos lados coinciden.",
+       "3": "`norm_num` hace cuentas con números de cualquier tipo.",
+       "4": "`ℝ` son los números reales. En los reales, 0.1 + 0.2 = 0.3 es **exactamente** cierto, y `norm_num` lo demuestra."
+      }
+     },
+     "apartado": "4 · De calcular a demostrar",
+     "ancla": "id-4-de-calcular-a-demostrar",
+     "afondo": false
+    },
+    {
+     "id": "calculadora-5",
+     "archivo": "datos/trazas/01-calculadora-5.json",
+     "config": {
+      "titulo": "Los reales no se calculan: se demuestran",
+      "etiqueta": "a fondo · ℝ",
+      "espera_error": true,
+      "idea": "`#eval` escribe un real como la sucesión que lo define. `decide` no sirve con los reales: la igualdad de reales no se puede decidir calculando. `norm_num` sí la demuestra.",
+      "notas": {
+       "1": "La igualdad de dos reales no se puede comprobar haciendo una cuenta finita: habría que comparar infinitas cifras."
+      }
+     },
+     "apartado": "5 · Lo que `#eval` no sabe hacer con los reales",
+     "ancla": "id-5-lo-que-eval-no-sabe-hacer-con-los-reales",
+     "afondo": true
+    }
+   ]
+  },
+  {
+   "nombre": "02-funciones",
+   "slug": "funciones",
+   "titulo": "Funciones y definiciones",
+   "url": "capitulos/funciones",
+   "ejemplos": [
+    {
+     "id": "funciones-1",
+     "archivo": "datos/trazas/02-funciones-1.json",
+     "config": {
+      "titulo": "El doble de un número",
+      "etiqueta": "def · #eval · #check",
+      "idea": "`def` no escribe nada: solo define. Después, `doble` se usa como cualquier otra función de Lean.",
+      "notas": {
+       "2": "Primero se calcula `doble 3`, que da 6, y después `doble 6`.",
+       "3": "`doble 7` es un número natural, aunque `#check` no lo calcule.",
+       "4": "Entre paréntesis, `doble` es la función entera, y su tipo es `ℕ → ℕ`: de naturales a naturales."
+      }
+     },
+     "apartado": "1 · Una función con nombre",
+     "ancla": "id-1-una-funci-n-con-nombre",
+     "afondo": false
+    },
+    {
+     "id": "funciones-2",
+     "archivo": "datos/trazas/02-funciones-2.json",
+     "config": {
+      "titulo": "Funciones de varias entradas y funciones anónimas",
+      "etiqueta": "aplicación parcial · fun · map",
+      "idea": "Si a `suma3` le das solo una entrada, no hay error: sale una función que espera las otras dos. Y con `fun` se escribe una función sin nombre, como una lambda de Python.",
+      "notas": {
+       "2": "`suma3 1` es una función que todavía espera dos números: su tipo es `ℕ → ℕ → ℕ`.",
+       "3": "`fun n => n * n` es la función «elevar al cuadrado», sin nombre. Se aplica a 5 directamente.",
+       "5": "`map` aplica la función a cada elemento de la lista."
+      }
+     },
+     "apartado": "2 · Varias entradas y funciones sin nombre",
+     "ancla": "id-2-varias-entradas-y-funciones-sin-nombre",
+     "afondo": false
+    },
+    {
+     "id": "funciones-3",
+     "archivo": "datos/trazas/02-funciones-3.json",
+     "config": {
+      "titulo": "Recursión caso a caso",
+      "etiqueta": "| 0 => … | n + 1 => …",
+      "idea": "Cada línea que empieza por `|` es un caso: qué vale la función en 0 y qué vale en el siguiente de un número, usando lo que vale en ese número.",
+      "notas": {
+       "1": "5! = 5 · 4 · 3 · 2 · 1 = 120.",
+       "2": "20! tiene 19 cifras, y Lean las da todas.",
+       "3": "1 + 2 + … + 100 = 5050, la suma que se atribuye a Gauss de niño."
+      }
+     },
+     "apartado": "3 · Funciones que se llaman a sí mismas",
+     "ancla": "id-3-funciones-que-se-llaman-a-s-mismas",
+     "afondo": false
+    },
+    {
+     "id": "funciones-4",
+     "archivo": "datos/trazas/02-funciones-4.json",
+     "config": {
+      "titulo": "El doble de n es n + n",
+      "etiqueta": "rfl · unfold · ring",
+      "idea": "La primera afirmación habla de un número concreto, y basta con calcular. La segunda habla de cualquier *n*: hay que abrir la definición y razonar.",
+      "notas": {
+       "1": "`doble 7` vale 14 por definición: Lean lo calcula y ve que los dos lados coinciden.",
+       "2": "Donde ponía `doble n`, ahora pone lo que dice la definición: `2 * n`.",
+       "3": "Queda una identidad de álgebra, 2*n* = *n* + *n*, y `ring` la comprueba para cualquier *n*."
+      }
+     },
+     "apartado": "4 · Demostrar con una definición",
+     "ancla": "id-4-demostrar-con-una-definici-n",
+     "afondo": false
+    },
+    {
+     "id": "funciones-5",
+     "archivo": "datos/trazas/02-funciones-5.json",
+     "config": {
+      "titulo": "Una definición que Lean rechaza",
+      "etiqueta": "a fondo · terminación",
+      "espera_error": true,
+      "idea": "`mal n` se llama a sí misma con el mismo `n`: la cuenta no terminaría nunca. Lean no la acepta.",
+      "notas": {
+       "1": "Lean dice que no consigue demostrar que la recursión termina: el parámetro `n` no cambia en la llamada."
+      }
+     },
+     "apartado": "5 · Lean exige que la recursión termine",
+     "ancla": "id-5-lean-exige-que-la-recursi-n-termine",
+     "afondo": true
+    }
+   ]
+  },
+  {
+   "nombre": "03-proposiciones",
+   "slug": "proposiciones",
+   "titulo": "Proposiciones y pruebas",
+   "url": "capitulos/proposiciones",
+   "ejemplos": [
+    {
+     "id": "proposiciones-1",
+     "archivo": "datos/trazas/03-proposiciones-1.json",
+     "config": {
+      "titulo": "Las afirmaciones tienen tipo",
+      "etiqueta": "Prop · ∀ · decide",
+      "idea": "Una proposición se puede escribir sea verdadera o falsa. `#check` no dice si es cierta: solo que es una proposición, de tipo `Prop`.",
+      "notas": {
+       "1": "Una afirmación es un objeto de tipo `Prop`.",
+       "2": "Falsa, pero bien escrita: también es de tipo `Prop`. Afirmar no es demostrar.",
+       "3": "`∀ n : ℕ` se lee «para todo natural *n*». Lean escribe los paréntesis: `∀ (n : ℕ)`.",
+       "4": "`decide` calcula si la afirmación es verdadera: aquí, `false`."
+      }
+     },
+     "apartado": "1 · Proposiciones",
+     "ancla": "id-1-proposiciones",
+     "afondo": false
+    },
+    {
+     "id": "proposiciones-2",
+     "archivo": "datos/trazas/03-proposiciones-2.json",
+     "config": {
+      "titulo": "De una afirmación concreta a una para todo",
+      "etiqueta": "theorem · intro · rfl",
+      "idea": "En el segundo teorema, mira cómo cambia el panel con `intro n`: el ∀ desaparece de la meta y aparece `n : ℕ` encima de la raya.",
+      "notas": {
+       "1": "2 + 2 y 4 son iguales por definición: basta con calcular.",
+       "2": "«Sea *n* un natural cualquiera.» A partir de aquí, `n` es un número fijo pero desconocido, y la meta habla solo de él.",
+       "3": "Por cómo está definida la suma en Lean, *n* + 0 se reduce a *n*, sea cual sea *n*."
+      }
+     },
+     "apartado": "2 · Teoremas y la táctica `intro`",
+     "ancla": "id-2-teoremas-y-la-t-ctica-intro",
+     "afondo": false
+    },
+    {
+     "id": "proposiciones-3",
+     "archivo": "datos/trazas/03-proposiciones-3.json",
+     "config": {
+      "titulo": "Citar un teorema",
+      "etiqueta": "exact · Nat.add_comm",
+      "idea": "`Nat.add_comm` es un teorema que ya trae Lean. `conmuta` lo cita, y después el `example` cita a `conmuta`. Al final, `#check` enseña qué es `conmuta 3 5`: la prueba de un caso concreto.",
+      "notas": {
+       "1": "`Nat.add_comm a b` es la prueba de `a + b = b + a` que trae Lean: `exact` la entrega tal cual.",
+       "2": "`conmuta 3 5` es la prueba de `3 + 5 = 5 + 3`: justo lo que se pide."
+      }
+     },
+     "apartado": "3 · Usar un teorema",
+     "ancla": "id-3-usar-un-teorema",
+     "afondo": false
+    },
+    {
+     "id": "proposiciones-4",
+     "archivo": "datos/trazas/03-proposiciones-4.json",
+     "config": {
+      "titulo": "Un teorema pendiente",
+      "etiqueta": "sorry · rw · #print axioms",
+      "idea": "`sorry` tapa la meta sin demostrarla. Lean lo acepta, pero avisa, y deja la marca en todo lo que lo use.",
+      "notas": {
+       "2": "`rw [suma_formula]` cambia `2 * suma n` por `n * (n + 1)`, usando el teorema pendiente.",
+       "3": "La demostración de `usa` está completa… si `suma_formula` es cierto. `#print axioms` lo dirá."
+      }
+     },
+     "apartado": "4 · Dejar un hueco: `sorry`",
+     "ancla": "id-4-dejar-un-hueco-sorry",
+     "afondo": false
+    },
+    {
+     "id": "proposiciones-5",
+     "archivo": "datos/trazas/03-proposiciones-5.json",
+     "config": {
+      "titulo": "rfl solo ve lo que dice la definición",
+      "etiqueta": "a fondo · rfl · simp",
+      "espera_error": true,
+      "idea": "La suma de naturales está definida mirando el segundo sumando. Con *n* + 0, Lean sabe qué hacer; con 0 + *n*, no, porque no sabe si *n* es 0 o el siguiente de otro.",
+      "notas": {
+       "1": "*n* + 0 se reduce a *n* por la primera regla de la suma.",
+       "2": "0 + *n* no se puede reducir sin saber cómo es *n*.",
+       "3": "`simp` usa un teorema ya demostrado, `zero_add`: 0 + *n* = *n*."
+      }
+     },
+     "apartado": "5 · Por qué *n* + 0 sí y 0 + *n* no",
+     "ancla": "id-5-por-qu-n-0-s-y-0-n-no",
+     "afondo": true
+    }
+   ]
+  },
+  {
+   "nombre": "04-panel",
+   "slug": "panel",
+   "titulo": "El panel de metas",
+   "url": "capitulos/panel",
+   "ejemplos": [
+    {
+     "id": "panel-1",
+     "archivo": "datos/trazas/04-panel-1.json",
+     "config": {
+      "titulo": "Lo que sabes y lo que te falta",
+      "etiqueta": "contexto · ⊢ · meta",
+      "idea": "Antes de la primera táctica, el panel copia el enunciado: los datos y las hipótesis van encima de `⊢`, y lo que hay que demostrar, detrás.",
+      "notas": {
+       "0": "`x y : ℕ`: dos naturales. `hx` y `hy`: dos hipótesis, con lo que afirman. Detrás de `⊢`, la meta.",
+       "1": "`rw [hy]` cambia `y` por `2 * x` en la meta. El contexto no cambia.",
+       "2": "Ahora `x` por `3`: queda `2 * 3 = 6`, que Lean comprueba calculando. No quedan metas."
+      }
+     },
+     "apartado": "1 · Leer el panel",
+     "ancla": "id-1-leer-el-panel",
+     "afondo": false
+    },
+    {
+     "id": "panel-2",
+     "archivo": "datos/trazas/04-panel-2.json",
+     "config": {
+      "titulo": "Partir la meta y cerrarla por trozos",
+      "etiqueta": "constructor · ·",
+      "idea": "`constructor` parte una «y» en dos metas. Cada punto `·` trabaja una sola meta y no termina hasta cerrarla; las demás siguen esperando.",
+      "notas": {
+       "1": "Dos metas, no tres: `∧` agrupa por la derecha, así que la meta era `n > 3 ∧ (n < 5 ∧ n ≠ 0)`. Cada una lleva su nombre: `left` y `right`.",
+       "2": "Dentro del primer punto, Lean solo ve la meta `left`, y `omega` la cierra usando `h`.",
+       "3": "Dentro del segundo punto, otra «y»: otro `constructor`. Los nombres se encadenan: `right.left` y `right.right`.",
+       "4": "Se cierra `right.left`. Queda `right.right`.",
+       "5": "Y la última."
+      }
+     },
+     "apartado": "2 · Varias metas a la vez",
+     "ancla": "id-2-varias-metas-a-la-vez",
+     "afondo": false
+    },
+    {
+     "id": "panel-3",
+     "archivo": "datos/trazas/04-panel-3.json",
+     "config": {
+      "titulo": "case: la meta por su nombre",
+      "etiqueta": "case · =>",
+      "idea": "`case left =>` busca la meta que se llama `left` y aplica lo que va detrás de `=>` solo a ella.",
+      "notas": {
+       "1": "Dos metas: `left` y `right`.",
+       "2": "`case left =>` ha elegido la meta `left`. Lo que va detrás de la flecha, `omega`, trabaja solo con ella.",
+       "3": "Y ahora la meta `right`."
+      }
+     },
+     "apartado": "3 · Elegir la meta por su nombre",
+     "ancla": "id-3-elegir-la-meta-por-su-nombre",
+     "afondo": false
+    },
+    {
+     "id": "panel-4",
+     "archivo": "datos/trazas/04-panel-4.json",
+     "config": {
+      "titulo": "Un resultado intermedio",
+      "etiqueta": "have · show",
+      "idea": "`have` demuestra algo aparte y lo añade al contexto con un nombre. `show` escribe la meta que crees tener: si no coincide, Lean protesta.",
+      "notas": {
+       "1": "`have ha : a = 7 := by omega`: una línea nueva en el contexto, `ha : a = 7`. La meta no cambia.",
+       "2": "Por dentro, `have` abre una meta propia, `a = 7`, y `omega` la cierra con `h`.",
+       "3": "Con `ha`, la meta `a * 2 = 14` pasa a `7 * 2 = 14`, y se cierra calculando.",
+       "4": "`show a * 2 = 14` no cambia nada: confirma que la meta es esa. Sirve de recordatorio para quien lee.",
+       "5": "`omega` sola también llega, sin el paso intermedio."
+      }
+     },
+     "apartado": "4 · Añadir lo que sabes: `have` y `show`",
+     "ancla": "id-4-a-adir-lo-que-sabes-have-y-show",
+     "afondo": false
+    },
+    {
+     "id": "panel-5",
+     "archivo": "datos/trazas/04-panel-5.json",
+     "config": {
+      "titulo": "El nombre con daga",
+      "etiqueta": "a fondo · intro · rename_i",
+      "idea": "Sin nombre, `intro` deja una variable con una cruz detrás, `n✝`. Se ve en el panel, pero no se puede escribir en una táctica. `rename_i` le pone nombre.",
+      "notas": {
+       "1": "`n✝`: Lean conserva el nombre del enunciado y le añade la cruz. Esa variable no se puede nombrar.",
+       "2": "`rfl` no necesita nombrarla.",
+       "3": "Otra vez `n✝`…",
+       "4": "…y `rename_i m` le da un nombre utilizable: `m`.",
+       "5": "Igual que antes."
+      }
+     },
+     "apartado": "5 · Nombres que no se pueden escribir",
+     "ancla": "id-5-nombres-que-no-se-pueden-escribir",
+     "afondo": true
+    }
+   ]
+  },
+  {
+   "nombre": "05-reescribir",
+   "slug": "reescribir",
+   "titulo": "Reescribir: rw y simp",
+   "url": "capitulos/reescribir",
+   "ejemplos": [
+    {
+     "id": "reescribir-1",
+     "archivo": "datos/trazas/05-reescribir-1.json",
+     "config": {
+      "titulo": "Cambiar iguales por iguales",
+      "etiqueta": "rw · ← · at",
+      "idea": "`rw [h]` cambia el lado izquierdo de `h` por el derecho. Con `←`, al revés. Con `at`, en una hipótesis en lugar de en la meta.",
+      "notas": {
+       "1": "`a` pasa a ser `b + 1`. Las hipótesis no cambian.",
+       "2": "`b` pasa a ser `2 * c`. Quedaría `2 * c + 1 = 2 * c + 1`, y el `rfl` que prueba `rw` al terminar la cierra.",
+       "3": "`← h` usa `a = b` al revés: busca `b` y pone `a`. Y `at hb` lo hace en la hipótesis `hb`, que pasa a ser `a = 5`.",
+       "4": "Ahora sí: `a` por `5`, y `5 + 5 = 10` se cierra calculando."
+      }
+     },
+     "apartado": "1 · Sustituir paso a paso",
+     "ancla": "id-1-sustituir-paso-a-paso",
+     "afondo": false
+    },
+    {
+     "id": "reescribir-2",
+     "archivo": "datos/trazas/05-reescribir-2.json",
+     "config": {
+      "titulo": "Un teorema es una igualdad más",
+      "etiqueta": "mul_comm · two_mul · add_zero",
+      "idea": "Los teoremas de Mathlib se usan igual que las hipótesis. Entre corchetes se pueden poner varios, y se aplican en orden.",
+      "notas": {
+       "1": "`mul_comm y x` es la igualdad `y * x = x * y`: cambia `y * x` por `x * y`.",
+       "2": "`two_mul` dice que `2 * a = a + a`. Aquí, con `a = x * y`, la meta queda `x * y + x * y = x * y + x * y`, y se cierra.",
+       "3": "Dos reescrituras en una línea: primero `add_zero` quita el `+ 0`, después `add_comm` da la vuelta a `a + b`.",
+       "4": "`add_zero` en la hipótesis: `x + 0 = 7` pasa a ser `x = 7`.",
+       "5": "`exact h`: la hipótesis es justo la meta."
+      }
+     },
+     "apartado": "2 · Reescribir con teoremas",
+     "ancla": "id-2-reescribir-con-teoremas",
+     "afondo": false
+    },
+    {
+     "id": "reescribir-3",
+     "archivo": "datos/trazas/05-reescribir-3.json",
+     "config": {
+      "titulo": "Buscar lo que no está",
+      "etiqueta": "rw · error",
+      "espera_error": true,
+      "idea": "`rw [h]` busca el lado izquierdo de `h`, `a`, en la meta. No hay ninguna `a`, así que no puede hacer nada y Lean da un error.",
+      "notas": {
+       "1": "Lean dice que no ha encontrado `a` en `b + 1 = 4`, y enseña el panel tal como estaba."
+      }
+     },
+     "apartado": "3 · Cuando `rw` no encuentra nada",
+     "ancla": "id-3-cuando-rw-no-encuentra-nada",
+     "afondo": false
+    },
+    {
+     "id": "reescribir-4",
+     "archivo": "datos/trazas/05-reescribir-4.json",
+     "config": {
+      "titulo": "Simplificar sin decir cómo",
+      "etiqueta": "simp · simp at · simp [h] · simp?",
+      "idea": "`simp` simplifica con todo lo que sabe. `simp at h` lo hace en una hipótesis, `simp [h]` añade `h` a su lista y `simp?` dice qué ha usado.",
+      "notas": {
+       "1": "`0 + x * 1` se queda en `x`: la hipótesis pasa a ser `x = 7`.",
+       "2": "`x + 0` pasa a ser `x`. La meta no se cierra sola, pero ya coincide con `h`.",
+       "3": "Y `exact h` termina.",
+       "4": "Con `[h]`, `simp` también cambia `x` por `y`. Queda `y = y`, y se cierra.",
+       "5": "`simp?` hace lo mismo que `simp` y además escribe en Mensajes de Lean qué teoremas ha usado."
+      }
+     },
+     "apartado": "4 · `simp`: muchas reescrituras de golpe",
+     "ancla": "id-4-simp-muchas-reescrituras-de-golpe",
+     "afondo": false
+    },
+    {
+     "id": "reescribir-5",
+     "archivo": "datos/trazas/05-reescribir-5.json",
+     "config": {
+      "titulo": "La primera coincidencia manda",
+      "etiqueta": "a fondo · rw · nth_rewrite",
+      "idea": "Sin argumentos, `rw [mul_comm]` busca el primer producto de la meta, lo fija y cambia todas sus apariciones. `nth_rewrite 2` cambia solo la segunda.",
+      "notas": {
+       "1": "El primer producto que encuentra es `x * y`. Lo cambia por `y * x` en los dos sitios donde aparece; el `y * x` que ya estaba no se toca.",
+       "2": "Ahora todo está escrito con `y * x`, y `two_mul` cierra igual.",
+       "3": "`nth_rewrite 2` cambia solo el segundo producto de la meta, `y * x`.",
+       "4": "Y cierra igual."
+      }
+     },
+     "apartado": "5 · Qué cambia exactamente `rw`",
+     "ancla": "id-5-qu-cambia-exactamente-rw",
+     "afondo": true
+    }
+   ]
+  },
   {
    "nombre": "06-implicacion",
    "slug": "implicacion",
@@ -178,6 +656,402 @@
      },
      "apartado": "5 · Una implicación es una función",
      "ancla": "id-5-una-implicaci-n-es-una-funci-n",
+     "afondo": true
+    }
+   ]
+  },
+  {
+   "nombre": "07-disyuncion",
+   "slug": "disyuncion",
+   "titulo": "Disyunción y casos",
+   "url": "capitulos/disyuncion",
+   "ejemplos": [
+    {
+     "id": "disyuncion-1",
+     "archivo": "datos/trazas/07-disyuncion-1.json",
+     "config": {
+      "titulo": "Basta con un lado",
+      "etiqueta": "∨ · left · right",
+      "idea": "Para demostrar una «o», se elige el lado que es cierto. `left` se queda con el de la izquierda y `right` con el de la derecha; el otro desaparece.",
+      "notas": {
+       "1": "`left`: de `n = 3 ∨ n = 5` queda solo `n = 3`.",
+       "2": "Y eso es justo `h`.",
+       "3": "2¹⁰ = 1024: el lado cierto es el de la izquierda.",
+       "4": "`norm_num` hace la cuenta."
+      }
+     },
+     "apartado": "1 · Demostrar una «o»: elegir un lado",
+     "ancla": "id-1-demostrar-una-o-elegir-un-lado",
+     "afondo": false
+    },
+    {
+     "id": "disyuncion-2",
+     "archivo": "datos/trazas/07-disyuncion-2.json",
+     "config": {
+      "titulo": "Si es esto…, y si es aquello…",
+      "etiqueta": "∨ · rcases · casos",
+      "idea": "No sabemos cuál de los dos es cierto, así que se demuestra la meta en los dos casos. `rcases` parte la prueba: en cada caso, una de las dos mitades de la «o» pasa a ser hipótesis.",
+      "notas": {
+       "1": "Dos metas iguales, `x ^ 2 = 4`, con hipótesis distintas. Lean las llama `inl` (por la izquierda) e `inr` (por la derecha).",
+       "2": "Caso *x* = 2: queda `2 ^ 2 = 4`.",
+       "3": "Una cuenta.",
+       "4": "Caso *x* = −2: queda `(-2) ^ 2 = 4`. Lean pone los paréntesis.",
+       "5": "Otra cuenta. Los dos casos están cerrados."
+      }
+     },
+     "apartado": "2 · Usar una «o»: razonar por casos",
+     "ancla": "id-2-usar-una-o-razonar-por-casos",
+     "afondo": false
+    },
+    {
+     "id": "disyuncion-3",
+     "archivo": "datos/trazas/07-disyuncion-3.json",
+     "config": {
+      "titulo": "Distinguimos dos casos",
+      "etiqueta": "Nat.even_or_odd · by_cases",
+      "idea": "Un teorema que dice «*p* o *q*» se usa con `rcases`, como una hipótesis. `by_cases h : p` parte en dos casos cualquier afirmación: *p* es cierta, o no lo es.",
+      "notas": {
+       "1": "`Nat.even_or_odd n` es un teorema de Mathlib: `Even n ∨ Odd n`. Dos casos.",
+       "2": "Si *n* es par, *n* por cualquier cosa es par: `h.mul_right (n + 1)`.",
+       "3": "Si *n* es impar, *n* + 1 es par (`h.add_one`), y *n* por un par es par (`.mul_left n`).",
+       "4": "Los casos se llaman `pos` y `neg`. En `neg`, la hipótesis lleva delante `¬`: «no».",
+       "5": "Caso `pos`: la izquierda.",
+       "6": "Es `h`.",
+       "7": "Caso `neg`: la derecha.",
+       "8": "`omega` sabe que, si *n* no es ≤ 5, entonces *n* ≥ 6."
+      }
+     },
+     "apartado": "3 · Casos que pones tú",
+     "ancla": "id-3-casos-que-pones-t",
+     "afondo": false
+    },
+    {
+     "id": "disyuncion-4",
+     "archivo": "datos/trazas/07-disyuncion-4.json",
+     "config": {
+      "titulo": "Supongo, separo, elijo",
+      "etiqueta": "intro · rcases · rintro · left · right",
+      "idea": "Primero la flecha (`intro`), después los casos de la hipótesis (`rcases`), y en cada caso se elige el lado de la meta. `rintro` hace las dos primeras cosas de una vez.",
+      "notas": {
+       "1": "La meta es una flecha.",
+       "2": "La hipótesis es una «o»: dos casos.",
+       "3": "Si tenemos *p*, la meta `q ∨ p` se demuestra por la derecha…",
+       "4": "…con `hp`.",
+       "5": "Si tenemos *q*, por la izquierda…",
+       "6": "…con `hq`.",
+       "7": "`rintro ⟨hp, hq | hr⟩` supone, separa la «y» y parte la «o», todo en un paso: dos casos.",
+       "8": "En el primer caso tenemos *p* y *q*: la izquierda.",
+       "10": "En el segundo, *p* y *r*: la derecha."
+      }
+     },
+     "apartado": "4 · Juntar las piezas",
+     "ancla": "id-4-juntar-las-piezas",
+     "afondo": false
+    },
+    {
+     "id": "disyuncion-5",
+     "archivo": "datos/trazas/07-disyuncion-5.json",
+     "config": {
+      "titulo": "¿Toda afirmación es verdadera o falsa?",
+      "etiqueta": "a fondo · by_cases · Classical.em · axiomas",
+      "idea": "`p ∨ ¬p` es el principio del tercero excluido. Lean lo demuestra para cualquier *p*, pero `#print axioms` delata que hace falta un axioma: `Classical.choice`. Para `n ≤ 5` no, porque se puede calcular.",
+      "notas": {
+       "1": "Dos casos: *p* cierta o *p* falsa.",
+       "4": "En el caso `neg`, la meta `¬p` es justo la hipótesis."
+      }
+     },
+     "apartado": "5 · El tercero excluido",
+     "ancla": "id-5-el-tercero-excluido",
+     "afondo": true
+    }
+   ]
+  },
+  {
+   "nombre": "08-negacion",
+   "slug": "negacion",
+   "titulo": "Negación y absurdo",
+   "url": "capitulos/negacion",
+   "ejemplos": [
+    {
+     "id": "negacion-1",
+     "archivo": "datos/trazas/08-negacion-1.json",
+     "config": {
+      "titulo": "Si fuera así, sería absurdo",
+      "etiqueta": "¬ · ≠ · intro · False",
+      "idea": "`¬p` es `p → False`. Se demuestra como cualquier flecha: con `intro`, que supone *p* y deja la meta `False`. Después hay que encontrar la contradicción.",
+      "notas": {
+       "1": "Suponemos que 2 + 2 = 5. La meta pasa a ser `False`: hay que ver que eso es absurdo.",
+       "2": "`norm_num at h` calcula 2 + 2 y ve que `h` es falsa. Una hipótesis falsa cierra la meta.",
+       "3": "`n ≠ 4` es `¬(n = 4)`: se supone `n = 4`.",
+       "4": "Con `h`, la hipótesis `h4` pasa a decir `3 = 4`.",
+       "5": "`3 = 4` es falso: contradicción."
+      }
+     },
+     "apartado": "1 · Demostrar que algo no pasa",
+     "ancla": "id-1-demostrar-que-algo-no-pasa",
+     "afondo": false
+    },
+    {
+     "id": "negacion-2",
+     "archivo": "datos/trazas/08-negacion-2.json",
+     "config": {
+      "titulo": "Hipótesis que se contradicen",
+      "etiqueta": "exfalso · contradiction · omega",
+      "idea": "Si las hipótesis se contradicen, la meta da igual. `exfalso` la cambia por `False`, y `hnp hp` es una prueba de `False`. `contradiction` busca sola la contradicción.",
+      "notas": {
+       "1": "`exfalso`: en lugar de *q*, demostraremos `False`. Si llegamos a algo imposible, cualquier meta queda demostrada.",
+       "2": "`hnp : ¬p` es `p → False`. Aplicada a `hp`, da `False`.",
+       "3": "`contradiction` encuentra `hp` y `hnp` y cierra la meta en un paso.",
+       "4": "*n* < 3 y *n* > 5 no pueden pasar a la vez. `omega` lo ve, y por eso demuestra hasta *n* = 100."
+      }
+     },
+     "apartado": "2 · Usar una negación: de lo falso, cualquier cosa",
+     "ancla": "id-2-usar-una-negaci-n-de-lo-falso-cualquier-cosa",
+     "afondo": false
+    },
+    {
+     "id": "negacion-3",
+     "archivo": "datos/trazas/08-negacion-3.json",
+     "config": {
+      "titulo": "Supongamos que no",
+      "etiqueta": "by_contra · push Not · nlinarith",
+      "idea": "`by_contra hc` supone lo contrario de la meta y pide llegar a `False`. `push Not` reescribe la negación de una forma más útil.",
+      "notas": {
+       "1": "«Supongamos que *n* no es ≤ 3.» La meta pasa a ser `False`.",
+       "2": "`¬n ≤ 3` es lo mismo que `3 < n`: `push Not` lo reescribe.",
+       "3": "Si *n* > 3, entonces *n* · *n* > 9, contra `h`. `nlinarith` multiplica las desigualdades y encuentra la contradicción."
+      }
+     },
+     "apartado": "3 · Reducción al absurdo",
+     "ancla": "id-3-reducci-n-al-absurdo",
+     "afondo": false
+    },
+    {
+     "id": "negacion-4",
+     "archivo": "datos/trazas/08-negacion-4.json",
+     "config": {
+      "titulo": "Ni lo uno ni lo otro",
+      "etiqueta": "De Morgan · Or.inl · push Not",
+      "idea": "De «no (*p* o *q*)» salen «no *p*» y «no *q*»: si tuviéramos *p*, tendríamos *p* o *q*, contra la hipótesis. `push Not` hace estas transformaciones solo.",
+      "notas": {
+       "1": "Suponemos `¬(p ∨ q)`.",
+       "2": "Hay que demostrar dos negaciones.",
+       "3": "Para `¬p`: suponemos *p*…",
+       "4": "…y entonces `Or.inl hp` es una prueba de `p ∨ q`, que contradice `h`.",
+       "5": "Igual con *q*…",
+       "6": "…por la derecha: `Or.inr hq`.",
+       "7": "«No es cierto que *x* ≤ *y*» pasa a ser «*y* < *x*».",
+       "9": "«No es cierto que *p* y *q*» pasa a ser «si *p*, entonces no *q*»."
+      }
+     },
+     "apartado": "4 · Negar lo compuesto",
+     "ancla": "id-4-negar-lo-compuesto",
+     "afondo": false
+    },
+    {
+     "id": "negacion-5",
+     "archivo": "datos/trazas/08-negacion-5.json",
+     "config": {
+      "titulo": "Dos «no» se anulan… con un axioma",
+      "etiqueta": "a fondo · ¬¬ · by_contra · axiomas",
+      "idea": "De *p* sale ¬¬*p* sin más. Al revés, de ¬¬*p* a *p*, hace falta la reducción al absurdo, y `#print axioms` delata que usa `Classical.choice`.",
+      "notas": {
+       "1": "`¬¬p` es `¬p → False`: se supone `¬p`…",
+       "2": "…y con `hp` se llega a `False`.",
+       "3": "Para quitar la doble negación hace falta `by_contra`: suponemos `¬p`…",
+       "4": "…y `h : ¬¬p` aplicada a eso da `False`."
+      }
+     },
+     "apartado": "5 · Doble negación",
+     "ancla": "id-5-doble-negaci-n",
+     "afondo": true
+    }
+   ]
+  },
+  {
+   "nombre": "09-cuantificadores",
+   "slug": "cuantificadores",
+   "titulo": "Para todo y existe",
+   "url": "capitulos/cuantificadores",
+   "ejemplos": [
+    {
+     "id": "cuantificadores-1",
+     "archivo": "datos/trazas/09-cuantificadores-1.json",
+     "config": {
+      "titulo": "Lo que vale para todos vale para este",
+      "etiqueta": "∀ · h a · specialize",
+      "idea": "Una hipótesis «para todo *x*» se usa dándole un valor concreto: `hf 3` es la igualdad para *x* = 3. `specialize` hace lo mismo y cambia la hipótesis por ese caso.",
+      "notas": {
+       "1": "`hf 3` es `f 3 = 2 * 3 + 1`. `rw` cambia `f 3` por `2 * 3 + 1`, y `2 * 3 + 1 = 7` se cierra calculando.",
+       "2": "`specialize h 12345` cambia `h`, que hablaba de todos los *n*, por el caso *n* = 12345.",
+       "3": "Y es justo la meta."
+      }
+     },
+     "apartado": "1 · Usar un «para todo»",
+     "ancla": "id-1-usar-un-para-todo",
+     "afondo": false
+    },
+    {
+     "id": "cuantificadores-2",
+     "archivo": "datos/trazas/09-cuantificadores-2.json",
+     "config": {
+      "titulo": "Basta con un ejemplo",
+      "etiqueta": "∃ · use",
+      "idea": "Para demostrar que existe un número con una propiedad, se da uno. `use 7` propone *n* = 7, y la meta pasa a ser `7 * 7 = 49`, que `use` comprueba calculando.",
+      "notas": {
+       "1": "Con *n* = 7 queda `7 * 7 = 49`. `use` prueba `rfl` al terminar, como `rw`, y la cierra.",
+       "2": "`Even 10` quiere decir «existe *r* tal que 10 = *r* + *r*». Con *r* = 5, `10 = 5 + 5` se cierra solo."
+      }
+     },
+     "apartado": "2 · Demostrar un «existe»: dar un ejemplo",
+     "ancla": "id-2-demostrar-un-existe-dar-un-ejemplo",
+     "afondo": false
+    },
+    {
+     "id": "cuantificadores-3",
+     "archivo": "datos/trazas/09-cuantificadores-3.json",
+     "config": {
+      "titulo": "La suma de dos pares es par",
+      "etiqueta": "∃ · obtain · use · ring",
+      "idea": "Se sacan los números que dan las hipótesis (*a* = *x* + *x*, *b* = *y* + *y*), se propone el ejemplo para la meta (*x* + *y*) y se comprueba con álgebra.",
+      "notas": {
+       "1": "«Como *a* es par, sea *x* tal que *a* = *x* + *x*.» `ha` desaparece y entran `x` y `hx`.",
+       "2": "Lo mismo con *b*.",
+       "3": "La meta pide un *r* con *a* + *b* = *r* + *r*. Proponemos *r* = *x* + *y*.",
+       "4": "Cambiamos *a* y *b* por lo que valen.",
+       "5": "Queda una igualdad de álgebra: `ring` la comprueba."
+      }
+     },
+     "apartado": "3 · Usar un «existe»: ponerle nombre",
+     "ancla": "id-3-usar-un-existe-ponerle-nombre",
+     "afondo": false
+    },
+    {
+     "id": "cuantificadores-4",
+     "archivo": "datos/trazas/09-cuantificadores-4.json",
+     "config": {
+      "titulo": "El orden de los cuantificadores",
+      "etiqueta": "∀∃ · ¬∃∀ · push Not",
+      "idea": "Cada cuantificador se trata con su regla, de fuera hacia dentro. En el segundo ejemplo, suponer que existe el natural más grande lleva a una contradicción.",
+      "notas": {
+       "1": "Primero el ∀: sea *n* cualquiera.",
+       "2": "El *m* depende de *n*: proponemos *n* + 1.",
+       "4": "Suponemos que existe un *n* mayor o igual que todos. `intro` lo separa: el *n* y la propiedad `hn`.",
+       "5": "`hn` vale para todo *m*: lo usamos con *m* = *n* + 1.",
+       "6": "*n* + 1 ≤ *n* es imposible.",
+       "7": "«No todos son ≤ 10» pasa a ser «alguno es > 10».",
+       "8": "Por ejemplo, 11."
+      }
+     },
+     "apartado": "4 · Cuantificadores juntos",
+     "ancla": "id-4-cuantificadores-juntos",
+     "afondo": false
+    },
+    {
+     "id": "cuantificadores-5",
+     "archivo": "datos/trazas/09-cuantificadores-5.json",
+     "config": {
+      "titulo": "Un testigo y su certificado",
+      "etiqueta": "a fondo · ⟨ , ⟩ · Exists.intro",
+      "idea": "Una prueba de `∃ x, P x` es una pareja: un objeto, el **testigo**, y una prueba de que cumple `P`. Se puede escribir directamente entre ángulos, como una «y».",
+      "notas": {}
+     },
+     "apartado": "5 · Un «existe» es una pareja",
+     "ancla": "id-5-un-existe-es-una-pareja",
+     "afondo": true
+    }
+   ]
+  },
+  {
+   "nombre": "10-calc",
+   "slug": "calc",
+   "titulo": "Igualdad y calc",
+   "url": "capitulos/calc",
+   "ejemplos": [
+    {
+     "id": "calc-1",
+     "archivo": "datos/trazas/10-calc-1.json",
+     "config": {
+      "titulo": "Reflexiva, simétrica, transitiva",
+      "etiqueta": "symm · trans · rfl",
+      "idea": "Tres formas de llegar a `c = a`: reescribiendo, dando la vuelta a la meta con `symm` y encadenando con `trans`, o escribiendo la prueba directamente.",
+      "notas": {
+       "1": "`rw` cambia `a` por `b` y después `b` por `c`: queda `c = c`, que se cierra con `rfl`.",
+       "2": "`symm` da la vuelta a la meta: de `c = a` pasa a `a = c`.",
+       "3": "`h1.trans h2` encadena `a = b` y `b = c` en `a = c`."
+      }
+     },
+     "apartado": "1 · Las propiedades de la igualdad",
+     "ancla": "id-1-las-propiedades-de-la-igualdad",
+     "afondo": false
+    },
+    {
+     "id": "calc-2",
+     "archivo": "datos/trazas/10-calc-2.json",
+     "config": {
+      "titulo": "La cuenta, con su porqué",
+      "etiqueta": "calc · _ · :=",
+      "idea": "Cada eslabón de `calc` es una meta pequeña con su propia prueba. Lean comprueba que la cadena empieza en `a + b`, acaba en `9` y que cada eslabón está demostrado.",
+      "notas": {
+       "2": "Primer eslabón: `a + b = 2 * b + b`, porque *a* = 2*b*.",
+       "3": "Segundo: `2 * b + b = 3 * b`. El `_` es el final del eslabón anterior. Es álgebra: `ring`.",
+       "4": "Tercero: `3 * b = 9`, porque *b* = 3."
+      }
+     },
+     "apartado": "2 · Una cadena de igualdades",
+     "ancla": "id-2-una-cadena-de-igualdades",
+     "afondo": false
+    },
+    {
+     "id": "calc-3",
+     "archivo": "datos/trazas/10-calc-3.json",
+     "config": {
+      "titulo": "Mezclar = y ≤",
+      "etiqueta": "calc · ≤ · nlinarith",
+      "idea": "Una cadena puede mezclar igualdades y desigualdades. Con algún `≤` y ningún `<`, la cadena demuestra `≤` entre el principio y el final.",
+      "notas": {
+       "2": "*a*² se escribe *a* · *a*: álgebra.",
+       "3": "*a* · *a* ≤ *a* · *b*, porque *a* ≤ *b* y *a* ≥ 0: multiplicar por un número no negativo no cambia el sentido.",
+       "4": "*a* · *b* ≤ *b* · *b*: ahora se multiplica por *b*, que también es ≥ 0 (porque 0 ≤ *a* ≤ *b*).",
+       "5": "Y *b* · *b* es *b*²."
+      }
+     },
+     "apartado": "3 · Cadenas de desigualdades",
+     "ancla": "id-3-cadenas-de-desigualdades",
+     "afondo": false
+    },
+    {
+     "id": "calc-4",
+     "archivo": "datos/trazas/10-calc-4.json",
+     "config": {
+      "titulo": "Lean señala el eslabón que falla",
+      "etiqueta": "calc · error",
+      "espera_error": true,
+      "idea": "El segundo eslabón es cierto (2² + 1 = 4 + 1), pero su justificación no sirve: `rw [h]` busca una *x* que ya no está. Lean marca justo ese eslabón; los demás están bien.",
+      "notas": {
+       "2": "Bien: *x* pasa a ser 2.",
+       "3": "En `2 ^ 2 + 1 = 4 + 1` no hay ninguna *x*: `rw [h]` no tiene nada que cambiar. Aquí habría que poner `norm_num`.",
+       "4": "Este eslabón está bien. Lean sigue comprobando aunque otro haya fallado."
+      }
+     },
+     "apartado": "4 · Un eslabón mal justificado",
+     "ancla": "id-4-un-eslab-n-mal-justificado",
+     "afondo": false
+    },
+    {
+     "id": "calc-5",
+     "archivo": "datos/trazas/10-calc-5.json",
+     "config": {
+      "titulo": "Una igualdad deja cambiar una cosa por otra en cualquier sitio",
+      "etiqueta": "a fondo · Eq · ▸ · subst",
+      "idea": "`Eq` es un tipo con una sola forma de construirlo: `Eq.refl a : a = a`. De ahí sale todo lo demás, incluida la regla de que con `n = m` se puede cambiar *n* por *m* en cualquier afirmación.",
+      "notas": {
+       "1": "`subst h` hace desaparecer *m*: lo sustituye por *n* en todo el panel, y `h` ya no hace falta.",
+       "2": "Y la meta es justo `hn`."
+      }
+     },
+     "apartado": "5 · Qué es `=` para Lean",
+     "ancla": "id-5-qu-es-para-lean",
      "afondo": true
     }
    ]
