@@ -18,9 +18,15 @@ import { dirname, join } from "node:path";
 import { TACTICAS, ORDENES } from "../widgets/metas.mjs";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
-// Los capítulos que entran en el laboratorio (partes I y II). Se amplía añadiendo nombres aquí.
-const LISTA = ["01-calculadora", "02-funciones", "03-proposiciones", "04-panel", "05-reescribir",
-  "06-implicacion", "07-disyuncion", "08-negacion", "09-cuantificadores", "10-calc"];
+// Los capítulos que entran en el laboratorio: todo el libro (partes I a V y los dos proyectos).
+const LISTA = [
+  "01-calculadora", "02-funciones", "03-proposiciones", "04-panel", "05-reescribir",
+  "06-implicacion", "07-disyuncion", "08-negacion", "09-cuantificadores", "10-calc",
+  "11-induccion", "12-divisibilidad", "13-desigualdades", "14-ring", "15-congruencias",
+  "16-conjuntos", "17-inyectivas", "18-sucesiones", "19-continuidad", "20-buscar",
+  "21-prop-tipos", "22-universos", "23-automaticas", "24-nucleo", "25-tacticas",
+  "26-fabricante", "27-rsa",
+];
 const PROYECTO_EDITOR = "mathlib-stable";
 
 // El identificador que MyST da a un título (comprobado con los .json de la web construida):
@@ -77,7 +83,17 @@ async function versionEditor() {
 const mathlibLibro = JSON.parse(readFileSync(join(RAIZ, "herramientas", "lean", "lake-manifest.json"), "utf8"))
   .packages.find(p => p.name === "mathlib").rev.slice(0, 7);
 
-const capitulos = LISTA.map(leeCapitulo);
+// La parte de cada capítulo, del índice del libro (myst.yml): «- title: Parte …» y sus «children»
+function partes() {
+  const r = {}; let actual = null;
+  for (const l of readFileSync(join(RAIZ, "myst.yml"), "utf8").split("\n")) {
+    const t = l.match(/^\s*- title:\s*(.*)$/); if (t) { actual = t[1].trim(); continue; }
+    const f = l.match(/^\s*- file:\s*capitulos\/(.*)\.md\s*$/); if (f && /^\s{8,}-/.test(l)) r[f[1]] = actual;
+  }
+  return r;
+}
+const PARTE = partes();
+const capitulos = LISTA.map(leeCapitulo).map(c => ({ ...c, parte: PARTE[c.nombre] || null, numero: +(c.nombre.match(/^(\d+)/) || [, 0])[1] }));
 const libro = readFileSync(join(RAIZ, "herramientas", "lean", "lean-toolchain"), "utf8").trim() + " · mathlib " + mathlibLibro;
 const editor = await versionEditor();
 const indice = {

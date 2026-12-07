@@ -178,7 +178,9 @@
      "ancla": "id-5-lo-que-eval-no-sabe-hacer-con-los-reales",
      "afondo": true
     }
-   ]
+   ],
+   "parte": "Parte I · Primeros pasos",
+   "numero": 1
   },
   {
    "nombre": "02-funciones",
@@ -270,7 +272,9 @@
      "ancla": "id-5-lean-exige-que-la-recursi-n-termine",
      "afondo": true
     }
-   ]
+   ],
+   "parte": "Parte I · Primeros pasos",
+   "numero": 2
   },
   {
    "nombre": "03-proposiciones",
@@ -363,7 +367,9 @@
      "ancla": "id-5-por-qu-n-0-s-y-0-n-no",
      "afondo": true
     }
-   ]
+   ],
+   "parte": "Parte I · Primeros pasos",
+   "numero": 3
   },
   {
    "nombre": "04-panel",
@@ -462,7 +468,9 @@
      "ancla": "id-5-nombres-que-no-se-pueden-escribir",
      "afondo": true
     }
-   ]
+   ],
+   "parte": "Parte I · Primeros pasos",
+   "numero": 4
   },
   {
    "nombre": "05-reescribir",
@@ -560,7 +568,9 @@
      "ancla": "id-5-qu-cambia-exactamente-rw",
      "afondo": true
     }
-   ]
+   ],
+   "parte": "Parte I · Primeros pasos",
+   "numero": 5
   },
   {
    "nombre": "06-implicacion",
@@ -658,7 +668,9 @@
      "ancla": "id-5-una-implicaci-n-es-una-funci-n",
      "afondo": true
     }
-   ]
+   ],
+   "parte": "Parte II · Lógica",
+   "numero": 6
   },
   {
    "nombre": "07-disyuncion",
@@ -764,7 +776,9 @@
      "ancla": "id-5-el-tercero-excluido",
      "afondo": true
     }
-   ]
+   ],
+   "parte": "Parte II · Lógica",
+   "numero": 7
   },
   {
    "nombre": "08-negacion",
@@ -866,7 +880,9 @@
      "ancla": "id-5-doble-negaci-n",
      "afondo": true
     }
-   ]
+   ],
+   "parte": "Parte II · Lógica",
+   "numero": 8
   },
   {
    "nombre": "09-cuantificadores",
@@ -960,7 +976,9 @@
      "ancla": "id-5-un-existe-es-una-pareja",
      "afondo": true
     }
-   ]
+   ],
+   "parte": "Parte II · Lógica",
+   "numero": 9
   },
   {
    "nombre": "10-calc",
@@ -1054,7 +1072,1919 @@
      "ancla": "id-5-qu-es-para-lean",
      "afondo": true
     }
-   ]
+   ],
+   "parte": "Parte II · Lógica",
+   "numero": 10
+  },
+  {
+   "nombre": "11-induccion",
+   "slug": "induccion",
+   "titulo": "Inducción",
+   "url": "capitulos/induccion",
+   "ejemplos": [
+    {
+     "id": "induccion-1",
+     "archivo": "datos/trazas/11-induccion-1.json",
+     "config": {
+      "titulo": "Base y paso",
+      "etiqueta": "induction · zero · succ · ih",
+      "idea": "`induction n` parte la meta en dos: el caso base, con *n* = 0, y el paso, que lleva como hipótesis la misma afirmación para el número anterior.",
+      "notas": {
+       "1": "En `succ`, Lean aún no ha puesto nombres: `n✝` es el número y `a✝` la hipótesis de inducción (la cruz del capítulo 4).",
+       "2": "Base: 0 + 0 = 0, por cálculo.",
+       "3": "`case succ k ih` pone nombres: `k` y `ih : 0 + k = k`. `Nat.add_succ` saca el + 1 fuera: 0 + (*k* + 1) = (0 + *k*) + 1. Ahí aparece lo de *k*, y `ih` lo cambia por *k*."
+      }
+     },
+     "apartado": "1 · La primera inducción",
+     "ancla": "id-1-la-primera-inducci-n",
+     "afondo": false
+    },
+    {
+     "id": "induccion-2",
+     "archivo": "datos/trazas/11-induccion-2.json",
+     "config": {
+      "titulo": "1 + 2 + ⋯ + n, para todo n",
+      "etiqueta": "induction · rw [suma] · ring",
+      "idea": "El paso abre `suma (k + 1)` con su definición, `(k + 1) + suma k`. Así aparece `suma k`, y la hipótesis de inducción dice cuánto vale.",
+      "notas": {
+       "1": "En el paso, la hipótesis es la fórmula para el número anterior.",
+       "2": "Base: 2 · 0 = 0 · 1, por cálculo.",
+       "3": "Tres reescrituras: `suma` abre la definición, `mul_add` reparte el 2, e `ih` cambia `2 * suma k` por `k * (k + 1)`. Queda álgebra.",
+       "4": "`ring` comprueba que 2(*k* + 1) + *k*(*k* + 1) = (*k* + 1)(*k* + 2)."
+      }
+     },
+     "apartado": "2 · El teorema pendiente",
+     "ancla": "id-2-el-teorema-pendiente",
+     "afondo": false
+    },
+    {
+     "id": "induccion-3",
+     "archivo": "datos/trazas/11-induccion-3.json",
+     "config": {
+      "titulo": "Una ficha tira la siguiente",
+      "etiqueta": "induction · pow_succ · omega",
+      "idea": "Si *k* + 1 ≤ 2ᵏ, entonces *k* + 2 ≤ 2ᵏ · 2: basta duplicar la desigualdad. `pow_succ` escribe 2ᵏ⁺¹ como 2ᵏ · 2 para que se vea.",
+      "notas": {
+       "2": "Base: 0 + 1 ≤ 2⁰ = 1.",
+       "3": "`pow_succ` dice que *a*ⁿ⁺¹ = *a*ⁿ · *a*. La meta queda `k + 1 + 1 ≤ 2 ^ k * 2`.",
+       "4": "Con `ih : k + 1 ≤ 2 ^ k`, `omega` ve que *k* + 2 ≤ 2(*k* + 1) ≤ 2 · 2ᵏ. Trata 2ᵏ como un número desconocido."
+      }
+     },
+     "apartado": "3 · Inducción con desigualdades",
+     "ancla": "id-3-inducci-n-con-desigualdades",
+     "afondo": false
+    },
+    {
+     "id": "induccion-4",
+     "archivo": "datos/trazas/11-induccion-4.json",
+     "config": {
+      "titulo": "1 + 3 + 5 + ⋯ = n²",
+      "etiqueta": "∑ · sum_range_succ · ring",
+      "idea": "`sum_range_succ` separa el último término de la suma: lo que queda es la suma hasta *k*, y de esa habla la hipótesis de inducción.",
+      "notas": {
+       "2": "Base: la suma de ningún término es 0, y 0² = 0.",
+       "3": "`sum_range_succ` parte la suma hasta *k* + 1 en la suma hasta *k* más el término 2*k* + 1. Con `ih`, queda *k*² + (2*k* + 1).",
+       "4": "Y *k*² + 2*k* + 1 = (*k* + 1)²."
+      }
+     },
+     "apartado": "4 · Sumas con Σ",
+     "ancla": "id-4-sumas-con",
+     "afondo": false
+    },
+    {
+     "id": "induccion-5",
+     "archivo": "datos/trazas/11-induccion-5.json",
+     "config": {
+      "titulo": "Los naturales se construyen desde el cero",
+      "etiqueta": "a fondo · with · Nat.rec",
+      "idea": "Esta es la forma más habitual de escribir una inducción: con `with` y una rama `|` para cada caso. Debajo, `#print Nat` enseña por qué hay justo dos casos.",
+      "notas": {
+       "2": "Rama `zero`.",
+       "3": "Rama `succ`, con sus nombres puestos en la propia rama."
+      }
+     },
+     "apartado": "5 · Qué es la inducción para Lean",
+     "ancla": "id-5-qu-es-la-inducci-n-para-lean",
+     "afondo": true
+    }
+   ],
+   "parte": "Parte III · Inducción y números",
+   "numero": 11
+  },
+  {
+   "nombre": "12-divisibilidad",
+   "slug": "divisibilidad",
+   "titulo": "Divisibilidad y primos",
+   "url": "capitulos/divisibilidad",
+   "ejemplos": [
+    {
+     "id": "divisibilidad-1",
+     "archivo": "datos/trazas/12-divisibilidad-1.json",
+     "config": {
+      "titulo": "Dividir es que exista un cociente",
+      "etiqueta": "∣ · use · obtain",
+      "idea": "`a ∣ b` es «existe *c* con *b* = *a* · *c*». Se demuestra dando el cociente, y se usa sacándolo con `obtain`.",
+      "notas": {
+       "1": "Con cociente 4 queda `12 = 3 * 4`, que `use` comprueba calculando.",
+       "2": "De `a ∣ b` sale un cociente: `hx : b = a * x`.",
+       "3": "De `b ∣ c`, otro: `hy : c = b * y`.",
+       "4": "El cociente de *c* entre *a* será *x* · *y*.",
+       "5": "Cambiamos *c* y luego *b* por lo que valen.",
+       "6": "(*a* · *x*) · *y* = *a* · (*x* · *y*): asociativa."
+      }
+     },
+     "apartado": "1 · Qué es dividir",
+     "ancla": "id-1-qu-es-dividir",
+     "afondo": false
+    },
+    {
+     "id": "divisibilidad-2",
+     "archivo": "datos/trazas/12-divisibilidad-2.json",
+     "config": {
+      "titulo": "Si divide a los dos sumandos, divide a la suma",
+      "etiqueta": "dvd_add · dvd_mul_of_dvd_right",
+      "idea": "`dvd_add` parte «3 divide a una suma» en «3 divide a cada sumando». El primero es `ha`; el segundo, `2 * b`, sale de `hb`.",
+      "notas": {
+       "1": "`dvd_add ha` necesita una prueba más, la de que 3 divide a `2 * b`: esa queda como meta.",
+       "2": "Si 3 divide a *b*, divide a 2 · *b*: es `dvd_mul_of_dvd_right hb 2`."
+      }
+     },
+     "apartado": "2 · Propiedades con nombre",
+     "ancla": "id-2-propiedades-con-nombre",
+     "afondo": false
+    },
+    {
+     "id": "divisibilidad-3",
+     "archivo": "datos/trazas/12-divisibilidad-3.json",
+     "config": {
+      "titulo": "n³ + 2n es múltiplo de 3",
+      "etiqueta": "induction · have · dvd_add",
+      "idea": "En el paso, se escribe la expresión para *k* + 1 como la de *k* más un múltiplo de 3. La de *k* la cubre `ih`, y el resto es múltiplo de 3 a la vista.",
+      "notas": {
+       "2": "Base: 0³ + 2 · 0 = 0, y 3 divide a 0.",
+       "3": "La clave: (*k* + 1)³ + 2(*k* + 1) es lo de *k* más 3(*k*² + *k* + 1). `have` lo apunta…",
+       "4": "…y `ring` lo comprueba.",
+       "5": "Cambiamos la meta por esa forma.",
+       "6": "3 divide a lo de *k* (`ih`) y a 3 · (lo que sea) (`dvd_mul_right`): divide a la suma."
+      }
+     },
+     "apartado": "3 · Inducción y divisibilidad",
+     "ancla": "id-3-inducci-n-y-divisibilidad",
+     "afondo": false
+    },
+    {
+     "id": "divisibilidad-4",
+     "archivo": "datos/trazas/12-divisibilidad-4.json",
+     "config": {
+      "titulo": "Lo que Mathlib sabe de primos",
+      "etiqueta": "Nat.Prime · norm_num · factores",
+      "idea": "`norm_num` decide si un número concreto es primo. Mathlib sabe descomponer en factores, calcular el máximo común divisor y que hay infinitos primos.",
+      "notas": {
+       "1": "97 es primo: `norm_num` prueba los divisores posibles.",
+       "2": "91 = 7 · 13 no lo es."
+      }
+     },
+     "apartado": "4 · Primos",
+     "ancla": "id-4-primos",
+     "afondo": false
+    },
+    {
+     "id": "divisibilidad-5",
+     "archivo": "datos/trazas/12-divisibilidad-5.json",
+     "config": {
+      "titulo": "No hay un primo que sea el último",
+      "etiqueta": "a fondo · Euclides · minFac · by_contra",
+      "idea": "*p* es el menor factor primo de *n*! + 1. Si fuera *p* < *n*, dividiría a *n*! y a *n*! + 1, y por tanto a 1: absurdo.",
+      "notas": {
+       "1": "`set` da nombre a *p*, el menor divisor de *n*! + 1 distinto de 1 (`minFac`).",
+       "2": "*p* es primo, porque *n*! + 1 ≠ 1. Esa condición se demuestra dentro del paréntesis…",
+       "3": "…con *n*! > 0…",
+       "4": "…y `omega`.",
+       "5": "Proponemos *p* como el primo buscado; ya sabemos que es primo, falta *n* ≤ *p*.",
+       "6": "Reducción al absurdo: supongamos que no.",
+       "7": "Es decir, *p* < *n*.",
+       "8": "Entonces *p* divide a *n*! = 1 · 2 ⋯ *n*, porque es uno de los factores.",
+       "9": "Y *p* divide a *n*! + 1, porque es su menor divisor.",
+       "10": "Si divide a *n*! y a *n*! + 1, divide a 1.",
+       "11": "Pero un primo es mayor que 1, y solo 1 divide a 1: contradicción."
+      }
+     },
+     "apartado": "5 · La demostración de Euclides",
+     "ancla": "id-5-la-demostraci-n-de-euclides",
+     "afondo": true
+    }
+   ],
+   "parte": "Parte III · Inducción y números",
+   "numero": 12
+  },
+  {
+   "nombre": "13-desigualdades",
+   "slug": "desigualdades",
+   "titulo": "Desigualdades",
+   "url": "capitulos/desigualdades",
+   "ejemplos": [
+    {
+     "id": "desigualdades-1",
+     "archivo": "datos/trazas/13-desigualdades-1.json",
+     "config": {
+      "titulo": "Sumar sí, multiplicar con cuidado",
+      "etiqueta": "linarith · mul_le_mul · nlinarith",
+      "idea": "Las desigualdades se suman sin condiciones. Para multiplicar hace falta el signo: por un número ≥ 0 se conserva el sentido, por uno ≤ 0 se invierte.",
+      "notas": {
+       "1": "Sumar dos desigualdades: `linarith` lo hace sin pistas.",
+       "2": "Multiplicar por *c* ≥ 0 conserva el sentido. El teorema lleva la condición en el nombre: *nonneg*, «no negativo».",
+       "3": "Con *c* ≤ 0, el sentido se invierte: *b* · *c* ≤ *a* · *c*. `nlinarith` multiplica `h` por `hc` y lo encuentra."
+      }
+     },
+     "apartado": "1 · Las reglas del orden",
+     "ancla": "id-1-las-reglas-del-orden",
+     "afondo": false
+    },
+    {
+     "id": "desigualdades-2",
+     "archivo": "datos/trazas/13-desigualdades-2.json",
+     "config": {
+      "titulo": "Combinaciones lineales",
+      "etiqueta": "linarith · error",
+      "espera_error": true,
+      "idea": "`linarith` encuentra que sumando `h1` y `h2` sale 2*x* ≤ 6. En el segundo ejemplo no hay combinación lineal posible: *x*² es un producto, y para `linarith` es un número más, sin relación con *x*.",
+      "notas": {
+       "1": "Sumando `h1` y `h2`: 2*x* ≤ 6, es decir, *x* ≤ 3.",
+       "2": "Falla: el panel del error enseña la meta negada, `x ^ 2 + 1 < x`, y que no encontró contradicción."
+      }
+     },
+     "apartado": "2 · Qué hace `linarith`, y dónde no llega",
+     "ancla": "id-2-qu-hace-linarith-y-d-nde-no-llega",
+     "afondo": false
+    },
+    {
+     "id": "desigualdades-3",
+     "archivo": "datos/trazas/13-desigualdades-3.json",
+     "config": {
+      "titulo": "El cuadrado que lo explica todo",
+      "etiqueta": "nlinarith · sq_nonneg",
+      "idea": "`sq_nonneg (x - y)` es el dato 0 ≤ (*x* − *y*)². Con él, la desigualdad es lineal: basta desarrollar el cuadrado. La pista es la idea de la demostración.",
+      "notas": {
+       "1": "0 ≤ (*x* − *y*)² = *x*² − 2*xy* + *y*²: justo lo que se pide.",
+       "2": "0 ≤ (*x* − 1)² = *x*² − 2*x* + 1, así que *x*² + 1 ≥ 2*x*… y `nlinarith` combina lo que haga falta para llegar a *x*."
+      }
+     },
+     "apartado": "3 · Cuadrados: la pista que necesita `nlinarith`",
+     "ancla": "id-3-cuadrados-la-pista-que-necesita-nlinarith",
+     "afondo": false
+    },
+    {
+     "id": "desigualdades-4",
+     "archivo": "datos/trazas/13-desigualdades-4.json",
+     "config": {
+      "titulo": "Pieza a pieza",
+      "etiqueta": "gcongr · positivity",
+      "idea": "`gcongr` ve que los dos lados tienen la misma forma y compara pieza con pieza: *a*² con *b*² y 3*a* con 3*b*. `positivity` mira cómo está construida una expresión para ver su signo.",
+      "notas": {
+       "1": "Las dos piezas salen de *a* ≤ *b*. Para *a*² ≤ *b*² hace falta además 0 ≤ *a*: `gcongr` lo busca en `ha`.",
+       "2": "Un cuadrado es ≥ 0 y 1 es > 0: la suma es > 0."
+      }
+     },
+     "apartado": "4 · Monotonía y positividad",
+     "ancla": "id-4-monoton-a-y-positividad",
+     "afondo": false
+    },
+    {
+     "id": "desigualdades-5",
+     "archivo": "datos/trazas/13-desigualdades-5.json",
+     "config": {
+      "titulo": "(1 + x)ⁿ ≥ 1 + nx",
+      "etiqueta": "a fondo · inducción · nlinarith · ↑",
+      "idea": "En el paso, (1 + *x*)ᵏ⁺¹ = (1 + *x*)ᵏ · (1 + *x*) ≥ (1 + *kx*)(1 + *x*) = 1 + (*k* + 1)*x* + *kx*² ≥ 1 + (*k* + 1)*x*. Hace falta 1 + *x* ≥ 0 para multiplicar la hipótesis, y *kx*² ≥ 0 al final.",
+      "notas": {
+       "1": "Fíjate en la flecha ↑: *n* es natural y *x* real, y para multiplicarlos Lean convierte *n* en real.",
+       "2": "Base: 1 + 0 · *x* = 1 = (1 + *x*)⁰.",
+       "3": "Compara antes y después: la flecha ya no envuelve a *k* + 1, y ahora en la meta aparece ↑*k* · *x*, lo mismo que en `ih`.",
+       "4": "(1 + *x*)ᵏ⁺¹ = (1 + *x*)ᵏ · (1 + *x*).",
+       "5": "`nlinarith` multiplica `ih` por 1 + *x* ≥ 0 (que sale de `hx`) y usa *x*² ≥ 0 para el término que sobra."
+      }
+     },
+     "apartado": "5 · La desigualdad de Bernoulli",
+     "ancla": "id-5-la-desigualdad-de-bernoulli",
+     "afondo": true
+    }
+   ],
+   "parte": "Parte III · Inducción y números",
+   "numero": 13
+  },
+  {
+   "nombre": "14-ring",
+   "slug": "ring",
+   "titulo": "Álgebra con ring",
+   "url": "capitulos/ring",
+   "ejemplos": [
+    {
+     "id": "ring-1",
+     "archivo": "datos/trazas/14-ring-1.json",
+     "config": {
+      "titulo": "Las identidades notables, en una palabra",
+      "etiqueta": "ring",
+      "idea": "`ring` desarrolla cada lado hasta un polinomio ordenado y compara. Si salen iguales, la igualdad es cierta en cualquier anillo conmutativo.",
+      "notas": {
+       "1": "El cuadrado de una suma: el doble producto, 2*ab*, no se olvida.",
+       "2": "Suma por diferencia: los términos cruzados, *ab* y −*ab*, se anulan.",
+       "3": "Dividir entre 2 es multiplicar por ½, que es un número: ½*x* + ½*x* = *x*."
+      }
+     },
+     "apartado": "1 · Desarrollar y comparar",
+     "ancla": "id-1-desarrollar-y-comparar",
+     "afondo": false
+    },
+    {
+     "id": "ring-2",
+     "archivo": "datos/trazas/14-ring-2.json",
+     "config": {
+      "titulo": "Dos igualdades que no son de anillo",
+      "etiqueta": "ring · error",
+      "espera_error": true,
+      "idea": "La resta de los naturales no es la de un anillo (2 − 5 = 0), y *x*/*x* = 1 es falso si *x* = 0. Ninguna de las dos es cierta «en cualquier anillo», así que `ring` no puede.",
+      "notas": {
+       "1": "Falla: en ℕ la resta se queda en 0, y no es la operación inversa de la suma.",
+       "2": "`omega` sí conoce la resta de los naturales.",
+       "3": "Falla, y deja la meta en forma normal: `x * x⁻¹ = 1`. Para `ring`, *x*⁻¹ es una incógnita más."
+      }
+     },
+     "apartado": "2 · Donde `ring` no llega",
+     "ancla": "id-2-donde-ring-no-llega",
+     "afondo": false
+    },
+    {
+     "id": "ring-3",
+     "archivo": "datos/trazas/14-ring-3.json",
+     "config": {
+      "titulo": "Quitar denominadores con permiso",
+      "etiqueta": "field_simp · ring",
+      "idea": "`field_simp` busca en las hipótesis que los denominadores no son cero, multiplica en cruz y deja una igualdad de polinomios. La remata `ring`.",
+      "notas": {
+       "1": "Con `hx : x ≠ 0`, *x*/*x* se simplifica a 1 y la meta se cierra sola.",
+       "2": "Sin fracciones: `x + 1 + x = x * 2 + 1`. Es la suma de fracciones hecha en común denominador.",
+       "3": "Y eso ya es una igualdad de anillo."
+      }
+     },
+     "apartado": "3 · Denominadores: `field_simp`",
+     "ancla": "id-3-denominadores-field-simp",
+     "afondo": false
+    },
+    {
+     "id": "ring-4",
+     "archivo": "datos/trazas/14-ring-4.json",
+     "config": {
+      "titulo": "Tantas veces esta ecuación, más tantas aquella",
+      "etiqueta": "linear_combination",
+      "idea": "Le damos la combinación de hipótesis; `linear_combination` la resta de la meta y comprueba con `ring` que lo que queda es 0 = 0.",
+      "notas": {
+       "1": "(*x* + *y*) + (*x* − *y*) = 5 + 1, y entre 2: *x* = 3.",
+       "2": "Los coeficientes pueden ser expresiones: (*a* + *b*)(*a* − *b*) = *a*² − *b*²."
+      }
+     },
+     "apartado": "4 · Usar las hipótesis: `linear_combination`",
+     "ancla": "id-4-usar-las-hip-tesis-linear-combination",
+     "afondo": false
+    },
+    {
+     "id": "ring-5",
+     "archivo": "datos/trazas/14-ring-5.json",
+     "config": {
+      "titulo": "Anillos con y sin conmutativa",
+      "etiqueta": "a fondo · CommRing · noncomm_ring · ring_nf",
+      "espera_error": true,
+      "idea": "`[CommRing R]` dice «*R* es cualquier anillo conmutativo». La identidad vale para todos a la vez. Sin conmutativa, (*a* + *b*)² tiene cuatro términos: *ab* y *ba* no se juntan.",
+      "notas": {
+       "1": "Una prueba para ℤ, ℝ, los polinomios, los enteros módulo *n*… para todo anillo conmutativo.",
+       "2": "Falla: en un anillo cualquiera, *ab* y *ba* pueden ser distintos (las matrices, por ejemplo). El mensaje dice que ni siquiera la forma normal cambia la meta.",
+       "3": "`noncomm_ring` desarrolla sin conmutar: salen *ab* y *ba* por separado.",
+       "4": "`ring_nf` no demuestra nada: escribe la forma normal, `-6 - x + x ^ 2 = 0`, y la meta queda abierta."
+      }
+     },
+     "apartado": "5 · Qué es «un anillo» para `ring`",
+     "ancla": "id-5-qu-es-un-anillo-para-ring",
+     "afondo": true
+    }
+   ],
+   "parte": "Parte III · Inducción y números",
+   "numero": 14
+  },
+  {
+   "nombre": "15-congruencias",
+   "slug": "congruencias",
+   "titulo": "Congruencias y Fermat",
+   "url": "capitulos/congruencias",
+   "ejemplos": [
+    {
+     "id": "congruencias-1",
+     "archivo": "datos/trazas/15-congruencias-1.json",
+     "config": {
+      "titulo": "Mismo resto",
+      "etiqueta": "MOD · decide · add · mul",
+      "idea": "`a ≡ b [MOD n]` es, por definición, `a % n = b % n`. Las congruencias se suman y se multiplican como igualdades: es lo que permite calcular solo con restos.",
+      "notas": {
+       "1": "17 = 3 · 5 + 2: los dos dan resto 2 al dividir entre 5. `decide` hace la cuenta.",
+       "2": "`h1.add h2`: sumar dos congruencias del mismo módulo da otra congruencia.",
+       "3": "`h1.mul h2`: y multiplicarlas, también."
+      }
+     },
+     "apartado": "1 · Congruencias",
+     "ancla": "id-1-congruencias",
+     "afondo": false
+    },
+    {
+     "id": "congruencias-2",
+     "archivo": "datos/trazas/15-congruencias-2.json",
+     "config": {
+      "titulo": "Cambiar un número por su resto",
+      "etiqueta": "pow · simpa · norm_num",
+      "idea": "Como 4 ≡ 1 (mód 3), cualquier potencia de 4 es congruente con la misma potencia de 1, que es 1. Un número se puede cambiar por su resto antes de elevar.",
+      "notas": {
+       "1": "El punto de partida: 4 y 1 dan el mismo resto al dividir entre 3.",
+       "2": "`decide` lo comprueba: 4 % 3 = 1 = 1 % 3.",
+       "3": "Elevando los dos lados a *n*: `h2 : 4 ^ n ≡ 1 ^ n [MOD 3]`.",
+       "4": "`simpa` simplifica 1ⁿ a 1 en `h2`, y ya es la meta.",
+       "5": "2¹⁰⁰ tiene 31 cifras, pero `norm_num` calcula el resto sin despeinarse."
+      }
+     },
+     "apartado": "2 · Calcular solo con restos",
+     "ancla": "id-2-calcular-solo-con-restos",
+     "afondo": false
+    },
+    {
+     "id": "congruencias-3",
+     "archivo": "datos/trazas/15-congruencias-3.json",
+     "config": {
+      "titulo": "El reloj de n horas",
+      "etiqueta": "ZMod · decide",
+      "idea": "En `ZMod n` cada número es su resto. La suma y el producto dan la vuelta al llegar a *n*. Con *n* primo, todo lo que no es 0 tiene inverso; con *n* compuesto, no.",
+      "notas": {
+       "1": "3 · 2 = 6, que en el reloj de 5 horas es 1: 2 es el inverso de 3.",
+       "2": "4 + 5 = 9, y 9 − 7 = 2.",
+       "3": "3 · 2 = 6 = 0 en `ZMod 6`: dos números que no son 0 multiplican 0."
+      }
+     },
+     "apartado": "3 · Los restos como números: `ZMod n`",
+     "ancla": "id-3-los-restos-como-n-meros-zmod-n",
+     "afondo": false
+    },
+    {
+     "id": "congruencias-4",
+     "archivo": "datos/trazas/15-congruencias-4.json",
+     "config": {
+      "titulo": "aᵖ⁻¹ = 1",
+      "etiqueta": "Fermat · ZMod · ZMOD",
+      "idea": "El caso concreto se calcula con `decide`; el general es un teorema de Mathlib. `[Fact p.Prime]` es la forma de decirle a Lean, de una vez para siempre, que *p* es primo.",
+      "notas": {
+       "1": "Un caso: 3⁶ = 729, y 729 = 104 · 7 + 1.",
+       "2": "El teorema, para todo primo *p* y todo *a* ≠ 0 de `ZMod p`.",
+       "3": "La versión con enteros: si *a* y 7 no tienen factores comunes, *a*⁶ ≡ 1 (mód 7).",
+       "4": "`norm_num` comprueba que 7 es primo, lo que pide el teorema."
+      }
+     },
+     "apartado": "4 · El pequeño teorema de Fermat",
+     "ancla": "id-4-el-peque-o-teorema-de-fermat",
+     "afondo": false
+    },
+    {
+     "id": "congruencias-5",
+     "archivo": "datos/trazas/15-congruencias-5.json",
+     "config": {
+      "titulo": "El sueño del estudiante, módulo p",
+      "etiqueta": "a fondo · Fact · pow_card",
+      "idea": "En `ZMod 5`, *x*⁵ = *x* para todo *x*. Aplicado tres veces, la meta queda *a* + *b* = *a* + *b*. Es el «sueño del estudiante» (*a* + *b*)ᵖ = *a*ᵖ + *b*ᵖ, que solo es cierto módulo un primo.",
+      "notas": {
+       "1": "Primero, que 5 es primo, en la forma que piden los teoremas de `ZMod`: un `Fact`.",
+       "2": "`norm_num` lo comprueba.",
+       "3": "Tres veces *x*⁵ = *x*: (*a* + *b*)⁵ pasa a *a* + *b*, *a*⁵ a *a* y *b*⁵ a *b*. Queda *a* + *b* = *a* + *b*, y `rw` la cierra."
+      }
+     },
+     "apartado": "5 · Cerrar la grieta: (*a* + *b*)⁵ = *a*⁵ + *b*⁵",
+     "ancla": "id-5-cerrar-la-grieta-a-b-a-b",
+     "afondo": true
+    }
+   ],
+   "parte": "Parte III · Inducción y números",
+   "numero": 15
+  },
+  {
+   "nombre": "16-conjuntos",
+   "slug": "conjuntos",
+   "titulo": "Conjuntos",
+   "url": "capitulos/conjuntos",
+   "ejemplos": [
+    {
+     "id": "conjuntos-1",
+     "archivo": "datos/trazas/16-conjuntos-1.json",
+     "config": {
+      "titulo": "Ser elemento es cumplir la condición",
+      "etiqueta": "∈ · show · use · decide",
+      "idea": "*x* ∈ {*x* ∣ *p x*} significa, sin más, que *x* cumple *p*. `show` lo hace visible: la meta pasa de «4 está en los pares» a «4 es par».",
+      "notas": {
+       "1": "La meta es la misma, dicha de otra forma: pertenecer a {*x* ∣ *x* es par} es ser par.",
+       "2": "Y 4 es par porque 4 = 2 + 2 (capítulo 9: `Even n` es ∃ *r*, *n* = *r* + *r*).",
+       "3": "`decide` comprueba que 3 no es par: con números concretos, la condición se calcula."
+      }
+     },
+     "apartado": "1 · Pertenecer",
+     "ancla": "id-1-pertenecer",
+     "afondo": false
+    },
+    {
+     "id": "conjuntos-2",
+     "archivo": "datos/trazas/16-conjuntos-2.json",
+     "config": {
+      "titulo": "Sea x un elemento cualquiera",
+      "etiqueta": "⊆ · intro · simp only",
+      "idea": "*A* ⊆ *B* es un «para todo *x*, si *x* ∈ *A*, entonces *x* ∈ *B*». `intro x hx` toma el elemento y la hipótesis; lo que queda es aritmética.",
+      "notas": {
+       "1": "Un elemento cualquiera *x* y la hipótesis de que está en el primer conjunto. La meta: que está en el segundo.",
+       "2": "Se quita el disfraz de conjunto: `hx : x > 5` y la meta `x > 3`.",
+       "3": "De *x* > 5 sale *x* > 3."
+      }
+     },
+     "apartado": "2 · Estar contenido",
+     "ancla": "id-2-estar-contenido",
+     "afondo": false
+    },
+    {
+     "id": "conjuntos-3",
+     "archivo": "datos/trazas/16-conjuntos-3.json",
+     "config": {
+      "titulo": "∩ es «y», ∪ es «o»",
+      "etiqueta": "∩ · ∪ · .1 · left",
+      "idea": "Un elemento de *A* ∩ *B* está en *A* y en *B*: de un «y» se saca cada mitad con `.1` y `.2`. Para estar en *A* ∪ *B* basta estar en uno: se elige con `left` o `right`.",
+      "notas": {
+       "1": "`hx : x ∈ A ∩ B`: *x* está en *A* y en *B*.",
+       "2": "La primera mitad del «y» es justo lo que se pide.",
+       "3": "Ahora `hx : x ∈ A` y la meta `x ∈ A ∪ B`.",
+       "4": "Para estar en la unión, basta con estar en *A*: el lado izquierdo del «o».",
+       "5": "Y eso es `hx`."
+      }
+     },
+     "apartado": "3 · Intersección y unión",
+     "ancla": "id-3-intersecci-n-y-uni-n",
+     "afondo": false
+    },
+    {
+     "id": "conjuntos-4",
+     "archivo": "datos/trazas/16-conjuntos-4.json",
+     "config": {
+      "titulo": "Mismos elementos, mismo conjunto",
+      "etiqueta": "ext · constructor · rintro",
+      "idea": "`ext x` cambia la igualdad de conjuntos por un «si y solo si» sobre un elemento *x*. Cada sentido es un «y» que se desmonta y se vuelve a montar al revés.",
+      "notas": {
+       "1": "La meta pasa a ser `x ∈ A ∩ B ↔ x ∈ B ∩ A`.",
+       "2": "Un ↔ son dos implicaciones: una meta por sentido.",
+       "3": "Se supone *x* ∈ *A* ∩ *B* y se desmonta: `ha : x ∈ A`, `hb : x ∈ B`.",
+       "4": "Se monta el «y» en el otro orden.",
+       "5": "El sentido contrario, igual.",
+       "6": "Y la igualdad queda demostrada."
+      }
+     },
+     "apartado": "4 · Ser iguales: `ext`",
+     "ancla": "id-4-ser-iguales-ext",
+     "afondo": false
+    },
+    {
+     "id": "conjuntos-5",
+     "archivo": "datos/trazas/16-conjuntos-5.json",
+     "config": {
+      "titulo": "De Morgan para conjuntos",
+      "etiqueta": "a fondo · ext · simp only · push Not · Set",
+      "idea": "Tras `ext x` y quitar el disfraz de conjunto, la meta es De Morgan en lógica: ¬(*p* ∨ *q*) ↔ ¬*p* ∧ ¬*q*. Mathlib lo tiene ya demostrado como `Set.compl_union`.",
+      "notas": {
+       "1": "La meta: *x* ∈ (*A* ∪ *B*)ᶜ ↔ *x* ∈ *A*ᶜ ∩ *B*ᶜ.",
+       "2": "Se traduce cada símbolo: `¬(x ∈ A ∨ x ∈ B) ↔ x ∉ A ∧ x ∉ B`. Ya es lógica pura.",
+       "3": "La negación entra en el «o» y lo convierte en «y»: los dos lados quedan idénticos.",
+       "4": "Y lo que es idéntico se cierra con `rfl`.",
+       "5": "Lo mismo en una línea, con el teorema de Mathlib (lo encuentra `exact?`)."
+      }
+     },
+     "apartado": "5 · De Morgan, y qué es un conjunto en Lean",
+     "ancla": "id-5-de-morgan-y-qu-es-un-conjunto-en-lean",
+     "afondo": true
+    }
+   ],
+   "parte": "Parte IV · Matemáticas con Mathlib",
+   "numero": 16
+  },
+  {
+   "nombre": "17-inyectivas",
+   "slug": "inyectivas",
+   "titulo": "Funciones: inyectiva y sobreyectiva",
+   "url": "capitulos/inyectivas",
+   "ejemplos": [
+    {
+     "id": "inyectivas-1",
+     "archivo": "datos/trazas/17-inyectivas-1.json",
+     "config": {
+      "titulo": "Despejar hacia atrás",
+      "etiqueta": "Injective · intro · simp only",
+      "idea": "Para ver que *f* es inyectiva se toman dos valores con la misma imagen y se demuestra que eran el mismo. Con 2*a* + 1 = 2*b* + 1, basta despejar.",
+      "notas": {
+       "1": "Dos valores *a* y *b*, y la hipótesis de que van al mismo sitio. La meta: *a* = *b*.",
+       "2": "`h` lleva la función sin aplicar; `simp only` la aplica: `h : 2 * a + 1 = 2 * b + 1`.",
+       "3": "Restando 1 y dividiendo entre 2: *a* = *b*."
+      }
+     },
+     "apartado": "1 · Inyectiva: si dan lo mismo, eran iguales",
+     "ancla": "id-1-inyectiva-si-dan-lo-mismo-eran-iguales",
+     "afondo": false
+    },
+    {
+     "id": "inyectivas-2",
+     "archivo": "datos/trazas/17-inyectivas-2.json",
+     "config": {
+      "titulo": "Dos que van al mismo sitio",
+      "etiqueta": "¬ Injective · contraejemplo",
+      "idea": "«No inyectiva» es una negación: se supone que lo es y se llega a un absurdo. El absurdo lo da un contraejemplo: 1² = (−1)², así que la inyectividad obligaría a que 1 = −1.",
+      "notas": {
+       "1": "Se supone que *x*² es inyectiva. Hay que llegar a `False`.",
+       "2": "Se aplica `h` a 1 y −1. Antes hay que darle la prueba de que van al mismo sitio…",
+       "3": "…1² = (−1)², que comprueba `norm_num`. Sale `h1 : 1 = -1`.",
+       "4": "Y 1 = −1 es falso."
+      }
+     },
+     "apartado": "2 · No inyectiva: un contraejemplo",
+     "ancla": "id-2-no-inyectiva-un-contraejemplo",
+     "afondo": false
+    },
+    {
+     "id": "inyectivas-3",
+     "archivo": "datos/trazas/17-inyectivas-3.json",
+     "config": {
+      "titulo": "¿Quién llega a y?",
+      "etiqueta": "Surjective · use · obtain",
+      "idea": "Sobreyectiva es «para todo *y*, existe un *x* con *f x* = *y*»: se toma *y* y se da el *x*. Para ver que no lo es, basta un *y* al que nadie llegue.",
+      "notas": {
+       "1": "Un *y* cualquiera. Hay que encontrar quién va a él.",
+       "2": "El candidato sale de despejar *x* + 3 = *y*: *x* = *y* − 3.",
+       "3": "(*y* − 3) + 3 = *y*.",
+       "4": "Si 2*n* fuera sobreyectiva en ℕ, alguien llegaría al 1.",
+       "5": "Ese alguien es *n*, con `hn`.",
+       "6": "`hn : 2 * n = 1`.",
+       "7": "Un número par no puede ser 1."
+      }
+     },
+     "apartado": "3 · Sobreyectiva: dar el candidato",
+     "ancla": "id-3-sobreyectiva-dar-el-candidato",
+     "afondo": false
+    },
+    {
+     "id": "inyectivas-4",
+     "archivo": "datos/trazas/17-inyectivas-4.json",
+     "config": {
+      "titulo": "La composición de inyectivas es inyectiva",
+      "etiqueta": "∘ · apply",
+      "idea": "De *g*(*f a*) = *g*(*f b*), la inyectividad de *g* da *f a* = *f b*, y la de *f* da *a* = *b*. Con `apply` se razona hacia atrás, desde la meta.",
+      "notas": {
+       "1": "`h : (g ∘ f) a = (g ∘ f) b`. La meta: *a* = *b*.",
+       "2": "Como *f* es inyectiva, basta con *f a* = *f b*.",
+       "3": "Como *g* es inyectiva, basta con *g*(*f a*) = *g*(*f b*).",
+       "4": "Y eso es `h`: (*g* ∘ *f*) *a* es, por definición, *g*(*f a*)."
+      }
+     },
+     "apartado": "4 · Componer funciones",
+     "ancla": "id-4-componer-funciones",
+     "afondo": false
+    },
+    {
+     "id": "inyectivas-5",
+     "archivo": "datos/trazas/17-inyectivas-5.json",
+     "config": {
+      "titulo": "Ir y volver",
+      "etiqueta": "a fondo · Bijective · funext",
+      "idea": "Biyectiva es inyectiva ∧ sobreyectiva: `constructor` y cada mitad como antes. La inversa, *g*(*y*) = (*y* − 1)/2, compuesta con *f* da la identidad, y dos funciones son iguales si coinciden en cada punto.",
+      "notas": {
+       "1": "Dos metas: inyectiva y sobreyectiva.",
+       "2": "Inyectiva: dos valores con la misma imagen…",
+       "3": "…`h : 2 * a + 1 = 2 * b + 1`…",
+       "4": "…y despejando, *a* = *b*. En los reales, con `linarith`.",
+       "5": "Sobreyectiva: un *y* cualquiera.",
+       "6": "El candidato es la inversa: *x* = (*y* − 1)/2.",
+       "7": "2 · (*y* − 1)/2 + 1 = *y*.",
+       "8": "Dos funciones son iguales si dan lo mismo en cada *x*: `funext x`.",
+       "9": "(2*x* + 1 − 1)/2 = *x*: `simp` hace la cuenta."
+      }
+     },
+     "apartado": "5 · Biyectiva e inversa",
+     "ancla": "id-5-biyectiva-e-inversa",
+     "afondo": true
+    }
+   ],
+   "parte": "Parte IV · Matemáticas con Mathlib",
+   "numero": 17
+  },
+  {
+   "nombre": "18-sucesiones",
+   "slug": "sucesiones",
+   "titulo": "Sucesiones y límites",
+   "url": "capitulos/sucesiones",
+   "ejemplos": [
+    {
+     "id": "sucesiones-1",
+     "archivo": "datos/trazas/18-sucesiones-1.json",
+     "config": {
+      "titulo": "La sucesión constante",
+      "etiqueta": "Tiende · intro · use",
+      "idea": "La sucesión 5, 5, 5… tiende a 5: todos sus términos están a distancia 0 de 5, que es menos que cualquier ε positivo. Cualquier *N* sirve; tomamos 0.",
+      "notas": {
+       "1": "Llega el margen ε, con `hε : ε > 0`.",
+       "2": "El término a partir del cual se cumple: aquí vale cualquiera, así que 0.",
+       "3": "Un término *n* cualquiera a partir del 0. Queda `|(fun x => 5) n - 5| < ε`.",
+       "4": "`simp` aplica la función y hace la cuenta: |5 − 5| = 0. Queda `0 < ε`.",
+       "5": "Que es justo `hε`."
+      }
+     },
+     "apartado": "1 · La definición, con la sucesión más sencilla",
+     "ancla": "id-1-la-definici-n-con-la-sucesi-n-m-s-sencilla",
+     "afondo": false
+    },
+    {
+     "id": "sucesiones-2",
+     "archivo": "datos/trazas/18-sucesiones-2.json",
+     "config": {
+      "titulo": "Encontrar N en función de ε",
+      "etiqueta": "ε-N · Arquímedes · div_lt_iff₀",
+      "idea": "1/(*n* + 1) < ε equivale a *n* + 1 > 1/ε. Así que basta con un *N* mayor que 1/ε, y siempre hay uno: es la propiedad arquimediana. El resto es manejar las desigualdades con cuidado.",
+      "notas": {
+       "1": "Llega ε > 0.",
+       "2": "Un natural *N* mayor que 1/ε: `hN : 1 / ε < ↑N`. Que exista es la propiedad arquimediana.",
+       "3": "Ese es nuestro *N*.",
+       "4": "Un término *n* ≥ *N*.",
+       "5": "Se aplica la función: la meta queda `|1 / (↑n + 1) - 0| < ε`.",
+       "6": "*N* ≤ *n* como naturales, pasado a los reales…",
+       "7": "…con `exact_mod_cast`, que arregla las flechas ↑.",
+       "8": "Encadenando: 1/ε < *N* ≤ *n* < *n* + 1…",
+       "9": "…que comprueba `linarith`.",
+       "10": "Se quita el − 0 y el valor absoluto, porque el número es positivo…",
+       "11": "…cosa que comprueba `positivity`. Queda `1 / (↑n + 1) < ε`.",
+       "12": "Se pasa el denominador multiplicando…",
+       "13": "…porque es positivo: 1 < ε · (*n* + 1).",
+       "14": "Lo mismo en `h1`: 1 < (*n* + 1) · ε.",
+       "15": "Las dos dicen lo mismo, con los factores en otro orden."
+      }
+     },
+     "apartado": "2 · 1/(*n* + 1) tiende a 0",
+     "ancla": "id-2-1-n-1-tiende-a-0",
+     "afondo": false
+    },
+    {
+     "id": "sucesiones-3",
+     "archivo": "datos/trazas/18-sucesiones-3.json",
+     "config": {
+      "titulo": "ε/2 para cada uno",
+      "etiqueta": "ε/2 · max · desigualdad triangular",
+      "idea": "Se pide a cada sucesión que se acerque a menos de ε/2, se espera a que lo hagan las dos (el mayor de los dos *N*) y la desigualdad triangular suma los márgenes: ε/2 + ε/2 = ε.",
+      "notas": {
+       "1": "Llega ε > 0.",
+       "2": "Se usa la hipótesis sobre *a* con el margen ε/2: da un *N*₁…",
+       "3": "…y antes hay que ver que ε/2 > 0.",
+       "4": "Lo mismo con *b*: da un *N*₂…",
+       "5": "…con el mismo margen ε/2.",
+       "6": "Hay que esperar a las dos: el mayor de *N*₁ y *N*₂.",
+       "7": "Un término *n* a partir de ahí.",
+       "8": "Como *n* ≥ máx(*N*₁, *N*₂) ≥ *N*₁: `e₁ : |a n - L| < ε / 2`.",
+       "9": "Y como *n* ≥ *N*₂: `e₂ : |b n - M| < ε / 2`.",
+       "10": "La cadena de la pizarra, eslabón a eslabón.",
+       "11": "Reagrupar: (*aₙ* − *L*) + (*bₙ* − *M*).",
+       "12": "Sumar los márgenes de `e₁` y `e₂`.",
+       "13": "ε/2 + ε/2 = ε."
+      }
+     },
+     "apartado": "3 · El límite de una suma",
+     "ancla": "id-3-el-l-mite-de-una-suma",
+     "afondo": false
+    },
+    {
+     "id": "sucesiones-4",
+     "archivo": "datos/trazas/18-sucesiones-4.json",
+     "config": {
+      "titulo": "Tendsto es nuestro Tiende",
+      "etiqueta": "Tendsto · atTop · 𝓝",
+      "idea": "`Tendsto a atTop (𝓝 L)` se lee «*a* tiende a *L* cuando *n* va al infinito». `Metric.tendsto_atTop` la convierte en ε-*N*, con la distancia en vez del valor absoluto. Y las reglas de los límites ya están demostradas.",
+      "notas": {
+       "1": "La definición de Mathlib, traducida: `∀ ε > 0, ∃ N, ∀ n ≥ N, dist (a n) L < ε`.",
+       "2": "En los reales, la distancia es el valor absoluto de la resta.",
+       "3": "Y ya es, letra a letra, nuestra `Tiende`.",
+       "4": "El apartado 2, en una línea: Mathlib ya lo tiene.",
+       "5": "Constante más algo que tiende a 0: `.add` suma los límites. Sale 3 + 0…",
+       "6": "…y `simpa` lo simplifica a 3."
+      }
+     },
+     "apartado": "4 · La versión de Mathlib",
+     "ancla": "id-4-la-versi-n-de-mathlib",
+     "afondo": false
+    },
+    {
+     "id": "sucesiones-5",
+     "archivo": "datos/trazas/18-sucesiones-5.json",
+     "config": {
+      "titulo": "No se puede estar cerca de dos sitios",
+      "etiqueta": "a fondo · unicidad · por reducción al absurdo",
+      "idea": "Si *L* ≠ *M*, se toma como margen la mitad de la distancia entre ellos. Un término lejano estaría a menos de esa mitad de *L* y de *M*, y por la desigualdad triangular *L* y *M* estarían a menos de su propia distancia. Absurdo.",
+      "notas": {
+       "1": "Se supone *L* ≠ *M*. Hay que llegar a `False`.",
+       "2": "Entonces su distancia |*L* − *M*| es positiva.",
+       "3": "Margen: la mitad de esa distancia. *a* se acerca a *L* a menos de eso a partir de *N*₁…",
+       "4": "…(y la mitad de un positivo es positiva)…",
+       "5": "…y a *M* a partir de *N*₂.",
+       "6": "(Lo mismo para el segundo margen.)",
+       "7": "El término número máx(*N*₁, *N*₂) está cerca de *L*…",
+       "8": "…y cerca de *M*.",
+       "9": "Desigualdad triangular: |*L* − *M*| ≤ |*L* − *aₙ*| + |*aₙ* − *M*|.",
+       "10": "Se da la vuelta a `e₁`: |*L* − *aₙ*| < |*L* − *M*|/2.",
+       "11": "Sumando: |*L* − *M*| < |*L* − *M*|. Absurdo."
+      }
+     },
+     "apartado": "5 · El límite es único",
+     "ancla": "id-5-el-l-mite-es-nico",
+     "afondo": true
+    }
+   ],
+   "parte": "Parte IV · Matemáticas con Mathlib",
+   "numero": 18
+  },
+  {
+   "nombre": "19-continuidad",
+   "slug": "continuidad",
+   "titulo": "Continuidad y derivadas",
+   "url": "capitulos/continuidad",
+   "ejemplos": [
+    {
+     "id": "continuidad-1",
+     "archivo": "datos/trazas/19-continuidad-1.json",
+     "config": {
+      "titulo": "Un δ para cada ε",
+      "etiqueta": "ε-δ · refine · δ = ε/3",
+      "idea": "La recta 3*x* + 1 multiplica las distancias por 3: si *x* está a menos de δ de *a*, *f*(*x*) está a menos de 3δ de *f*(*a*). Para que 3δ sea ε, basta δ = ε/3.",
+      "notas": {
+       "1": "Llega el margen ε en las imágenes.",
+       "2": "Se da el δ, ε/3, y se deja un hueco para lo demás…",
+       "3": "…después de comprobar que ε/3 > 0.",
+       "4": "Un *x* cualquiera, con `hx : |x - a| < ε / 3`.",
+       "5": "Se aplica la función: la meta es `|3 * x + 1 - (3 * a + 1)| < ε`.",
+       "6": "Se cambia la resta por 3(*x* − *a*) y se separa el valor absoluto del producto…",
+       "7": "…después de comprobar con `ring` que la resta es 3(*x* − *a*). Queda `|3| * |x - a| < ε`.",
+       "8": "|3| = 3: queda `3 * |x - a| < ε`.",
+       "9": "De |*x* − *a*| < ε/3, multiplicando por 3."
+      }
+     },
+     "apartado": "1 · Continuidad con ε y δ",
+     "ancla": "id-1-continuidad-con-y",
+     "afondo": false
+    },
+    {
+     "id": "continuidad-2",
+     "archivo": "datos/trazas/19-continuidad-2.json",
+     "config": {
+      "titulo": "Continua por piezas",
+      "etiqueta": "Continuous · fun_prop",
+      "idea": "`fun_prop` descompone la función en piezas (potencias, senos, exponenciales) y usa que sumas, productos y composiciones de continuas son continuas. Es la forma de razonar de clase, hecha automática.",
+      "notas": {
+       "1": "Un polinomio: suma de una potencia y un múltiplo de *x*.",
+       "2": "Una composición: el seno de *x*².",
+       "3": "Un producto: exponencial por coseno."
+      }
+     },
+     "apartado": "2 · Continuidad con Mathlib: `fun_prop`",
+     "ancla": "id-2-continuidad-con-mathlib-fun-prop",
+     "afondo": false
+    },
+    {
+     "id": "continuidad-3",
+     "archivo": "datos/trazas/19-continuidad-3.json",
+     "config": {
+      "titulo": "La derivada de xⁿ",
+      "etiqueta": "HasDerivAt · deriv",
+      "idea": "`hasDerivAt_pow` es la regla de *x*ⁿ, ya demostrada: la derivada en *a* es *n*·*a*ⁿ⁻¹. Con *n* = 2 sale ↑2 · *a*²⁻¹, y `simpa` lo deja en 2*a*.",
+      "notas": {
+       "1": "La regla de la potencia con *n* = 2: `h : HasDerivAt (fun x => x ^ 2) (↑2 * a ^ (2 - 1)) a`.",
+       "2": "`simpa` arregla ↑2 · *a*²⁻¹ hasta dejarlo en 2*a*, y coincide con la meta.",
+       "3": "Dos funciones son iguales si coinciden en cada *x*: `⊢ deriv (fun x => x ^ 3) x = 3 * x ^ 2`.",
+       "4": "`simp` conoce la derivada de las potencias."
+      }
+     },
+     "apartado": "3 · Derivadas",
+     "ancla": "id-3-derivadas",
+     "afondo": false
+    },
+    {
+     "id": "continuidad-4",
+     "archivo": "datos/trazas/19-continuidad-4.json",
+     "config": {
+      "titulo": "Pieza a pieza",
+      "etiqueta": "fun_add · deriv_fun_add · ConvexOn",
+      "idea": "La derivada de *x*² + 3*x* sale sumando la de *x*² (regla de la potencia) y la de 3*x* (3 por la derivada de *x*). Y *x*² tiene forma ∪ en todo ℝ: cóncava en la convención del libro, `ConvexOn` en la de Mathlib.",
+      "notas": {
+       "1": "Potencia más 3 por la identidad: `h : HasDerivAt (fun i => i ^ 2 + 3 * i) (↑2 * a ^ (2 - 1) + 3 * 1) a`.",
+       "2": "`simpa` deja la derivada en 2*a* + 3.",
+       "3": "La derivada de la suma es la suma de las derivadas, si las dos piezas son derivables…",
+       "4": "…*x*², derivable…",
+       "5": "…y 3*x*, también. Queda `deriv (fun x => x ^ 2) a + deriv (HMul.hMul 3) a = 2 * a + 3`.",
+       "6": "`simp` calcula las dos derivadas y suma.",
+       "7": "*x*² tiene forma ∪ en todo ℝ. Mathlib lo dice para cualquier potencia par."
+      }
+     },
+     "apartado": "4 · Las reglas de derivar, y la forma ∪",
+     "ancla": "id-4-las-reglas-de-derivar-y-la-forma",
+     "afondo": false
+    },
+    {
+     "id": "continuidad-5",
+     "archivo": "datos/trazas/19-continuidad-5.json",
+     "config": {
+      "titulo": "El δ también depende de a",
+      "etiqueta": "a fondo · ε-δ · min",
+      "idea": "*x*² − *a*² = (*x* − *a*)(*x* + *a*). El primer factor lo controla δ; el segundo hay que acotarlo. Con |*x* − *a*| < 1, |*x* + *a*| ≤ 2|*a*| + 1, y basta δ = mín(1, ε/(2|*a*| + 1)).",
+      "notas": {
+       "1": "Llega ε > 0.",
+       "2": "El δ es el menor de dos números: 1 y ε/(2|*a*| + 1)…",
+       "3": "…y `positivity` sabe que el mínimo de dos positivos es positivo.",
+       "4": "Un *x* con |*x* − *a*| menor que ese mínimo.",
+       "5": "Como el mínimo es ≤ 1: |*x* − *a*| < 1.",
+       "6": "Como el mínimo es ≤ ε/(2|*a*| + 1): |*x* − *a*| < ε/(2|*a*| + 1).",
+       "7": "La cota del segundo factor: |*x* + *a*| ≤ 2|*a*| + 1…",
+       "8": "…por una cadena:",
+       "9": "*x* + *a* = (*x* − *a*) + 2*a*,",
+       "10": "desigualdad triangular y |2*a*| = 2|*a*|…",
+       "11": "…(|2| = 2)…",
+       "12": "…con |*x* − *a*| < 1,",
+       "13": "y se ordenan los sumandos.",
+       "14": "Se aplica la función: `|x ^ 2 - a ^ 2| < ε`.",
+       "15": "Se factoriza *x*² − *a*² y se separa el valor absoluto…",
+       "16": "…(la factorización la comprueba `ring`): `|x - a| * |x + a| < ε`.",
+       "17": "La cadena final, eslabón a eslabón.",
+       "18": "Se cambia |*x* + *a*| por su cota (`h3`).",
+       "19": "Se cambia |*x* − *a*| por la suya (`h2`); el factor 2|*a*| + 1 es positivo.",
+       "20": "Y se tacha el denominador: ε."
+      }
+     },
+     "apartado": "5 · *x*² es continua, con ε y δ",
+     "ancla": "id-5-x-es-continua-con-y",
+     "afondo": true
+    }
+   ],
+   "parte": "Parte IV · Matemáticas con Mathlib",
+   "numero": 19
+  },
+  {
+   "nombre": "20-buscar",
+   "slug": "buscar",
+   "titulo": "Buscar en Mathlib",
+   "url": "capitulos/buscar",
+   "ejemplos": [
+    {
+     "id": "buscar-1",
+     "archivo": "datos/trazas/20-buscar-1.json",
+     "config": {
+      "titulo": "Lean busca el teorema",
+      "etiqueta": "exact? · Try this",
+      "idea": "`exact?` recorre Mathlib buscando un teorema que, con las hipótesis que hay, dé **exactamente** la meta. Cuando lo encuentra, cierra la meta y escribe en los mensajes la línea `exact …` que puedes copiar en su lugar.",
+      "notas": {
+       "1": "Encuentra la conmutativa de la suma de naturales: `exact Nat.add_comm a b`.",
+       "2": "Un producto de no negativos es no negativo: `exact Left.mul_nonneg ha hb`. Usa las dos hipótesis.",
+       "3": "Se suman dos desigualdades miembro a miembro: `exact add_le_add h1 h2`."
+      }
+     },
+     "apartado": "1 · `exact?`: que Lean busque",
+     "ancla": "id-1-exact-que-lean-busque",
+     "afondo": false
+    },
+    {
+     "id": "buscar-2",
+     "archivo": "datos/trazas/20-buscar-2.json",
+     "config": {
+      "titulo": "Los hermanos de exact?",
+      "etiqueta": "apply? · simp?",
+      "idea": "`apply?` busca teoremas cuya conclusión encaje con la meta, aunque dejen cosas por demostrar. `simp?` simplifica como `simp` y dice qué reglas ha usado, para que puedas escribir un `simp only` con justo esas.",
+      "notas": {
+       "1": "Un número menor que otro es menor que la media de los dos. `apply?` encuentra `exact left_lt_add_div_two.mpr hab`: el teorema es un «si y solo si», y `.mpr` usa la implicación de derecha a izquierda.",
+       "2": "`simp?` cierra la meta con una sola regla y lo dice: `simp only [add_zero]`."
+      }
+     },
+     "apartado": "2 · `apply?`, `simp?` y `rw?`",
+     "ancla": "id-2-apply-simp-y-rw",
+     "afondo": false
+    },
+    {
+     "id": "buscar-3",
+     "archivo": "datos/trazas/20-buscar-3.json",
+     "config": {
+      "titulo": "El nombre es el enunciado",
+      "etiqueta": "#check · nombres de Mathlib",
+      "idea": "Cada nombre se lee de izquierda a derecha y dice lo que afirma el teorema. Lo que va antes de `of` es la conclusión; lo que va después, las hipótesis.",
+      "notas": {
+       "1": "*mul comm*: el producto conmuta, *a* · *b* = *b* · *a*.",
+       "2": "*add le add*: una suma ≤ otra suma, si cada sumando es ≤ el suyo (`h₁`, `h₂`).",
+       "3": "*sq nonneg*: el cuadrado es no negativo, 0 ≤ *a*².",
+       "4": "*abs mul*: el valor absoluto de un producto, |*a* · *b*| = |*a*| · |*b*|.",
+       "5": "*two mul*: dos por algo, 2 · *n* = *n* + *n*. El nombre describe el lado izquierdo.",
+       "6": "*le of lt*: ≤ a partir de <. La hipótesis va después de `of`.",
+       "7": "*lt of le of lt*: < a partir de un ≤ y un <, encadenados.",
+       "8": "El nombre lleva delante `Nat.Prime`: es un teorema sobre primos. Si `hp : p.Prime`, se puede escribir `hp.two_le`."
+      }
+     },
+     "apartado": "3 · Los nombres se leen",
+     "ancla": "id-3-los-nombres-se-leen",
+     "afondo": false
+    },
+    {
+     "id": "buscar-4",
+     "archivo": "datos/trazas/20-buscar-4.json",
+     "config": {
+      "titulo": "Adivinar el nombre",
+      "etiqueta": "sq_nonneg · mul_pos · notación de punto",
+      "idea": "Se lee la meta como una frase y se traduce a un nombre: «cuadrado no negativo» es `sq_nonneg`, «producto positivo» es `mul_pos`. Si el nombre existe y encaja, la meta se cierra.",
+      "notas": {
+       "1": "*sq nonneg*, aplicado a *x* − *y*: 0 ≤ (*x* − *y*)².",
+       "2": "*mul pos*: producto de positivos, con las dos hipótesis.",
+       "3": "Notación de punto: `hp.two_le` es `Nat.Prime.two_le hp`.",
+       "4": "Un nombre largo, que se lee entero: *mul le mul of nonneg right*. Producto ≤ producto, a partir de un factor no negativo a la derecha (*c*)."
+      }
+     },
+     "apartado": "4 · Adivinar y comprobar",
+     "ancla": "id-4-adivinar-y-comprobar",
+     "afondo": false
+    },
+    {
+     "id": "buscar-5",
+     "archivo": "datos/trazas/20-buscar-5.json",
+     "config": {
+      "titulo": "Cuando la búsqueda falla",
+      "etiqueta": "a fondo · exact? · have · positivity",
+      "idea": "Ningún teorema de Mathlib dice «0 < *a* · *b* + 1» tal cual. La salida es partir la meta: primero 0 < *a* · *b*, que sí es un teorema, y después dejar que `linarith` sume 1. O usar una táctica que razona por la forma, `positivity`.",
+      "espera_error": true,
+      "notas": {
+       "1": "`exact?` no encuentra ningún teorema con esa forma, y lo dice con un error.",
+       "2": "Se busca la pieza que sí existe: 0 < *a* · *b*, que es `mul_pos`.",
+       "3": "Con `h : 0 < a * b`, sumar 1 es aritmética lineal.",
+       "4": "`positivity` mira la forma: un producto de positivos, más 1, es positivo."
+      }
+     },
+     "apartado": "6 · Cuando `exact?` no encuentra nada",
+     "ancla": "id-6-cuando-exact-no-encuentra-nada",
+     "afondo": true
+    }
+   ],
+   "parte": "Parte IV · Matemáticas con Mathlib",
+   "numero": 20
+  },
+  {
+   "nombre": "21-prop-tipos",
+   "slug": "prop-tipos",
+   "titulo": "Proposiciones como tipos",
+   "url": "capitulos/prop-tipos",
+   "ejemplos": [
+    {
+     "id": "prop-tipos-1",
+     "archivo": "datos/trazas/21-prop-tipos-1.json",
+     "config": {
+      "titulo": "Todo tiene un tipo",
+      "etiqueta": "#check · Prop · Type",
+      "idea": "Los números tienen tipo, los tipos tienen tipo, las afirmaciones tienen tipo… y las pruebas también: el tipo de una prueba es la afirmación que demuestra.",
+      "notas": {
+       "1": "3 es un objeto de tipo ℕ.",
+       "2": "ℕ es, a su vez, un objeto: de tipo `Type`, el tipo de los tipos de datos.",
+       "3": "Una afirmación es un objeto de tipo `Prop`.",
+       "4": "Y `Prop` es un tipo como otro cualquiera.",
+       "5": "`Nat.add_comm` es una función: le das *n* y *m*, y devuelve una prueba de *n* + *m* = *m* + *n*.",
+       "6": "Aplicada a 2 y 3, es una prueba de 2 + 3 = 3 + 2. Su tipo es esa afirmación.",
+       "7": "`rfl` prueba que algo es igual a sí mismo: su tipo es 2 + 2 = 2 + 2. Lean lo acepta como prueba de 2 + 2 = 4 porque, calculando, 2 + 2 y 4 son lo mismo."
+      }
+     },
+     "apartado": "1 · Todo tiene un tipo",
+     "ancla": "id-1-todo-tiene-un-tipo",
+     "afondo": false
+    },
+    {
+     "id": "prop-tipos-2",
+     "archivo": "datos/trazas/21-prop-tipos-2.json",
+     "config": {
+      "titulo": "Suponer es recibir",
+      "etiqueta": "→ · fun · #print",
+      "idea": "`intro hp` abre una función que recibe una prueba `hp` de *p*. `exact` entrega lo que la función devuelve. `#print` enseña la función terminada, y el `example` la escribe directamente, sin tácticas.",
+      "notas": {
+       "1": "«Supongamos *p*»: la función recibe `hp : p`.",
+       "2": "De `hp`, `hpq` da una prueba de *q*, y de ella `hqr` da una de *r*. Aplicar una implicación es **aplicar una función**. Lo que escribe `#print` es el objeto construido: `fun p q r hpq hqr hp => hqr (hpq hp)`."
+      }
+     },
+     "apartado": "2 · Una implicación es una función",
+     "ancla": "id-2-una-implicaci-n-es-una-funci-n",
+     "afondo": false
+    },
+    {
+     "id": "prop-tipos-3",
+     "archivo": "datos/trazas/21-prop-tipos-3.json",
+     "config": {
+      "titulo": "Pares y etiquetas",
+      "etiqueta": "∧ · ∨ · ⟨ , ⟩ · Or.inl",
+      "idea": "Una prueba de *q* ∧ *p* es un par: primero una prueba de *q*, después una de *p*. Una prueba de *p* ∨ *q* es una prueba de uno de los dos lados, con una etiqueta que dice cuál: `Or.inl` (izquierda) u `Or.inr` (derecha).",
+      "notas": {
+       "1": "`constructor` empieza a construir el par: deja un hueco para cada componente.",
+       "2": "Primera componente: la segunda mitad de `h`.",
+       "3": "Segunda componente: la primera mitad. El par está completo.",
+       "4": "En los mensajes, `#print cambia` enseña el par terminado: `⟨h.right, h.left⟩`. Ahora, `left` elige la etiqueta de la izquierda, `Or.inl`, y deja un hueco para la prueba de *p*.",
+       "5": "El hueco se rellena con `hp`. El objeto es `Or.inl hp`."
+      }
+     },
+     "apartado": "3 · «Y» es un par; «o» es una etiqueta",
+     "ancla": "id-3-y-es-un-par-o-es-una-etiqueta",
+     "afondo": false
+    },
+    {
+     "id": "prop-tipos-4",
+     "archivo": "datos/trazas/21-prop-tipos-4.json",
+     "config": {
+      "titulo": "Funciones y testigos",
+      "etiqueta": "∀ · ∃ · fun · Exists.intro",
+      "idea": "Una prueba de ∀ *n*, *P n* es una función que, para cada *n*, da una prueba de *P n*. Una prueba de ∃ *n*, *P n* es un par: un *n* concreto, el testigo, y una prueba de que lo cumple.",
+      "notas": {
+       "1": "«Sea *n* un natural cualquiera»: la función recibe un *n*.",
+       "2": "Para ese *n*, la prueba es `rfl`.",
+       "3": "`#print todos` enseña la función: `fun n => Eq.refl (n + 0)`. Para el «existe», el testigo es 3, y `use` comprueba él solo que 3 + 3 = 6. El objeto: `Exists.intro 3 (Eq.refl (3 + 3))`."
+      }
+     },
+     "apartado": "4 · «Para todo» es una función; «existe» es un par",
+     "ancla": "id-4-para-todo-es-una-funci-n-existe-es-un-par",
+     "afondo": false
+    },
+    {
+     "id": "prop-tipos-5",
+     "archivo": "datos/trazas/21-prop-tipos-5.json",
+     "config": {
+      "titulo": "El tipo vacío",
+      "etiqueta": "a fondo · False · Not · irrelevancia de las pruebas",
+      "idea": "`False` es un tipo sin constructores: no hay manera de fabricar una prueba suya. `Not p` es, por definición, `p → False`. Y dos pruebas de la misma afirmación son, para Lean, el mismo objeto.",
+      "notas": {
+       "1": "Si tuviéramos una prueba de False, tendríamos una de cualquier cosa: `h.elim` lo hace (*ex falso quodlibet*).",
+       "2": "¬False es False → False: se supone una prueba de False…",
+       "3": "…y se devuelve tal cual. Es la función identidad.",
+       "4": "Dos pruebas cualesquiera de 2 + 2 = 4 son iguales, y `rfl` lo ve sin más."
+      }
+     },
+     "apartado": "5 · Falso, negación, y por qué todas las pruebas son iguales",
+     "ancla": "id-5-falso-negaci-n-y-por-qu-todas-las-pruebas-son-iguales",
+     "afondo": true
+    }
+   ],
+   "parte": "Parte V · Lean por dentro",
+   "numero": 21
+  },
+  {
+   "nombre": "22-universos",
+   "slug": "universos",
+   "titulo": "Tipos dependientes y universos",
+   "url": "capitulos/universos",
+   "ejemplos": [
+    {
+     "id": "universos-1",
+     "archivo": "datos/trazas/22-universos-1.json",
+     "config": {
+      "titulo": "Una escalera sin final",
+      "etiqueta": "universos · Prop · Type · Type 1",
+      "idea": "Cada tipo vive en un **universo**: `ℕ` y `Prop` en `Type`, `Type` en `Type 1`, `Type 1` en `Type 2`… Ningún tipo es de su propio tipo. Y lo que se construye con tipos vive en el universo del más alto.",
+      "notas": {
+       "1": "Los naturales son un tipo de datos: viven en `Type`.",
+       "2": "Las proposiciones también forman un tipo, y vive en `Type`.",
+       "3": "`Type` no es de tipo `Type`: es de tipo `Type 1`, un piso más arriba.",
+       "4": "Y `Type 1` vive en `Type 2`. La escalera no se acaba.",
+       "5": "Las funciones entre naturales siguen en `Type`.",
+       "6": "Pero una función que toma un tipo y devuelve un tipo sube un piso: `Type 1`.",
+       "7": "`List` acepta tipos de cualquier piso: `List.{u}` dice que funciona en el universo *u* que haga falta, y la lista queda en ese mismo piso."
+      }
+     },
+     "apartado": "1 · La escalera de universos",
+     "ancla": "id-1-la-escalera-de-universos",
+     "afondo": false
+    },
+    {
+     "id": "universos-2",
+     "archivo": "datos/trazas/22-universos-2.json",
+     "config": {
+      "titulo": "El tipo lleva la longitud",
+      "etiqueta": "Fin n · Vector ℕ n · índices seguros",
+      "espera_error": true,
+      "idea": "Como la longitud de `v` está en su tipo, `Vector ℕ 3`, Lean sabe antes de ejecutar nada qué posiciones existen. Pedir la posición 3 de un vector de tres elementos no es un fallo al ejecutar: es un error al escribir.",
+      "notas": {
+       "1": "`Fin 3` es un tipo: el de los naturales menores que 3.",
+       "2": "En `Fin 3` se cuenta como en un reloj de tres horas: 2 + 2 = 4, que es 1 (módulo 3).",
+       "3": "El tipo de `ceros` depende de su entrada: `ceros n` es un vector de longitud *n*, sea cual sea *n*.",
+       "4": "`ceros 3` es un vector de tres ceros.",
+       "5": "Las posiciones de un vector de longitud 3 son 0, 1 y 2. La 1 es el 20.",
+       "6": "La posición 3 no existe, y Lean lo dice sin ejecutar: no puede probar `3 < 3`."
+      }
+     },
+     "apartado": "2 · Un tipo que depende de un número",
+     "ancla": "id-2-un-tipo-que-depende-de-un-n-mero",
+     "afondo": false
+    },
+    {
+     "id": "universos-3",
+     "archivo": "datos/trazas/22-universos-3.json",
+     "config": {
+      "titulo": "Datos y pruebas, con la misma flecha",
+      "etiqueta": "(x : A) → B x · ∀",
+      "idea": "Una función dependiente que devuelve datos y una prueba de un «para todo» son la misma construcción. Solo cambia el piso: la primera vive en `Type`, la segunda en `Prop`, y Lean escribe ∀.",
+      "notas": {
+       "1": "`ultimo n` es el mayor elemento de `Fin (n + 1)`, que es *n*. Su tipo de salida depende de *n*.",
+       "2": "Para *n* = 4, el último de `Fin 5` es 4.",
+       "3": "El tipo de `ultimo`, escrito con la flecha dependiente. Es un tipo de datos: vive en `Type`.",
+       "4": "La misma flecha, pero el resultado es una proposición: Lean la escribe con ∀ y vive en `Prop`.",
+       "5": "Y una función de ese tipo es una prueba: a cada *n* le da una prueba de *n* ≤ *n*."
+      }
+     },
+     "apartado": "3 · La misma flecha para datos y para pruebas",
+     "ancla": "id-3-la-misma-flecha-para-datos-y-para-pruebas",
+     "afondo": false
+    },
+    {
+     "id": "universos-4",
+     "archivo": "datos/trazas/22-universos-4.json",
+     "config": {
+      "titulo": "Un dato con su certificado",
+      "etiqueta": "subtipo · {x // P x} · par dependiente",
+      "idea": "Un objeto de `{n : ℕ // Even n}` es un par: un natural y una prueba de que es par. El número se puede sacar y usar (`.val`); la prueba viaja con él (`.property`).",
+      "notas": {
+       "1": "La primera componente es el número, 4.",
+       "2": "La segunda es la prueba de que es par. La flecha ↑ convierte el par en su número.",
+       "3": "El tipo de `cuatro`: los naturales pares, cada uno con su prueba.",
+       "4": "Un par dependiente: el 3, y un elemento de `Fin 3` (aquí el 2). La segunda componente tiene que ser menor que la primera."
+      }
+     },
+     "apartado": "4 · Pares dependientes y subtipos",
+     "ancla": "id-4-pares-dependientes-y-subtipos",
+     "afondo": false
+    },
+    {
+     "id": "universos-5",
+     "archivo": "datos/trazas/22-universos-5.json",
+     "config": {
+      "titulo": "Ningún tipo se contiene a sí mismo",
+      "etiqueta": "a fondo · Girard · impredicatividad · Sort u",
+      "espera_error": true,
+      "idea": "Si `Type` fuese de tipo `Type`, se podría demostrar False: es la paradoja de Girard. Por eso la escalera no tiene final. `Prop` es la excepción: una proposición que habla de todas las proposiciones sigue siendo una proposición.",
+      "notas": {
+       "1": "Cuantifica sobre todas las proposiciones, y aun así vive en `Prop`. `Prop` es **impredicativo**.",
+       "2": "Lo mismo con tipos sube un piso: cuantificar sobre `Type` da algo en `Type 1`.",
+       "3": "`id` vale para cualquier piso: `Sort u_1` incluye `Prop` y todos los `Type`.",
+       "4": "Aplicada a un número…",
+       "5": "…y aplicada a una prueba. La misma función, en dos pisos distintos.",
+       "6": "`Type` no es de tipo `Type`, y Lean lo rechaza: `Type` es de tipo `Type 1`."
+      }
+     },
+     "apartado": "5 · Por qué una escalera, y por qué `Prop` es especial",
+     "ancla": "id-5-por-qu-una-escalera-y-por-qu-prop-es-especial",
+     "afondo": true
+    }
+   ],
+   "parte": "Parte V · Lean por dentro",
+   "numero": 22
+  },
+  {
+   "nombre": "23-automaticas",
+   "slug": "automaticas",
+   "titulo": "Qué hacen simp, omega y decide",
+   "url": "capitulos/automaticas",
+   "ejemplos": [
+    {
+     "id": "automaticas-1",
+     "archivo": "datos/trazas/23-automaticas-1.json",
+     "config": {
+      "titulo": "Decidir es calcular",
+      "etiqueta": "decide · Decidable",
+      "espera_error": true,
+      "idea": "`decide` funciona con las afirmaciones **decidibles**: las que tienen un procedimiento que contesta sí o no en un número finito de pasos. Lean lo ejecuta, y si sale `true`, la afirmación queda demostrada.",
+      "notas": {
+       "1": "La división 1000 : 10 da resto 0, así que 10 divide a 1000. `decide` hace la cuenta y lo demuestra.",
+       "2": "Solo hay diez casos, de 0 a 9: `decide` los prueba uno a uno. (*n*² = 50 no tiene solución entera.)",
+       "3": "Con infinitos casos no hay cuenta que hacer: Lean no encuentra un procedimiento (`Decidable`) para esa afirmación."
+      }
+     },
+     "apartado": "1 · `decide`: hacer la cuenta",
+     "ancla": "id-1-decide-hacer-la-cuenta",
+     "afondo": false
+    },
+    {
+     "id": "automaticas-2",
+     "archivo": "datos/trazas/23-automaticas-2.json",
+     "config": {
+      "titulo": "El territorio de omega",
+      "etiqueta": "omega · Presburger",
+      "espera_error": true,
+      "idea": "`omega` resuelve los problemas de enteros y naturales hechos de sumas, restas, comparaciones y multiplicaciones por números. Fuera de ese territorio, con *x* · *y*, se rinde, y enseña por qué.",
+      "notas": {
+       "1": "Una suma de naturales: si *x* + *y* ≤ 10, *x* ≤ 10, porque *y* ≥ 0.",
+       "2": "Restos por números concretos: si *n* deja resto 3 al dividir entre 4, es impar.",
+       "3": "Un par nunca es 7: `omega` sabe razonar con divisibilidad entre enteros.",
+       "4": "*x* · *x* no es lineal. `omega` lo trata como una incógnita más, sin saber que es un cuadrado, y encuentra un «contraejemplo» que no lo es."
+      }
+     },
+     "apartado": "2 · `omega`: la aritmética lineal",
+     "ancla": "id-2-omega-la-aritm-tica-lineal",
+     "afondo": false
+    },
+    {
+     "id": "automaticas-3",
+     "archivo": "datos/trazas/23-automaticas-3.json",
+     "config": {
+      "titulo": "Regla a regla",
+      "etiqueta": "simp · @[simp] · simp only · traza",
+      "idea": "Con la opción de traza, `simp` cuenta cada reescritura que hace: `add_zero`, `mul_one`, `mul_zero`, otra vez `add_zero` y, al final, `eq_self`, que cambia *a* = *a* por `True`. El segundo ejemplo hace lo mismo a mano, una regla cada vez.",
+      "notas": {
+       "1": "`simp` aplica sus reglas hasta el final. Los mensajes enseñan las cinco reescrituras, en orden.",
+       "2": "*a* + 0 → *a*: queda `a * 1 + b * 0 = a`.",
+       "3": "*a* · 1 → *a*: queda `a + b * 0 = a`.",
+       "4": "*b* · 0 → 0: queda `a + 0 = a`.",
+       "5": "*a* + 0 → *a*, y queda `a = a`, que `simp` cierra él solo."
+      }
+     },
+     "apartado": "3 · `simp`: reescribir hasta no poder más",
+     "ancla": "id-3-simp-reescribir-hasta-no-poder-m-s",
+     "afondo": false
+    },
+    {
+     "id": "automaticas-4",
+     "archivo": "datos/trazas/23-automaticas-4.json",
+     "config": {
+      "titulo": "Una regla más para simp",
+      "etiqueta": "@[simp] · unfold",
+      "espera_error": true,
+      "idea": "`simp` no despliega las definiciones por su cuenta: sin una regla para `doble`, no avanza. Con `@[simp]`, el teorema `doble_eq` pasa a formar parte de su lista, y desde ese momento `simp` sabe reescribir `doble n` como *n* + *n*.",
+      "notas": {
+       "1": "`simp` no sabe nada de `doble`: «made no progress».",
+       "2": "Para demostrar la regla, se despliega la definición: `2 * n = n + n`.",
+       "3": "Y eso es aritmética lineal.",
+       "4": "Ahora `simp` usa `doble_eq`: `3 + 3 + (0 + 0) = 6`, y lo termina con sus reglas de números."
+      }
+     },
+     "apartado": "4 · Enseñarle a `simp` una regla nueva",
+     "ancla": "id-4-ense-arle-a-simp-una-regla-nueva",
+     "afondo": false
+    },
+    {
+     "id": "automaticas-5",
+     "archivo": "datos/trazas/23-automaticas-5.json",
+     "config": {
+      "titulo": "Lo que queda escrito",
+      "etiqueta": "a fondo · get_elem_tactic · of_decide_eq_true · native_decide",
+      "espera_error": true,
+      "idea": "Cuando escribes `v[i]`, Lean llama a una táctica automática, `get_elem_tactic`, que intenta demostrar `i < 3` (prueba, entre otras, `omega`). Y `decide` deja escrita una prueba diminuta: «la cuenta da `true`».",
+      "notas": {
+       "1": "Arriba, en los mensajes: con `h : i + 1 < 3`, `v[i]` funciona sin decir nada (`omega` saca `i < 3`); sin hipótesis, Lean no puede demostrar `⊢ i < 3`. Ahora, `decide` demuestra 10 ∣ 1000.",
+       "2": "`#print div10` enseña la prueba: `of_decide_eq_true (id (Eq.refl true))`. `native_decide` hace la misma cuenta, pero compilada, fuera del núcleo, y lo paga con un axioma más."
+      }
+     },
+     "apartado": "5 · Quién demostró `1 < 3`, y qué queda escrito",
+     "ancla": "id-5-qui-n-demostr-1-3-y-qu-queda-escrito",
+     "afondo": true
+    }
+   ],
+   "parte": "Parte V · Lean por dentro",
+   "numero": 23
+  },
+  {
+   "nombre": "24-nucleo",
+   "slug": "nucleo",
+   "titulo": "El núcleo y los axiomas",
+   "url": "capitulos/nucleo",
+   "ejemplos": [
+    {
+     "id": "nucleo-1",
+     "archivo": "datos/trazas/24-nucleo-1.json",
+     "config": {
+      "titulo": "Auditar una prueba",
+      "etiqueta": "#print axioms",
+      "idea": "Cada teorema arrastra los axiomas de todo lo que usa, hasta el fondo. Calcular no necesita ninguno; el «si y solo si» convertido en igualdad necesita `propext`; el tercero excluido, los tres; la extensionalidad de funciones, `Quot.sound`.",
+      "notas": {
+       "1": "Calcular 2 + 2 no necesita ningún axioma: el núcleo hace la cuenta.",
+       "2": "Convertir *p* ↔ *q* en *p* = *q* es justo el axioma `propext`.",
+       "3": "El tercero excluido es un teorema, pero su prueba usa los tres axiomas, `Classical.choice` entre ellos.",
+       "4": "`funext` es un teorema de Lean que se apoya en `Quot.sound`."
+      }
+     },
+     "apartado": "1 · Qué axiomas usa cada prueba",
+     "ancla": "id-1-qu-axiomas-usa-cada-prueba",
+     "afondo": false
+    },
+    {
+     "id": "nucleo-2",
+     "archivo": "datos/trazas/24-nucleo-2.json",
+     "config": {
+      "titulo": "Tres axiomas, y nada más",
+      "etiqueta": "propext · Quot.sound · Classical.choice",
+      "idea": "Los tres axiomas de Lean, con su enunciado. El tercero es el más fuerte: convierte una prueba de que un tipo **no está vacío** en un **elemento** concreto, sin decir cuál. De él sale toda la lógica clásica.",
+      "notas": {
+       "1": "Si *a* ↔ *b*, entonces *a* = *b*: las proposiciones equivalentes son la misma.",
+       "2": "Si *a* y *b* están relacionados por *r*, sus clases en el cociente son iguales.",
+       "3": "De `Nonempty α` (hay algún elemento) saca un elemento de α. No dice cuál: lo elige.",
+       "4": "`funext` solo necesita `Quot.sound`.",
+       "5": "El tercero excluido necesita los tres: es el teorema de Diaconescu, que deduce *p* ∨ ¬*p* de la elección."
+      }
+     },
+     "apartado": "2 · Los tres axiomas, de cerca",
+     "ancla": "id-2-los-tres-axiomas-de-cerca",
+     "afondo": false
+    },
+    {
+     "id": "nucleo-3",
+     "archivo": "datos/trazas/24-nucleo-3.json",
+     "config": {
+      "titulo": "Dos direcciones, dos lógicas",
+      "etiqueta": "constructivo · clásico · by_contra",
+      "idea": "*p* → ¬¬*p* es constructivo: con una prueba de *p*, se refuta cualquier refutación de *p*. ¬¬*p* → *p* es clásico: saber que *p* no es imposible no da una prueba de *p*, y hace falta `Classical.choice`.",
+      "notas": {
+       "1": "¬¬*p* es ¬*p* → False: se supone `hn : ¬p`…",
+       "2": "…y choca con `h : p`. Ningún axioma.",
+       "3": "En los mensajes, `t6` no depende de nada. Ahora, `by_contra` supone ¬*p*. Para la meta *p*, esto ya es razonamiento clásico.",
+       "4": "La contradicción es la misma, pero `#print axioms t5` enseña los tres axiomas: `by_contra` usó el tercero excluido."
+      }
+     },
+     "apartado": "3 · Clásico y constructivo",
+     "ancla": "id-3-cl-sico-y-constructivo",
+     "afondo": false
+    },
+    {
+     "id": "nucleo-4",
+     "archivo": "datos/trazas/24-nucleo-4.json",
+     "config": {
+      "titulo": "Lo que delata #print axioms",
+      "etiqueta": "axiom · sorry · sorryAx",
+      "idea": "Con un axioma falso, se demuestra cualquier cosa, incluso 1 = 2. El núcleo no puede impedirlo: los axiomas no se comprueban. Pero `#print axioms` lo delata siempre, igual que delata un `sorry`.",
+      "notas": {
+       "1": "En los mensajes: `dos` depende de `trampa`. Ahora, `sorry` tapa la meta sin demostrarla, y Lean avisa: «declaration uses `sorry`». Y `#print axioms pendiente` enseña `sorryAx`: `sorry` es, por dentro, un axioma más."
+      }
+     },
+     "apartado": "4 · Trampas: `axiom` y `sorry`",
+     "ancla": "id-4-trampas-axiom-y-sorry",
+     "afondo": false
+    },
+    {
+     "id": "nucleo-5",
+     "archivo": "datos/trazas/24-nucleo-5.json",
+     "config": {
+      "titulo": "Lo que hace el núcleo",
+      "etiqueta": "a fondo · núcleo · rfl · igualdad por definición",
+      "idea": "El núcleo comprueba tipos, y para eso a veces tiene que **calcular**: para aceptar `rfl` como prueba de 123456789 · 987654321 = 121932631112635269, multiplica los dos números y compara. Sin ningún axioma.",
+      "notas": {
+       "1": "El producto es correcto, y `rfl` basta: el núcleo hace la multiplicación. Ningún axioma.",
+       "2": "`#reduce` enseña lo que ve el núcleo al calcular: aplicar la función a 3 da 5.",
+       "3": "`propext` es un `axiom`: una constante con tipo y sin prueba. El núcleo la acepta tal cual."
+      }
+     },
+     "apartado": "5 · El núcleo calcula, y no está solo",
+     "ancla": "id-5-el-n-cleo-calcula-y-no-est-solo",
+     "afondo": true
+    }
+   ],
+   "parte": "Parte V · Lean por dentro",
+   "numero": 24
+  },
+  {
+   "nombre": "25-tacticas",
+   "slug": "tacticas",
+   "titulo": "Tus propias tácticas",
+   "url": "capitulos/tacticas",
+   "ejemplos": [
+    {
+     "id": "tacticas-1",
+     "archivo": "datos/trazas/25-tacticas-1.json",
+     "config": {
+      "titulo": "Ponerle nombre a una combinación",
+      "etiqueta": "macro · first",
+      "espera_error": true,
+      "idea": "`macro` define una palabra nueva que Lean sustituye por las tácticas que dices. `lineal` es `first | omega | linarith`: prueba la primera y, si falla, la segunda.",
+      "notas": {
+       "1": "Naturales: funciona `omega`, la primera de la lista.",
+       "2": "Reales: `omega` no sabe de reales y falla; `first` pasa a `linarith`, que sí puede.",
+       "3": "*x*² no es lineal: fallan las dos. El error que se ve es el de la última, `linarith`."
+      }
+     },
+     "apartado": "1 · Una táctica con nombre",
+     "ancla": "id-1-una-t-ctica-con-nombre",
+     "afondo": false
+    },
+    {
+     "id": "tacticas-2",
+     "archivo": "datos/trazas/25-tacticas-2.json",
+     "config": {
+      "titulo": "Una táctica para muchas metas",
+      "etiqueta": "<;> · all_goals · repeat'",
+      "idea": "Cuando una táctica deja varias metas parecidas, no hace falta tratarlas una a una: `<;>` y `all_goals` aplican la misma táctica a todas, y `repeat'` repite una táctica mientras siga funcionando.",
+      "notas": {
+       "1": "`constructor` deja dos metas, y `<;> omega` cierra las dos.",
+       "2": "`refine` deja tres huecos, uno por cada parte del «y».",
+       "3": "En las tres metas, se sustituyen *a* y *b* por sus valores…",
+       "4": "…y las tres son cuentas que se cierran con `rfl`.",
+       "5": "`repeat'` aplica `constructor` mientras puede, también a las metas que van saliendo: quedan *p*, *q* y *r* por separado.",
+       "6": "Y cada una está entre las hipótesis."
+      }
+     },
+     "apartado": "2 · Combinar tácticas",
+     "ancla": "id-2-combinar-t-cticas",
+     "afondo": false
+    },
+    {
+     "id": "tacticas-3",
+     "archivo": "datos/trazas/25-tacticas-3.json",
+     "config": {
+      "titulo": "Una táctica que recibe un testigo",
+      "etiqueta": "macro · argumentos · $t",
+      "idea": "`t:term` dice que, detrás del nombre, la táctica espera un término. Dentro, `$t` es ese término: `usa_y_calcula 7` se convierte en `refine ⟨7, ?_⟩; norm_num`.",
+      "notas": {
+       "1": "El testigo es 7, y `norm_num` comprueba 7 · 7 = 49.",
+       "2": "Con reales: el testigo es 7/2, y `norm_num` comprueba 2 · (7/2) + 1 = 8."
+      }
+     },
+     "apartado": "3 · Una táctica con argumentos",
+     "ancla": "id-3-una-t-ctica-con-argumentos",
+     "afondo": false
+    },
+    {
+     "id": "tacticas-4",
+     "archivo": "datos/trazas/25-tacticas-4.json",
+     "config": {
+      "titulo": "Reglas que se acumulan",
+      "etiqueta": "syntax · macro_rules",
+      "espera_error": true,
+      "idea": "`auto_mio` tiene dos reglas. Lean las prueba empezando por la **última** que se añadió (`positivity`) y, si falla, pasa a la anterior (`omega`). Cada regla nueva amplía lo que sabe hacer la táctica.",
+      "notas": {
+       "1": "`positivity` no sirve para restos; Lean pasa a la regla anterior, `omega`, que sí.",
+       "2": "Aquí funciona la última regla, `positivity`.",
+       "3": "No funciona ninguna: *x* ≤ *x*² + 1 no es positividad ni aritmética lineal de naturales. El error es el de la última que se probó, `omega`."
+      }
+     },
+     "apartado": "4 · Una táctica que se puede ampliar",
+     "ancla": "id-4-una-t-ctica-que-se-puede-ampliar",
+     "afondo": false
+    },
+    {
+     "id": "tacticas-5",
+     "archivo": "datos/trazas/25-tacticas-5.json",
+     "config": {
+      "titulo": "Un programa que construye la prueba",
+      "etiqueta": "a fondo · elab · TacticM · isDefEq · assign",
+      "espera_error": true,
+      "idea": "`mi_assumption` recorre las hipótesis una a una. Cuando encuentra una cuyo tipo es la meta, la usa como prueba: rellena la meta con ella (`assign`) y la da por cerrada. Si no encuentra ninguna, da un error con el mensaje que tú has escrito.",
+      "notas": {
+       "1": "`mira_meta` no cambia nada: solo escribe la meta en los mensajes. Lean avisa, con razón, de que no cambia la meta.",
+       "2": "`mi_assumption` recorre *a*, *b*, `h1`, `h2`… y `h2` coincide con la meta. Lean avisa de que `h1` no se ha usado: es verdad, la táctica eligió `h2`.",
+       "3": "Sin una hipótesis `b < 10`, la táctica no encuentra nada y lanza su propio error.",
+       "4": "El término que fabricó es `fun p hp => hp`, y no depende de ningún axioma: el núcleo lo ha comprobado como cualquier otro."
+      }
+     },
+     "apartado": "5 · `elab`: una táctica que mira dentro",
+     "ancla": "id-5-elab-una-t-ctica-que-mira-dentro",
+     "afondo": true
+    }
+   ],
+   "parte": "Parte V · Lean por dentro",
+   "numero": 25
+  },
+  {
+   "nombre": "26-fabricante",
+   "slug": "fabricante",
+   "titulo": "Demostrar que el fabricante funciona",
+   "url": "capitulos/fabricante",
+   "ejemplos": [
+    {
+     "id": "fabricante-1",
+     "archivo": "datos/trazas/26-fabricante-1.json",
+     "config": {
+      "titulo": "La ecuación, desde sus raíces",
+      "etiqueta": "proyecto · ring · simp",
+      "idea": "El fabricante escribe *b* = −*a*(*r*₁ + *r*₂) y *c* = *a*·*r*₁·*r*₂. `ring` demuestra que es lo mismo que desarrollar *a*(*x* − *r*₁)(*x* − *r*₂), para cualquier *a*, *r*₁, *r*₂ y *x*. Y al sustituir *x* por una raíz, un factor es cero.",
+      "notas": {
+       "1": "Desarrollar y comparar: `ring`, para todos los valores a la vez.",
+       "2": "Con *x* = *r*₁, el factor *r*₁ − *r*₁ es 0, y `simp` lo ve: todo el producto es 0.",
+       "3": "Igual con *r*₂: el último factor es *r*₂ − *r*₂ = 0."
+      }
+     },
+     "apartado": "Paso 1 · La ecuación tiene las raíces elegidas",
+     "ancla": "paso-1-la-ecuaci-n-tiene-las-ra-ces-elegidas",
+     "afondo": false
+    },
+    {
+     "id": "fabricante-2",
+     "archivo": "datos/trazas/26-fabricante-2.json",
+     "config": {
+      "titulo": "Siempre un cuadrado",
+      "etiqueta": "proyecto · discriminante · IsSquare",
+      "idea": "En Sage, los discriminantes salían 9, 729, 0 y 324, y se razonó en una línea que siempre es un cuadrado. Aquí ese razonamiento es un teorema: *b*² − 4*ac* = (*a*(*r*₁ − *r*₂))², para cualquier elección.",
+      "notas": {
+       "1": "La identidad del discriminante, desarrollando los dos lados.",
+       "2": "Se cambia el discriminante por (*a*(*r*₁ − *r*₂))², usando el teorema anterior.",
+       "3": "Ser un cuadrado es «existe *r* con *x* = *r* · *r*»: el testigo es *a*(*r*₁ − *r*₂)…",
+       "4": "…y `ring` comprueba que su cuadrado es *r* · *r*.",
+       "5": "El caso de Sage (3, 3, −60): 9 + 720 = 729 = 27²."
+      }
+     },
+     "apartado": "Paso 2 · El discriminante es un cuadrado",
+     "ancla": "paso-2-el-discriminante-es-un-cuadrado",
+     "afondo": false
+    },
+    {
+     "id": "fabricante-3",
+     "archivo": "datos/trazas/26-fabricante-3.json",
+     "config": {
+      "titulo": "Exactamente esas dos",
+      "etiqueta": "proyecto · ↔ · mul_eq_zero · casos",
+      "idea": "Un producto es cero si y solo si lo es algún factor (`mul_eq_zero`). Como *a* ≠ 0, tiene que ser *x* − *r*₁ = 0 o *x* − *r*₂ = 0. Y al revés, si *x* es *r*₁ o *r*₂, el producto se anula.",
+      "notas": {
+       "1": "Un «si y solo si»: dos direcciones.",
+       "2": "Primera: suponemos que el producto es 0.",
+       "3": "`a * (x - r₁) * (x - r₂)` es (*a*(*x* − *r*₁)) · (*x* − *r*₂): o el primer trozo es 0, o el segundo.",
+       "4": "Si el primer trozo es 0: o *a* = 0, o *x* − *r*₁ = 0.",
+       "5": "*a* = 0 choca con `ha : a ≠ 0`: caso imposible.",
+       "6": "Si *x* − *r*₁ = 0, elegimos el lado izquierdo del «o»…",
+       "7": "…y *x* = *r*₁ sale de `h4`.",
+       "8": "Si *x* − *r*₂ = 0, el lado derecho…",
+       "9": "…y *x* = *r*₂.",
+       "10": "Al revés: en los dos casos se sustituye *x* y el producto se anula, con una sola línea para los dos."
+      }
+     },
+     "apartado": "Paso 3 · No hay más raíces",
+     "ancla": "paso-3-no-hay-m-s-ra-ces",
+     "afondo": false
+    },
+    {
+     "id": "fabricante-4",
+     "archivo": "datos/trazas/26-fabricante-4.json",
+     "config": {
+      "titulo": "Filtros con garantía",
+      "etiqueta": "proyecto · mul_ne_zero · positivity",
+      "idea": "Si ningún factor es cero, el producto no es cero (`mul_ne_zero`). Con eso, cada filtro del fabricante se convierte en una garantía: *c* ≠ 0, *b* ≠ 0, y el discriminante positivo (dos raíces distintas).",
+      "notas": {
+       "1": "*c* = *a*·*r*₁·*r*₂, con los tres factores distintos de 0.",
+       "2": "*b* = −*a*(*r*₁ + *r*₂): si *a* ≠ 0 y *r*₁ + *r*₂ ≠ 0, el producto no es 0, y su opuesto tampoco.",
+       "3": "*a*(*r*₁ − *r*₂) no es 0, porque *r*₁ ≠ *r*₂ significa *r*₁ − *r*₂ ≠ 0.",
+       "4": "Y el cuadrado de algo que no es cero es positivo: `positivity` usa `h'`."
+      }
+     },
+     "apartado": "Paso 4 · Los filtros hacen lo que dicen",
+     "ancla": "paso-4-los-filtros-hacen-lo-que-dicen",
+     "afondo": false
+    },
+    {
+     "id": "fabricante-5",
+     "archivo": "datos/trazas/26-fabricante-5.json",
+     "config": {
+      "titulo": "La matriz de Sage, en Lean",
+      "etiqueta": "proyecto · Matrix · det · decide",
+      "idea": "*A* tiene determinante 1, y su inversa *B* = [[2, 2, 5], [2, 1, 4], [1, 0, 1]] tiene todas las entradas enteras. `decide` multiplica las matrices y lo comprueba entrada a entrada.",
+      "notas": {
+       "1": "La fórmula del determinante 3 × 3 (`det_fin_three`), y `simp` hace las cuentas: 1.",
+       "2": "*A* · *B* es la identidad…",
+       "3": "…y *B* · *A* también: *B* es la inversa de *A*.",
+       "4": "*A* · (2, −1, 3) = (13, 13, −10): la solución elegida da los términos independientes.",
+       "5": "Y al revés: *B* · (13, 13, −10) devuelve la solución."
+      }
+     },
+     "apartado": "Paso 5 · El sistema concreto",
+     "ancla": "paso-5-el-sistema-concreto",
+     "afondo": false
+    },
+    {
+     "id": "fabricante-6",
+     "archivo": "datos/trazas/26-fabricante-6.json",
+     "config": {
+      "titulo": "Determinante ±1, solución entera",
+      "etiqueta": "proyecto · IsUnit · ∃! · A⁻¹",
+      "idea": "En los enteros, 1 y −1 son los únicos números con inverso: son las **unidades**. Si el determinante es una unidad, la inversa de *A* existe dentro de ℤ, y *x* = *A*⁻¹·*b* es la solución, entera y única.",
+      "notas": {
+       "1": "Primero, que el determinante es una unidad de ℤ.",
+       "2": "En los dos casos: se sustituye el determinante por 1 o por −1, y `simp` sabe que los dos son unidades.",
+       "3": "La solución propuesta es *A*⁻¹·*b*. Quedan dos metas: que es solución, y que es la única.",
+       "4": "Que es solución: se escribe la meta tal cual…",
+       "5": "…y *A*·(*A*⁻¹·*b*) = (*A*·*A*⁻¹)·*b* = I·*b* = *b*.",
+       "6": "Que es única: sea *y* otra solución, con `hy : A *ᵥ y = b`.",
+       "7": "Entonces *A*⁻¹·*b* = *A*⁻¹·(*A*·*y*) = (*A*⁻¹·*A*)·*y* = *y*."
+      }
+     },
+     "apartado": "Paso 6 · Cualquier sistema con determinante ±1",
+     "ancla": "paso-6-cualquier-sistema-con-determinante-1",
+     "afondo": false
+    },
+    {
+     "id": "fabricante-7",
+     "archivo": "datos/trazas/26-fabricante-7.json",
+     "config": {
+      "titulo": "Barrow, para cualquier parábola",
+      "etiqueta": "a fondo · integral · HasDerivAt · Barrow",
+      "idea": "Una primitiva de *a*(*x* − *r*)(*x* − *s*) es *F*(*x*) = *a*(*x*³/3 − (*r* + *s*)*x*²/2 + *rs*·*x*). Por Barrow, la integral es *F*(*s*) − *F*(*r*), y `ring` comprueba que eso es −*a*(*s* − *r*)³/6.",
+      "notas": {
+       "1": "Primero, que *F*′ = *f* en todo el intervalo.",
+       "2": "Un *x* cualquiera del intervalo (el guion descarta la hipótesis de que está en él, que no hace falta).",
+       "3": "La derivada de *x*³…",
+       "4": "…la de *x*²…",
+       "5": "…y la de *x*.",
+       "6": "Se combinan con las reglas de la suma, la resta, el producto por constantes y la división por constantes (capítulo 19).",
+       "7": "La derivada que salió y la que queremos son la misma función, escrita distinto…",
+       "8": "…(se arreglan las flechas ↑ de los exponentes)…",
+       "9": "…y `ring` lo comprueba.",
+       "10": "Barrow: la integral es *F*(*s*) − *F*(*r*), si *F*′ = *f* y *f* es integrable.",
+       "11": "Para la integrabilidad basta que *f* sea continua…",
+       "12": "…y `fun_prop` comprueba que lo es.",
+       "13": "Queda *F*(*s*) − *F*(*r*) = −*a*(*s* − *r*)³/6, que es pura álgebra.",
+       "14": "El caso de Sage: *a* = 2, raíces 1 y 4.",
+       "15": "−2 · 3³/6 = −9."
+      }
+     },
+     "apartado": "A fondo · El área entre la parábola y el eje",
+     "ancla": "a-fondo-el-rea-entre-la-par-bola-y-el-eje",
+     "afondo": true
+    }
+   ],
+   "parte": "Proyectos",
+   "numero": 26
+  },
+  {
+   "nombre": "27-rsa",
+   "slug": "rsa",
+   "titulo": "RSA demostrado",
+   "url": "capitulos/rsa",
+   "ejemplos": [
+    {
+     "id": "rsa-1",
+     "archivo": "datos/trazas/27-rsa-1.json",
+     "config": {
+      "titulo": "Las llaves de Sage",
+      "etiqueta": "proyecto · Nat.Prime · totient",
+      "idea": "Las llaves de Sage, comprobadas: 61 y 53 son primos, *n* = 3233, *e* = 17 no tiene factores comunes con 3120, y *e*·*d* = 1 + 15 · 3120. Y φ(3233) = φ(61)·φ(53) = 60 · 52 = 3120.",
+      "notas": {
+       "1": "61 es primo: `norm_num` sabe comprobarlo.",
+       "2": "53 también.",
+       "3": "*n* = 61 · 53 = 3233.",
+       "4": "mcd(17, 3120) = 1: por eso 17 tiene inverso módulo 3120.",
+       "5": "Y el inverso es 2753: 17 · 2753 = 46801 = 1 + 15 · 3120.",
+       "6": "φ(3233): se escribe 3233 como 61 · 53 y se aplican dos reglas, φ(*a*·*b*) = φ(*a*)·φ(*b*) si *a* y *b* son coprimos, y φ(*p*) = *p* − 1 si *p* es primo.",
+       "7": "La primera regla pide que 61 y 53 sean coprimos…",
+       "8": "…la segunda, que 61 sea primo…",
+       "9": "…y que 53 lo sea. Queda 60 · 52 = 3120, y `rw` lo cierra calculando."
+      }
+     },
+     "apartado": "Paso 1 · Las llaves",
+     "ancla": "paso-1-las-llaves",
+     "afondo": false
+    },
+    {
+     "id": "rsa-2",
+     "archivo": "datos/trazas/27-rsa-2.json",
+     "config": {
+      "titulo": "65 → 2790 → 65",
+      "etiqueta": "proyecto · decide +kernel",
+      "espera_error": true,
+      "idea": "`norm_num` no eleva a exponentes mayores que 256: avisa y deja la meta. `decide +kernel` le pasa la cuenta al núcleo de Lean, que la hace con números grandes, y la cierra.",
+      "notas": {
+       "1": "`norm_num` se niega: el exponente 2753 pasa del límite de 256. Avisa y deja la meta sin cerrar.",
+       "2": "Cifrar: 65¹⁷ mod 3233 = 2790. El núcleo hace la cuenta.",
+       "3": "Descifrar: 2790²⁷⁵³ mod 3233 = 65. Un número de más de nueve mil cifras, y el núcleo lo calcula.",
+       "4": "Otro mensaje de Sage: 7 se cifra en 2369…",
+       "5": "…y vuelve a 7."
+      }
+     },
+     "apartado": "Paso 2 · Cifrar y descifrar",
+     "ancla": "paso-2-cifrar-y-descifrar",
+     "afondo": false
+    },
+    {
+     "id": "rsa-3",
+     "archivo": "datos/trazas/27-rsa-3.json",
+     "config": {
+      "titulo": "Euler, en un caso",
+      "etiqueta": "proyecto · Nat.ModEq.pow_totient",
+      "idea": "El teorema de Euler generaliza el de Fermat del capítulo 15: el exponente ya no es *p* − 1, sino φ(*n*). Basta con que *m* y *n* no tengan factores comunes.",
+      "notas": {
+       "1": "φ(3233) = 3120, como en el paso 1.",
+       "2": "Comprobación de que 61 y 53 son coprimos…",
+       "3": "…de que 61 es primo…",
+       "4": "…y de que 53 lo es.",
+       "5": "65 y 3233 no tienen factores comunes (3233 = 61 · 53, y 65 = 5 · 13).",
+       "6": "`norm_num` lo comprueba.",
+       "7": "Euler, aplicado a 65 y 3233: da 65^φ(3233) ≡ 1.",
+       "8": "Se cambia φ(3233) por 3120…",
+       "9": "…y es justo lo que se pedía."
+      }
+     },
+     "apartado": "Paso 3 · El teorema de Euler",
+     "ancla": "paso-3-el-teorema-de-euler",
+     "afondo": false
+    },
+    {
+     "id": "rsa-4",
+     "archivo": "datos/trazas/27-rsa-4.json",
+     "config": {
+      "titulo": "Descifrar deshace cifrar",
+      "etiqueta": "proyecto · calc · ModEq.pow · mul_left",
+      "idea": "(*m*^*e*)^*d* = *m*^(*e*·*d*) = *m*^(1 + *k*·φ) = *m* · (*m*^φ)^*k*. Por Euler, *m*^φ ≡ 1, así que todo es ≡ *m* · 1^*k* = *m*.",
+      "notas": {
+       "1": "φ(3233) = 3120, para el ejemplo final…",
+       "2": "…con la comprobación de que 61 y 53 son coprimos…",
+       "3": "…de que 61 es primo…",
+       "4": "…y de que 53 lo es.",
+       "5": "Euler, para el *m* y el *n* del teorema.",
+       "6": "Una cadena de igualdades y congruencias, con tres eslabones.",
+       "7": "Primer eslabón: reescribir la potencia, paso a paso. El segundo, *m*^φ ≡ 1 elevado a *k* y multiplicado por *m*, es un término, sin táctica.",
+       "8": "Tercer eslabón: 1^*k* = 1 y *m* · 1 = *m*.",
+       "9": "El caso de Sage: se aplica el teorema con *m* = 65, *n* = 3233, *e* = 17, *d* = 2753, *k* = 15. Quedan dos metas.",
+       "10": "Que 65 y 3233 son coprimos.",
+       "11": "Y que 17 · 2753 = 1 + 15 · φ(3233): con φ(3233) = 3120, es una cuenta, y `rw` la cierra."
+      }
+     },
+     "apartado": "Paso 4 · Descifrar devuelve el mensaje",
+     "ancla": "paso-4-descifrar-devuelve-el-mensaje",
+     "afondo": false
+    },
+    {
+     "id": "rsa-5",
+     "archivo": "datos/trazas/27-rsa-5.json",
+     "config": {
+      "titulo": "El 61, y Fermat sin excepciones",
+      "etiqueta": "proyecto · by_cases · Fermat",
+      "idea": "61 divide a 3233, así que Euler no se aplica: 61³¹²⁰ mod 3233 = 1220. Pero elevar a 1 + *t*·(*p* − 1) no cambia nada módulo un primo *p*, **sea cual sea** el número: si *p* lo divide, los dos lados son 0; si no, es Fermat.",
+      "notas": {
+       "1": "61 es un factor común de 61 y 3233.",
+       "2": "Euler falla: 61³¹²⁰ mod 3233 = 1220, no 1.",
+       "3": "Y sin embargo, cifrar y descifrar devuelve el 61.",
+       "4": "Fermat sin excepciones: dos casos, según *p* divida a *m* o no.",
+       "5": "Caso *p* ∣ *m*: entonces *m* ≡ 0 (mód *p*).",
+       "6": "Una cadena: *m*^(…) ≡ 0^(…), que es 0, que es ≡ *m*.",
+       "7": "0^(…) = 0, porque el exponente 1 + … no es 0…",
+       "8": "…(lo comprueba `omega`). El último eslabón, 0 ≡ *m*, es `h0` dado la vuelta.",
+       "9": "Caso *p* ∤ *m*: entonces *m* y *p* son coprimos.",
+       "10": "Euler para *m* y *p*…",
+       "11": "…con φ(*p*) = *p* − 1: es el Fermat del capítulo 15.",
+       "12": "Y la misma cadena del paso 4, con *p* − 1 en lugar de φ(*n*).",
+       "13": "Separar la potencia; el eslabón siguiente usa *m*^(*p* − 1) ≡ 1…",
+       "14": "…y al final se simplifica. Fermat vale para todo *m*."
+      }
+     },
+     "apartado": "Paso 5 · El mensaje 61",
+     "ancla": "paso-5-el-mensaje-61",
+     "afondo": false
+    },
+    {
+     "id": "rsa-6",
+     "archivo": "datos/trazas/27-rsa-6.json",
+     "config": {
+      "titulo": "El teorema de RSA",
+      "etiqueta": "proyecto · restos chinos · convert",
+      "idea": "Si dos números son congruentes módulo *p* y módulo *q*, con *p* y *q* coprimos, lo son módulo *p*·*q*: es el teorema chino de los restos. Módulo *p*, el exponente 1 + *k*(*p* − 1)(*q* − 1) es 1 + [*k*(*q* − 1)]·(*p* − 1), y Fermat dice que no cambia nada. Igual módulo *q*.",
+      "notas": {
+       "1": "Fermat sin excepciones, como en el paso 5: dos casos.",
+       "2": "Si *p* ∣ *m*: *m* ≡ 0…",
+       "3": "…la cadena…",
+       "4": "…0^(…) = 0…",
+       "5": "…con el exponente distinto de 0 (`omega`).",
+       "6": "Si *p* ∤ *m*: coprimos…",
+       "7": "…Euler…",
+       "8": "…con φ(*p*) = *p* − 1…",
+       "9": "…la cadena…",
+       "10": "…separar la potencia…",
+       "11": "…y simplificar.",
+       "12": "RSA. Primero: dos primos distintos son coprimos.",
+       "13": "Se juntan las dos potencias y se cambia *e*·*d* por 1 + *k*(*p* − 1)(*q* − 1).",
+       "14": "Restos chinos: basta con demostrarlo módulo *p* y módulo *q*.",
+       "15": "Dos metas: módulo *p* y módulo *q*.",
+       "16": "Módulo *p*: Fermat con *t* = *k*·(*q* − 1).",
+       "17": "El exponente de Fermat, 1 + *k*(*q* − 1)(*p* − 1), y el nuestro, 1 + *k*((*p* − 1)(*q* − 1)), son el mismo escrito distinto: `convert` deja esa igualdad…",
+       "18": "…y `ring` la demuestra.",
+       "19": "Módulo *q*: Fermat con *t* = *k*·(*p* − 1)…",
+       "20": "…el mismo arreglo…",
+       "21": "…y `ring`. RSA está demostrado.",
+       "22": "El 61 de Sage, como caso particular. Cuatro hipótesis: 61 es primo…",
+       "23": "…53 también…",
+       "24": "…61 ≠ 53…",
+       "25": "…y 17 · 2753 = 1 + 15 · (60 · 52)."
+      }
+     },
+     "apartado": "Paso 6 · RSA, para cualquier mensaje",
+     "ancla": "paso-6-rsa-para-cualquier-mensaje",
+     "afondo": false
+    },
+    {
+     "id": "rsa-7",
+     "archivo": "datos/trazas/27-rsa-7.json",
+     "config": {
+      "titulo": "La llave rota de Sage",
+      "etiqueta": "a fondo · factorizar · decide +kernel",
+      "idea": "Quien conoce los dos primos calcula *d* y descifra. Lean comprueba la factorización, que los factores son primos, la relación *e*·*d* = 1 + 5441·(*p* − 1)(*q* − 1) y el cifrado de SOS.",
+      "notas": {
+       "1": "La factorización que encontró `factor` (PARI).",
+       "2": "999983 es primo…",
+       "3": "…y 1000003 también.",
+       "4": "La llave privada: 65537 · 83020476125 = 1 + 5441 · (999982 · 1000002).",
+       "5": "Y el cifrado de SOS: 302630⁶⁵⁵³⁷ mod 999985999949 = 705788091757. Es un número de unas 360 000 cifras, y el núcleo lo calcula."
+      }
+     },
+     "apartado": "A fondo · Romper la llave",
+     "ancla": "a-fondo-romper-la-llave",
+     "afondo": true
+    }
+   ],
+   "parte": "Proyectos",
+   "numero": 27
   }
  ]
 }

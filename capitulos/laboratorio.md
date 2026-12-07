@@ -26,4 +26,4 @@ Elige una demostración del libro y recórrela táctica a táctica. A un lado es
 - **Ahora inténtalo tú ↗** abre la demostración en [live.lean-lang.org](https://live.lean-lang.org), con Lean 4.36.0 y Mathlib, la misma versión que el libro. Allí sí funciona Lean de verdad, en un servidor: cambia una táctica, pon el cursor al final de una línea y mira el panel de la derecha.
 - **En el libro →** te lleva al apartado del capítulo donde se explica esa demostración.
 
-Por ahora están las demostraciones de las partes I (Primeros pasos) y II (Lógica), del capítulo 1 al 10. Las de las partes siguientes irán llegando. Las que el libro marca «A fondo» llevan la misma cápsula negra en la lista. Las que tienen un error a propósito te lo dicen junto al botón del editor: allí puedes arreglarlas.
+Están todas las demostraciones del libro: las cinco partes y los dos proyectos. En la lista van por partes y por capítulos, con el capítulo en el que estás abierto. Las que el libro marca «A fondo» llevan la misma cápsula negra. Las que tienen un error a propósito te lo dicen junto al botón del editor: allí puedes arreglarlas.
