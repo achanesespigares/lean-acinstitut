@@ -1,6 +1,6 @@
 ---
 title: Conjuntos
-subtitle: Pertenecer, estar contenido, ser iguales: todo se reduce a lógica
+subtitle: "Pertenecer, estar contenido, ser iguales: todo se reduce a lógica"
 ---
 
 ```{anywidget} ../widgets/rutas.mjs
