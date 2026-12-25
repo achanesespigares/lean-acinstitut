@@ -1,5 +1,7 @@
 # Mirar y ver · Lean 4 · cómo piensa tu código
 
+[![DOI](https://zenodo.org/badge/github/1472257855.svg)](https://doi.org/10.5281/zenodo.25641598)
+
 Aprender a demostrar con Lean 4 viendo cómo piensa cada demostración, táctica a táctica, con el panel de metas a la vista. Es el quinto libro de la colección, después de los de Python, R, Julia y SageMath. Está hecho con Jupyter Book 2 (motor MyST) y se publica en GitHub Pages.
 
 ## Las dos rutas
@@ -64,6 +66,12 @@ cd ../.. && npm run trazas               # traza las demostraciones con Lean
 npm run laboratorio                      # índice del laboratorio (también lo hace la publicación)
 npx myst start                           # vista previa en el navegador
 ```
+
+## Cómo citarlo
+
+Chanes Espigares, A. (2026). *Mirar y ver · Lean 4 · cómo piensa tu código* (versión 0.1.0). AC Institut. <https://doi.org/10.5281/zenodo.25641599>
+
+Ese DOI lleva siempre a la 0.1.0. Para recomendar el libro en general, usa <https://doi.org/10.5281/zenodo.25641598>, que lleva a la última versión.
 
 ## Licencia
 
