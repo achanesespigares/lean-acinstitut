@@ -37,6 +37,12 @@ El libro está completo: cinco partes y dos proyectos. Empieza por [Cómo leer e
 
 Los dos proyectos cierran lo que el libro de SageMath dejó abierto. Allí, un fabricante de ejercicios comprobaba con ejemplos que el discriminante siempre salía un cuadrado, y RSA descifraba bien todos los mensajes que se probaban. Aquí se demuestra que tiene que ser así, siempre.
 
+:::{note} Cómo citar este libro
+Chanes Espigares, A. (2026). *Mirar y ver · Lean 4 · cómo piensa tu código* (versión 0.1.0). AC Institut. [https://doi.org/10.5281/zenodo.25641599](https://zenodo.org/records/25641599)
+
+Esa versión está guardada en Zenodo y no cambia. Para recomendar el libro, usa [https://doi.org/10.5281/zenodo.25641598](https://zenodo.org/records/25641598), que lleva siempre a la última.
+:::
+
 :::{note} Licencia
 Texto, diagramas, diseño y laboratorio: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) © Antonio Chanes Espigares. Además, los programas y las demostraciones de ejemplo del libro y del laboratorio pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.
 :::
