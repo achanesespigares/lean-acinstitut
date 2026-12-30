@@ -85,7 +85,7 @@ example (x : ℕ) (h : x + 0 = 7) : x = 7 := by
 - `mul_comm y x` is the theorem `mul_comm` with the numbers you choose: `y * x = x * y`. With the arguments, you know which product gets changed.
 - With `rw [two_mul]`, Lean looks for something of the form `2 * _` and finds it in `2 * (x * y)`. The blank gets filled in by itself.
 - `rw [add_zero, add_comm]` does two rewrites in a row, on a single line. It's the same as writing two `rw`s.
-- The theorems have names you can read: `add` is addition, `mul` multiplication, `zero` is 0, `comm` the commutative property. `two_mul` is “two times”.
+- The theorems have names you can read: `add` is addition, `mul` is multiplication, `zero` is the number zero, `comm` is the commutative property. `two_mul` is “two times”.
 
 ### 3 · When `rw` finds nothing
 
