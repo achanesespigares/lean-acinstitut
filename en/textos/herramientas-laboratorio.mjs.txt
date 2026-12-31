@@ -11,6 +11,8 @@ join(RAIZ, "capitulos", nombre⟹join(RAIZ, "chapters", nombre
 file:\s*capitulos\/⟹file:\s*chapters\/
 # MyST quita los apóstrofos antes de hacer el identificador de un título («can't» → «cant»); en español no hay ninguno.
 titulo.toLowerCase().replace(/[^a-z0-9]+/g, "-")⟹titulo.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-")
+# El nombre del apartado sale en el enlace «In the book: …» como texto: sin los acentos graves ni los asteriscos de Markdown (en español se ven).
+if (h) apartado = h[1].trim();⟹if (h) apartado = h[1].trim().replace(/[`*]/g, "");
 =no tiene traza (ejecuta npm run trazas)
 =capítulo(s), 
 =No he podido consultar la versión del editor oficial.

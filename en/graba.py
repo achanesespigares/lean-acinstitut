@@ -20,7 +20,7 @@ EN = Path(__file__).resolve().parent
 RAIZ = EN.parent
 BLOQUE = re.compile(r"```lean\n(.*?)```", re.S)
 VISOR = re.compile(r"```\{anywidget\} \.\./widgets/metas\.mjs\n(.*?)\n```", re.S)
-PIEZA = re.compile(r"""(?P<com>--.*|/-.*?-/)|(?P<txt>"(?:[^"\\]|\\.)*")|(?P<nom>[^\W\d][\w'₀-₉!?]*)|(?P<num>\d+)|(?P<esp>\s+)|(?P<otro>.)""", re.S)
+PIEZA = re.compile(r"""(?P<com>--[^\n]*|/-.*?-/)|(?P<txt>"(?:[^"\\]|\\.)*")|(?P<nom>[^\W\d][\w'₀-₉!?]*)|(?P<num>\d+)|(?P<esp>\s+)|(?P<otro>.)""", re.S)
 # Lean parte los renglones largos de una meta al llegar a 120 columnas y los de un mensaje, a 120: con nombres de otra longitud,
 # el corte podría caer en otro sitio. Se avisa si una línea con nombres cambiados pasa de aquí.
 ANCHO = 100
@@ -119,6 +119,15 @@ def renombra(t, nombres):
     return re.sub(r"[^\W\d][\w'₀-₉!?]*", lambda m: nombres.get(m[0], m[0]), t)
 
 
+def tipo(t, nombres):
+    """La clase de una táctica definida en el propio programa lleva su nombre: macro "lineal" → tacticLineal, y con argumentos, tacticLineal_."""
+    may = lambda s: s[0].upper() + s[1:]
+    for k, v in nombres.items():
+        if t.rstrip("_") == "tactic" + may(k):
+            return "tactic" + may(v) + t[len("tactic") + len(k):]
+    return t
+
+
 def sustituye(D, es, en, mapa, nombres, trozos, donde, avisa=None):
     def col(l, c):
         if (l, c) not in mapa:
@@ -138,7 +147,7 @@ def sustituye(D, es, en, mapa, nombres, trozos, donde, avisa=None):
             raise SystemExit(f"{donde}: la táctica «{p['tactica']}» no está donde dice la grabación")
         q["tactica"] = trozo(nuevas, q, q["col"], q["colFin"])
         q["antes"], q["despues"] = ([traduce(g, nombres, trozos, avisa) for g in p[k]] for k in ("antes", "despues"))
-        q["tipo"] = p["tipo"] if not re.search(r"tactic", p["tipo"]) or p["tipo"].startswith("Lean.") else renombra(p["tipo"], nombres)
+        q["tipo"] = tipo(p["tipo"], nombres)
         R["pasos"].append(q)
     for f in D["focos"]:
         R["focos"].append({**f, "col": col(f["linea"], f["col"]), "colFin": col(f["lineaFin"], f["colFin"]),

@@ -69,7 +69,7 @@ This is how you use it:
 - If a tactic leaves several goals, they all appear, each with the name of its **case**. When there are none left, the panel says so: **proved**.
 - **Lean messages** shows what Lean writes: the results of `#eval`, the warnings and the errors, each with its line.
 - **Prediction mode** covers the goals after the tactic until the next step, so you can think about them before you see them. **Present** makes the viewer full screen, for class.
-- **Real Lean ↗** opens the same proof in the Lean editor in your browser, at [live.lean-lang.org](https://live.lean-lang.org), with the stable version of Lean and Mathlib, the same one this book uses. There you can change it and see what Lean says: if you put the cursor at the end of a line, the panel on the right shows the goals at that point. There's nothing to install.
+- **Real Lean ↗** opens the same proof in the Lean editor in your browser, at [live.lean-lang.org](https://live.lean-lang.org), with the stable version of Lean and Mathlib. There you can change it and see what Lean says: if you put the cursor at the end of a line, the panel on the right shows the goals at that point. There's nothing to install.
 
 In this example, `obtain` gets the number *k* with *n* = *k* + *k* out of the hypothesis. `use` proposes 2*k*², because (*k* + *k*)² = 4*k*² = 2*k*² + 2*k*². `rw` replaces *n* with *k* + *k*, and `ring` checks the algebra.
 
