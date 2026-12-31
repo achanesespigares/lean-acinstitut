@@ -56,7 +56,7 @@ theorem t4 (f g : ℕ → ℕ) (h : ∀ x, f x = g x) : f = g := funext h
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"Auditing a proof","etiqueta":"#print axioms","idea":"Every theorem carries with it the axioms of everything it uses, all the way down. Calculating doesn't need any; the “if and only if” turned into an equality needs `propext`; excluded middle, all three; function extensionality, `Quot.sound`.","notas":{"1":"Calculating 2 + 2 needs no axioms: the kernel does the sum.","2":"Turning *p* ↔ *q* into *p* = *q* is exactly the axiom `propext`.","3":"Excluded middle is a theorem, but its proof uses all three axioms, `Classical.choice` among them.","4":"`funext` is a theorem in Lean that rests on `Quot.sound`."}},"archivo":"datos/trazas/24-kernel-1.json"}
+{"config":{"titulo":"Auditing a proof","etiqueta":"#print axioms","idea":"Every theorem carries with it the axioms of everything it uses, all the way down. Calculating doesn't need any; the “if and only if” turned into an equality needs `propext`; excluded middle needs all three; function extensionality needs `Quot.sound`.","notas":{"1":"Calculating 2 + 2 needs no axioms: the kernel does the addition.","2":"Turning *p* ↔ *q* into *p* = *q* is exactly the axiom `propext`.","3":"Excluded middle is a theorem, but its proof uses all three axioms, `Classical.choice` among them.","4":"`funext` is a theorem in Lean that rests on `Quot.sound`."}},"archivo":"datos/trazas/24-kernel-1.json"}
 ```
 
 - Most of the proofs in the book use one or more of the three axioms, and that's normal: they're Lean's own, and the whole community accepts them. What you have to watch for is **what isn't on the list**.
@@ -153,10 +153,10 @@ theorem big : 123456789 * 987654321 = 121932631112635269 := rfl
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"What the kernel does","etiqueta":"in depth · kernel · rfl · definitional equality","idea":"The kernel checks types, and to do that it sometimes has to **calculate**: to accept `rfl` as a proof of 123456789 · 987654321 = 121932631112635269, it multiplies the two numbers and compares. Without any axioms.","notas":{"1":"The product is correct, and `rfl` is enough: the kernel does the multiplication. No axioms.","2":"`#reduce` shows what the kernel sees when it calculates: applying the function to 3 gives 5.","3":"`propext` is an `axiom`: a constant with a type and no proof. The kernel accepts it as it is."}},"archivo":"datos/trazas/24-kernel-5.json"}
+{"config":{"titulo":"What the kernel does","etiqueta":"in depth · kernel · rfl · definitional equality","idea":"The kernel checks types, and to do that it sometimes has to **calculate**: to accept `rfl` as a proof of 123456789 · 987654321 = 121932631112635269, it multiplies the two numbers and compares. Without any axioms.","notas":{"1":"The product is correct, and `rfl` is enough: the kernel does the multiplication. No axioms.","2":"`#reduce` calculates all the way down, as the kernel would: applying the function to 3 gives 5.","3":"`propext` is an `axiom`: a constant with a type and no proof. The kernel accepts it as it is."}},"archivo":"datos/trazas/24-kernel-5.json"}
 ```
 
-**The kernel calculates.** To check that `rfl` proves `123456789 * 987654321 = 121932631112635269`, the kernel has to see that the two sides are the same number, and to do that it multiplies. It does it fast because it has a special extension for natural numbers, with big-number arithmetic. It's the same **definitional equality** as in Chapter 3 (*n* + 0 reduces to *n*) and in Chapter 21 (`2 + 2 = 4` and `2 + 2 = 2 + 2` are the same type): the kernel accepts two types as equal if, by calculating, they arrive at the same thing.
+**The kernel calculates.** To check that `rfl` proves `123456789 * 987654321 = 121932631112635269`, the kernel has to see that the two sides are the same number, and to do that it multiplies. The multiplication is fast because the kernel has a special extension for natural numbers, with big-number arithmetic. It's the same **definitional equality** as in Chapter 3 (*n* + 0 reduces to *n*) and in Chapter 21 (`2 + 2 = 4` and `2 + 2 = 2 + 2` are the same type): the kernel accepts two types as equal if, by calculating, they arrive at the same thing.
 
 **An axiom is a constant without a proof.** `#print propext` answers `axiom propext : ∀ {a b : Prop}, (a ↔ b) → a = b`. The word `axiom` at the front is the difference from a `theorem`: there's a type, but there's no term. The kernel adds it to the environment without checking anything, and that's why the list has to stay short and well known.
 
@@ -205,7 +205,7 @@ thm someI             (* ?P ?x ⟹ ?P (Eps ?P) *)
 lemma t5: "\<not>\<not>p \<Longrightarrow> p" by blast
 ```
 
-All three can prove it, but you see the price in different ways. Rocq, like Lean, is constructive at its base: `Print Assumptions` says that `t6` uses nothing, and that `t5` needs the axiom `classic` (excluded middle), which comes in when you load the `Classical` library. In Isabelle/HOL, classical logic comes as standard: excluded middle is just another theorem, and Hilbert's choice operator, `Eps` (the one in `someI`), is part of the basic rules. Lean is halfway between: constructive in the kernel, with `Classical.choice` always available, and `#print axioms` to see when it's used.
+All three can prove it, but you see the price in different ways. Rocq, like Lean, is constructive at its base: `Print Assumptions` says that `t6` uses nothing, and that `t5` needs the axiom `classic` (excluded middle), which comes in when you load the `Classical` library. In Isabelle/HOL, classical logic is built in: excluded middle is just another theorem, and Hilbert's choice operator, `Eps` (the one in `someI`), is part of the basic rules. Lean is halfway between: constructive in the kernel, with `Classical.choice` always available, and `#print axioms` to see when it's used.
 :::
 
 ## Connections
@@ -217,7 +217,7 @@ All three can prove it, but you see the price in different ways. Rocq, like Lean
 
 ## What is still missing
 
-Now we know who checks the proofs (the kernel) and who makes them (the tactics). Tactics aren't part of the kernel: they're programs written in Lean, which build terms. And if they're programs in Lean… can we write our own? A tactic that does, in one go, the sequence we repeat so many times? Yes, and that's the subject of **Your own tactics**, the last chapter before the projects.
+Now we know who checks the proofs (the kernel) and who makes them (the tactics). Tactics aren't part of the kernel: they're programs written in Lean, which build terms. And if they're programs in Lean… can we write our own? A tactic that does, all at once, the sequence we repeat so many times? Yes, and that's the subject of **Your own tactics**, the last chapter before the projects.
 
 ## Exercises
 

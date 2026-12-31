@@ -9,7 +9,7 @@ subtitle: “If… then…” and “and”, the two most used pieces of logic
 
 ## Starting point
 
-Almost every theorem has the same form: **if** something holds, **then** something else holds. If a triangle is right-angled, then *a*² + *b*² = *c*². If *n* is even, then *n*² is even. And often the hypotheses come in pairs: if *x* = 2 **and** *y* = 3…
+Almost every theorem has the same form: **if** something holds, **then** something else holds. If a triangle has a right angle, then *a*² + *b*² = *c*². If *n* is even, then *n*² is even. And often the hypotheses come in pairs: if *x* = 2 **and** *y* = 3…
 
 On the board, to prove an “if… then…” you start with “suppose that…”. To use one you already know, you check the condition and draw the conclusion. With “and”, you have to prove both parts, and if you know it, you know each part separately.
 
@@ -57,7 +57,7 @@ example (x : ℝ) : x > 2 → 2 * x > 4 := by
 ```
 
 - `p → q` reads “if *p*, then *q*”, or “*p* implies *q*”. You type the arrow as `\to` or `->`.
-- `intro h` removes the first arrow from the goal and stores what was in front of it as the hypothesis `h`. It's the “suppose that…” you write on the board.
+- `intro h` removes the first arrow from the goal and stores what came before it as the hypothesis `h`. It's the “suppose that…” you write on the board.
 - `intro` is the same tactic you used with ∀ in Chapter 3. For Lean, “for every *n*” and “if *p*” work the same way: in both cases you take something and keep going.
 - `intro n h` introduces two things in a row: the number and the hypothesis.
 - `linarith` proves inequalities you can get by adding the hypotheses and multiplying them by numbers. It works in ℝ, in ℚ and in ℤ.
@@ -78,11 +78,11 @@ example (x : ℝ) (h : x > 2 → x ^ 2 > 4) (hx : x > 2) : x ^ 2 > 4 := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"If the condition holds…","etiqueta":"→ · exact h hp · apply","idea":"There are two ways to use an implication `h : p → q`: forward, `h hp` is a proof of *q*; backward, `apply h` changes the goal *q* to *p*.","notas":{"1":"`h hp`: the implication applied to a proof of *p* gives a proof of *q*. Like a theorem with its specific case.","2":"Backward: “to prove *x*² > 4, it's enough to see that *x* > 2”. The goal changes to the condition of `h`.","3":"And the condition is in `hx`."}},"archivo":"datos/trazas/06-implication-2.json"}
+{"config":{"titulo":"If the condition holds…","etiqueta":"→ · exact h hp · apply","idea":"There are two ways to use an implication `h : p → q`: forward, `h hp` is a proof of *q*; backward, `apply h` changes the goal *q* to *p*.","notas":{"1":"`h hp`: the implication applied to a proof of *p* gives a proof of *q*. Like a theorem applied to a specific case.","2":"Backward: “to prove *x*² > 4, it's enough to show that *x* > 2”. The goal changes to the condition of `h`.","3":"And the condition is in `hx`."}},"archivo":"datos/trazas/06-implication-2.json"}
 ```
 
-- **Forward.** If `h : p → q` and `hp : p`, then `h hp` is a proof of `q`. You write it like applying a function to a number: `h` applied to `hp`.
-- **Backward.** `apply h` looks at the conclusion of `h`. If it matches the goal, it changes the goal to the condition. It's the “it's enough to see that…” you write on the board.
+- **Forward.** If `h : p → q` and `hp : p`, then `h hp` is a proof of `q`. You write it the way you apply a function to a number: `h` applied to `hp`.
+- **Backward.** `apply h` looks at the conclusion of `h`. If it matches the goal, it changes the goal to the condition. It's the “it's enough to show that…” you write on the board.
 - In mathematics this rule is called ***modus ponens***: from “if *p*, then *q*” and from *p*, you deduce *q*.
 
 ### 3 · Building an “and”, and taking it apart
@@ -137,7 +137,7 @@ example (p q r : Prop) : (p → q) → (q → r) → p → r := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"From the outside in","etiqueta":"intro · obtain · ⟨ , ⟩ · apply","idea":"The form of the goal is in charge. If it's an arrow, `intro`. If it's an “and”, you build it. And whatever reaches the hypotheses is used according to its form.","notas":{"1":"The goal is an arrow: `intro`. What's in front, `p ∧ q`, moves to the hypotheses.","2":"`h` is an “and”: it gets separated.","3":"`⟨hq, hp⟩` builds `q ∧ p` in one step, without `constructor`.","4":"`p → q → r` reads “if *p*, then, if *q*, then *r*”. With the two proofs, `h hp hq` gives *r*.","5":"Three arrows, three hypotheses. The goal `r` is left.","6":"To have `r`, `q` is enough…","7":"…and to have `q`, `p` is enough…","8":"…which is in `hp`."}},"archivo":"datos/trazas/06-implication-4.json"}
+{"config":{"titulo":"From the outside in","etiqueta":"intro · obtain · ⟨ , ⟩ · apply","idea":"The form of the goal is in charge. If it's an arrow, `intro`. If it's an “and”, you build it. And whatever reaches the hypotheses is used according to its form.","notas":{"1":"The goal is an arrow: `intro`. What comes before the arrow, `p ∧ q`, moves to the hypotheses.","2":"`h` is an “and”: it gets separated.","3":"`⟨hq, hp⟩` builds `q ∧ p` in one step, without `constructor`.","4":"`p → q → r` reads “if *p*, then, if *q*, then *r*”. With the two proofs, `h hp hq` gives *r*.","5":"Three arrows, three hypotheses. The goal `r` is left.","6":"To have `r`, `q` is enough…","7":"…and to have `q`, `p` is enough…","8":"…which is in `hp`."}},"archivo":"datos/trazas/06-implication-4.json"}
 ```
 
 - The goal `p ∧ q → q ∧ p` is an arrow: the first thing is `intro`. The “and” in the hypotheses is separated next, and the one in the goal is built at the end. You work **from the outside in**.
@@ -171,7 +171,7 @@ theorem swap_and (p q : Prop) : p ∧ q → q ∧ p := by
 
 The first example has no `by`: it's the proof written **directly**, without tactics. `fun h => ⟨h.2, h.1⟩` is a function, like `fun n => n * n` in Chapter 2. It takes a proof `h` of `p ∧ q` and returns a proof of `q ∧ p`, made from its halves in the opposite order.
 
-This isn't a coincidence: in Lean, **a proof of `p → q` is a function** that turns proofs of *p* into proofs of *q*. The arrow in an implication and the arrow in functions, `ℕ → ℕ`, are the same arrow. That's why `h hp` is written like applying a function, and that's why `intro` works for both things.
+This isn't a coincidence: in Lean, **a proof of `p → q` is a function** that turns proofs of *p* into proofs of *q*. The arrow in an implication and the arrow in functions, `ℕ → ℕ`, are the same arrow. That's why you write `h hp` the way you apply a function, and that's why `intro` works for both things.
 
 `#check swap_and` gives its signature, `swap_and (p q : Prop) : p ∧ q → q ∧ p`. With parentheses, `#check (swap_and)` gives the full type: `∀ (p q : Prop), p ∧ q → q ∧ p`. The theorem is a function with three inputs: the two propositions, which come after the `∀`, and the proof of `p ∧ q`. It returns a proof of `q ∧ p`. This is the idea of **propositions as types**, which Part V develops.
 ::::
@@ -211,12 +211,12 @@ lemma "p & q --> q & p"
   done
 ```
 
-All three take the same steps with different names: `intro` is `intros` in Rocq and `rule impI` in Isabelle; `obtain` is `destruct` and `erule conjE`; `constructor` is `split` and `rule conjI`. Isabelle names each rule of logic: `impI` is the one that *introduces* the implication, `conjE` the one that *eliminates* the conjunction. They're the same two rules as in this chapter's table, “prove” and “use”, which in logic are called **introduction** and **elimination**. After `erule conjE`, Isabelle shows the goal as `⟦p; q⟧ ⟹ q ∧ p`: the two halves already separated, as hypotheses.
+All three take the same steps with different names: `intro` is `intros` in Rocq and `rule impI` in Isabelle; `obtain` is `destruct` and `erule conjE`; `constructor` is `split` and `rule conjI`. Isabelle names each rule of logic: `impI` is the one that *introduces* the implication, and `conjE` is the one that *eliminates* the conjunction. They're the same two rules as in this chapter's table, “prove” and “use”, which in logic are called **introduction** and **elimination**. After `erule conjE`, Isabelle shows the goal as `⟦p; q⟧ ⟹ q ∧ p`: the two halves already separated, as hypotheses.
 :::
 
 ## Connections
 
-- `intro` already appeared in Chapter 3 with ∀, and `constructor` in Chapter 4. Now they have their place: they're the rules to **prove** the ∀, the arrow and the “and”.
+- `intro` already appeared in Chapter 3 with ∀, and `constructor` appeared in Chapter 4. Now they have their place: they're the rules to **prove** the ∀, the arrow and the “and”.
 - `obtain` appeared in the first proof in the book, in Chapter 0, to take apart “there exists *k* such that *n* = *k* + *k*”. Chapter 9 explains why it works the same way as with “and”.
 - `exact h hp` is the same as `exact commutes 3 5` in Chapter 3: applying a result to specific cases.
 - The arrow as a function comes back in Part V, in **propositions as types**.

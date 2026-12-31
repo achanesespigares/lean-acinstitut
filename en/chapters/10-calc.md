@@ -13,7 +13,7 @@ Many proofs are a single long calculation:
 
 *a* + *b* = 2*b* + *b* = 3*b* = 9.
 
-Each equals sign is a step, and each step has its reason: the first, because *a* = 2*b*; the second, by algebra; the third, because *b* = 3. On the board we write the chain and, if needed, the justification next to it.
+Each equals sign is a step, and each step has its reason: the first holds because *a* = 2*b*, the second by algebra, and the third because *b* = 3. On the board we write the chain and, if needed, the justification next to it.
 
 You can do the same with `rw`, but the proof ends up as a list of commands that doesn't look like the calculation. Lean has a way to write the chain as is: `calc`.
 
@@ -29,7 +29,7 @@ Equality has three basic properties, and Lean gives them names:
 - **Symmetric**: if *a* = *b*, then *b* = *a*. With `h : a = b`, it's `h.symm`, or the tactic `symm`.
 - **Transitive**: if *a* = *b* and *b* = *c*, then *a* = *c*. It's `h1.trans h2`.
 
-`calc` chains the transitive property as many times as needed. Each link has its justification after `:=`, and the underscore `_` repeats the end of the previous link:
+`calc` applies the transitive property as many times as needed. Each link has its justification after `:=`, and the underscore `_` repeats the end of the previous link:
 
 ```text
 calc a + b = 2 * b + b := by rw [h1]     ← first link, in full
@@ -160,11 +160,11 @@ example (n m : ℕ) (h : n = m) (hn : n > 3) : m > 3 := by
 {"config":{"titulo":"An equality lets you swap one thing for another anywhere","etiqueta":"in depth · Eq · ▸ · subst","idea":"`Eq` is a type with only one way to build it: `Eq.refl a : a = a`. Everything else comes from there, including the rule that with `n = m` you can change *n* to *m* in any statement.","notas":{"1":"`subst h` makes *m* disappear: it replaces it with *n* throughout the panel, and `h` is no longer needed.","2":"And the goal is exactly `hn`."}},"archivo":"datos/trazas/10-calc-5.json"}
 ```
 
-`#print Eq` answers that `Eq` is an **inductive** type with a single constructor: `Eq.refl : ∀ {α : Sort u_1} (a : α), a = a`. The only way to make a proof of equality is the reflexive one: *a* = *a*. And `rfl` is just that, `Eq.refl` with whichever *a* is needed.
+`#print Eq` answers that `Eq` is an **inductive** type with a single constructor: `Eq.refl : ∀ {α : Sort u_1} (a : α), a = a`. The only way to make a proof of equality is reflexivity: *a* = *a*. And `rfl` is just that, `Eq.refl` with whichever *a* is needed.
 
 So how do you prove `2 + 2 = 4`? With `Eq.refl 4`: Lean calculates `2 + 2`, sees that it's `4`, and accepts it as `4 = 4`. It's the equality **by definition** of Chapter 3.
 
-That definition gives the rule that `rw` uses: if `h : n = m`, in any statement about *n* you can put *m*. Written by hand it's `h ▸ hn`: the triangle carries `hn : n > 3` along `h` and gives `m > 3`. `subst h` does the same in the panel: it removes *m* and leaves everything in terms of *n*.
+That definition gives the rule that `rw` uses: if `h : n = m`, you can replace *n* with *m* in any statement about *n*. Written by hand it's `h ▸ hn`: the triangle carries `hn : n > 3` along `h` and gives `m > 3`. `subst h` does the same in the panel: it removes *m* and leaves everything in terms of *n*.
 
 `symm` and `trans` aren't axioms: they're theorems proved from `Eq.refl` and this substitution rule.
 ::::
@@ -213,7 +213,7 @@ Isabelle has almost the same thing as `calc`: each link is a `have`, the dots `.
 
 - `rw`, from Chapter 5, rests on the substitution rule of `Eq`: with `h : a = b`, it changes *a* to *b* in the goal. It's `h ▸` applied by a tactic.
 - `rfl` and the equality “by definition” of Chapter 3 are `Eq.refl`.
-- `calc` comes back in Chapter 13, on inequalities, and in Part IV, in the estimates for limits and derivatives.
+- `calc` comes back in Chapter 13, on inequalities, and in Part IV, in the estimates for limits and continuity.
 - `Eq` as an inductive type comes back in Part V, along with `∧`, `∨` and `∃`, which are inductive types too.
 
 ## What is still missing
@@ -244,7 +244,7 @@ With Part II we have all the pieces of logic: the connectives, the quantifiers, 
 :class: afondo
 7. **The triangle.** With `h : a = b` and `ha : a > 0`, prove `b > 0` in a single expression, without tactics.
 
-8. **The reflexive one.** What type does `#check @rfl` give? Why does `Eq.refl 4` prove `2 + 2 = 4`?
+8. **Reflexivity.** What type does `#check @rfl` give? Why does `Eq.refl 4` prove `2 + 2 = 4`?
 ::::
 
 ## Answers
@@ -263,7 +263,7 @@ With Part II we have all the pieces of logic: the connectives, the quantifiers, 
        _ = 9 := by norm_num
    ```
    A chain with `≥` reads from left to right, just like one with `≤`.
-5. Both links fail. The first, because *a* · *a* = *a* + *a* isn't an identity: `ring` can't prove it (it only holds for *a* = 0 and *a* = 2). The second, because after `rw [h]` you're left with `4 + 4 = 16`, which is false. The correct chain goes through `4 * 4`.
+5. Both links fail. The first one fails because *a* · *a* = *a* + *a* isn't an identity: `ring` can't prove it (it only holds for *a* = 0 and *a* = 2). The second one fails because after `rw [h]` you're left with `4 + 4 = 16`, which is false. The correct chain goes through `4 * 4`.
 6. ```lean
    example (x y : ℕ) (h : x = 3) (hx : x + y = 10) : y = 7 := by
      subst h

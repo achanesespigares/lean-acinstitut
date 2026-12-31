@@ -15,7 +15,7 @@ This changes the way you reason. To **prove** an “or”, you have to choose a 
 
 ## The question
 
-How does Lean choose one side of an “or”? How do you split a proof into cases? And what happens when the cases don't come from any hypothesis, like “*n* is even or *n* is odd”?
+How do you choose one side of an “or” in Lean? How do you split a proof into cases? And what happens when the cases don't come from any hypothesis, like “*n* is even or *n* is odd”?
 
 ## The idea
 
@@ -79,12 +79,12 @@ example (x : ℝ) (h : x = 2 ∨ x = -2) : x ^ 2 = 4 := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"If it's this one…, and if it's that one…","etiqueta":"∨ · rcases · cases","idea":"We don't know which of the two is true, so we prove the goal in both cases. `rcases` splits the proof: in each case, one half of the “or” becomes a hypothesis.","notas":{"1":"Two equal goals, `x ^ 2 = 4`, with different hypotheses. Lean calls them `inl` (on the left) and `inr` (on the right).","2":"Case *x* = 2: that leaves `2 ^ 2 = 4`.","3":"A calculation.","4":"Case *x* = −2: that leaves `(-2) ^ 2 = 4`. Lean puts in the parentheses.","5":"Another calculation. Both cases are closed."}},"archivo":"datos/trazas/07-disjunction-2.json"}
+{"config":{"titulo":"If it's this one…, and if it's that one…","etiqueta":"∨ · rcases · two cases","idea":"We don't know which of the two is true, so we prove the goal in both cases. `rcases` splits the proof: in each case, one half of the “or” becomes a hypothesis.","notas":{"1":"Two equal goals, `x ^ 2 = 4`, with different hypotheses. Lean calls them `inl` (on the left) and `inr` (on the right).","2":"Case *x* = 2: that leaves `2 ^ 2 = 4`.","3":"A calculation.","4":"Case *x* = −2: that leaves `(-2) ^ 2 = 4`. Lean puts in the parentheses.","5":"Another calculation. Both cases are closed."}},"archivo":"datos/trazas/07-disjunction-2.json"}
 ```
 
 - `rcases h with h1 | h2` turns one goal into two equal ones, and in each it puts one half of the “or” as a hypothesis. The bar `|` separates the two cases.
-- The cases are called `inl` and `inr`: short for *in left* and *in right*.
-- You work on each case in its own dot, as in Chapter 4.
+- The cases are called `inl` and `inr`, for *left injection* and *right injection*: the left side of the “or” and the right side.
+- You work on each case under its own dot, as in Chapter 4.
 - You can also write `obtain h1 | h2 := h`. It's the same tactic that took apart an “and” in Chapter 6, now with a bar instead of a comma.
 
 ### 3 · Cases you supply yourself
@@ -142,8 +142,8 @@ example (p q r : Prop) : p ∧ (q ∨ r) → (p ∧ q) ∨ (p ∧ r) := by
 ```
 
 - In `p ∨ q → q ∨ p`, the “or” in the hypothesis is **used** (cases) and the one in the goal is **proved** (you choose a side). In each case, the side is different.
-- `rintro` is `intro` with patterns: `⟨hp, hq | hr⟩` says “separate the ‘and’ into `hp` and something else, and that something else, which is an ‘or’, split it into cases”. It writes on one line what would take three tactics.
-- The second example is the **distributive property** of “and” over “or”. It's the same as the one for numbers, *a*(*b* + *c*) = *ab* + *ac*, with ∧ in place of the product and ∨ in place of the sum.
+- `rintro` is `intro` with the patterns of `rcases`: `⟨hp, hq | hr⟩` says “separate the ‘and’ into `hp` and something else, and split that something else, which is an ‘or’, into cases”. It does on one line what would take three tactics.
+- The second example is one direction of the **distributive property** of “and” over “or”. It's the same as the one for numbers, *a*(*b* + *c*) = *ab* + *ac*, with ∧ in place of the product and ∨ in place of the sum.
 
 ::::{div}
 :class: afondo
@@ -176,7 +176,7 @@ theorem five (n : ℕ) : n ≤ 5 ∨ n ≥ 6 := by
 {"config":{"titulo":"Is every statement true or false?","etiqueta":"in depth · by_cases · Classical.em · axioms","idea":"`p ∨ ¬p` is the principle of the excluded middle. Lean proves it for any *p*, but `#print axioms` gives away that it takes an axiom: `Classical.choice`. For `n ≤ 5` it doesn't, because it can be calculated.","notas":{"1":"Two cases: *p* true or *p* false.","4":"In the `neg` case, the goal `¬p` is exactly the hypothesis."}},"archivo":"datos/trazas/07-disjunction-5.json"}
 ```
 
-`excluded_middle` proves `p ∨ ¬p` for any proposition *p*: it's the **principle of the excluded middle**. Mathlib already has it under a name, `Classical.em` (for *excluded middle*), as `#check` says.
+`excluded_middle` proves `p ∨ ¬p` for any proposition *p*: it's the **principle of the excluded middle**. Lean already has it under a name, `Classical.em` (for *excluded middle*), as `#check` says.
 
 `#print axioms excluded_middle` answers `[propext, Classical.choice, Quot.sound]`. There it is, `Classical.choice`: to split **any** statement into “true” and “false”, Lean needs an axiom of **classical** logic. Without it, Lean's logic is **constructive**: to prove “*p* or *q*”, you have to know which of the two, and with an arbitrary *p* you don't.
 
@@ -233,7 +233,7 @@ Rocq uses `left` and `right`, like Lean, and writes the cases with the same bar:
 
 ## What is still missing
 
-In the `neg` case, `h : ¬n ≤ 5` appeared, and `omega` knew what to do with it. But what exactly is “not *p*” to Lean? How do you prove that something does **not** happen? And how do you use a contradiction, that “if it were so, we'd reach an absurdity” of proof by contradiction? We'll see it in **Negation and contradiction**.
+In the `neg` case, `h : ¬n ≤ 5` appeared, and `omega` knew what to do with it. But what exactly is “not *p*” to Lean? How do you prove that something is **not** true? And how do you use a contradiction, the “if that were true, we'd end up with something impossible” of a proof by contradiction? We'll see it in **Negation and contradiction**.
 
 ## Exercises
 

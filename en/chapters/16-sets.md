@@ -54,7 +54,7 @@ example : (3 : ℕ) ∉ {x : ℕ | Even x} := by
 ```
 
 - `{x : ℕ | Even x}` reads “the set of natural numbers *x* such that *x* is even”. The vertical bar is the usual one: “such that”.
-- To belong to that set is the same as to satisfy the condition. `show Even 4` doesn't change anything: it only states the goal in other words, and Lean checks that they're the same.
+- Belonging to that set is the same as satisfying the condition. `show Even 4` doesn't change anything: it only states the goal in other words, and Lean checks that they're the same.
 - `∉` is “doesn't belong to”: `3 ∉ S` is `¬ (3 ∈ S)`. With specific numbers and a condition that can be calculated, `decide` settles it.
 
 ### 2 · Being contained
@@ -78,7 +78,7 @@ example : {x : ℕ | x > 5} ⊆ {x : ℕ | x > 3} := by
 
 - *A* ⊆ *B* is internally a ∀ and a →, so `intro x hx` does what it always does: “let *x* be any element, and suppose that *x* ∈ *A*”.
 - After the `intro`, the panel shows `hx : x ∈ {x | x > 5}` and the goal `x ∈ {x | x > 3}`. The theorem `Set.mem_ofPred_eq` says that to belong to {*y* ∣ *p y*} is to satisfy *p*, and `simp only [...] at *` applies it everywhere.
-- From there on nothing is left of the sets: `omega` closes it.
+- From there on nothing is left of the sets: `omega` closes the goal.
 - The old name of that theorem, `Set.mem_setOf_eq`, still works, but Lean warns you that it's deprecated and suggests the new one.
 
 ### 3 · Intersection and union
@@ -121,7 +121,7 @@ example (A B : Set ℕ) : A ∩ B = B ∩ A := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"Same elements, same set","etiqueta":"ext · constructor · rintro","idea":"`ext x` turns the equality of sets into an “if and only if” about an element *x*. Each direction is an “and” that you take apart and put back together the other way around.","notas":{"1":"The goal becomes `x ∈ A ∩ B ↔ x ∈ B ∩ A`.","2":"A ↔ is two implications: one goal for each direction.","3":"You assume *x* ∈ *A* ∩ *B* and take it apart: `ha : x ∈ A`, `hb : x ∈ B`.","4":"You put the “and” together in the other order.","5":"The opposite direction, the same way.","6":"And the equality is proved."}},"archivo":"datos/trazas/16-sets-4.json"}
+{"config":{"titulo":"Same elements, same set","etiqueta":"ext · constructor · rintro","idea":"`ext x` turns the equality of sets into an “if and only if” about an element *x*. Each direction is an “and” that you take apart and put back together the other way around.","notas":{"1":"The goal becomes `x ∈ A ∩ B ↔ x ∈ B ∩ A`.","2":"A ↔ is two implications: one goal for each direction.","3":"You assume *x* ∈ *A* ∩ *B* and take it apart: `ha : x ∈ A`, `hb : x ∈ B`.","4":"You put the “and” together in the other order.","5":"The opposite direction works the same way.","6":"And the equality is proved."}},"archivo":"datos/trazas/16-sets-4.json"}
 ```
 
 - `ext x` is the tactic for extensionality. Its theorem, `Set.ext`, says: if for every *x*, *x* ∈ *A* ↔ *x* ∈ *B*, then *A* = *B*.
@@ -210,7 +210,7 @@ A function takes each element of one set to an element of another. When do no tw
 
 1. **Multiples of 3.** Prove `(6 : ℕ) ∈ {x : ℕ | 3 ∣ x}`.
 
-2. **With reals.** Prove `{x : ℝ | x > 2} ⊆ {x : ℝ | x > 0}`. Which tactic closes it at the end?
+2. **With reals.** Prove `{x : ℝ | x > 2} ⊆ {x : ℝ | x > 0}`. Which tactic closes the goal at the end?
 
 3. **Inside the union.** Prove `A ∩ B ⊆ A ∪ B` for *A*, *B* of type `Set ℕ`.
 

@@ -11,7 +11,7 @@ subtitle: Epsilon and delta, and the rules for derivatives, already proved
 
 In high school, a function is continuous if “you can draw it without lifting your pencil”, and you calculate derivatives with rules: the derivative of *x*ⁿ is *nx*ⁿ⁻¹, the derivative of a sum is the sum of the derivatives, and so on up to the chain rule. It works very well for calculating.
 
-But “without lifting your pencil” is no use for proving anything. The precise definition is the same idea as the limit of a sequence in Chapter 18, with *x* in place of *n*: for each margin ε in the outputs there is a margin δ in the inputs, so that if *x* is less than δ away from *a*, then *f*(*x*) is less than ε away from *f*(*a*). And the rules for derivatives aren't an act of faith: they're theorems, and in Mathlib they're all proved.
+But “without lifting your pencil” doesn't help you prove anything. The precise definition is the same idea as the limit of a sequence in Chapter 18, with *x* in place of *n*: for each margin ε in the outputs there is a margin δ in the inputs, so that if *x* is less than δ away from *a*, then *f*(*x*) is less than ε away from *f*(*a*). And the rules for derivatives aren't an act of faith: they're theorems, and in Mathlib they're all proved.
 
 ## The question
 
@@ -64,7 +64,7 @@ example (a : ℝ) : ContAt (fun x => 3 * x + 1) a := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"A δ for each ε","etiqueta":"ε-δ · refine · δ = ε/3","idea":"The line 3*x* + 1 multiplies distances by 3: if *x* is less than δ away from *a*, *f*(*x*) is less than 3δ away from *f*(*a*). To make 3δ equal to ε, δ = ε/3 is enough.","notas":{"1":"The margin ε in the outputs arrives.","2":"You give the δ, ε/3, and leave a hole for the rest…","3":"…after checking that ε/3 > 0.","4":"An arbitrary *x*, with `hx : |x - a| < ε / 3`.","5":"The function is applied: the goal is `|3 * x + 1 - (3 * a + 1)| < ε`.","6":"The difference is changed to 3(*x* − *a*) and the absolute value of the product is split…","7":"…after checking with `ring` that the difference is 3(*x* − *a*). That leaves `|3| * |x - a| < ε`.","8":"|3| = 3: that leaves `3 * |x - a| < ε`.","9":"From |*x* − *a*| < ε/3, multiplying by 3."}},"archivo":"datos/trazas/19-continuity-1.json"}
+{"config":{"titulo":"A δ for each ε","etiqueta":"ε-δ · refine · δ = ε/3","idea":"The line 3*x* + 1 multiplies distances by 3: if *x* is less than δ away from *a*, *f*(*x*) is less than 3δ away from *f*(*a*). To make 3δ equal to ε, take δ = ε/3.","notas":{"1":"ε arrives: it's the margin in the outputs.","2":"You give the δ, ε/3, and leave a hole for the rest…","3":"…after checking that ε/3 > 0.","4":"An arbitrary *x*, with `hx : |x - a| < ε / 3`.","5":"The function is applied: the goal is `|3 * x + 1 - (3 * a + 1)| < ε`.","6":"The difference is changed to 3(*x* − *a*) and the absolute value of the product is split…","7":"…after checking with `ring` that the difference is 3(*x* − *a*). That leaves `|3| * |x - a| < ε`.","8":"|3| = 3: that leaves `3 * |x - a| < ε`.","9":"From |*x* − *a*| < ε/3, multiplying by 3."}},"archivo":"datos/trazas/19-continuity-1.json"}
 ```
 
 - The definition has the same form as the one for limits in Chapter 18: ∀ ε, ∃ δ, ∀ *x*. The difference is that now the second quantifier comes with a condition of its own, δ > 0.
@@ -117,7 +117,7 @@ example : deriv (fun x : ℝ => x ^ 3) = fun x => 3 * x ^ 2 := by
 {"config":{"titulo":"The derivative of xⁿ","etiqueta":"HasDerivAt · deriv","idea":"`hasDerivAt_pow` is the rule for *x*ⁿ, already proved: the derivative at *a* is *n*·*a*ⁿ⁻¹. With *n* = 2 you get ↑2 · *a*²⁻¹, and `simpa` turns it into 2*a*.","notas":{"1":"The power rule with *n* = 2: `h : HasDerivAt (fun x => x ^ 2) (↑2 * a ^ (2 - 1)) a`.","2":"`simpa` tidies up ↑2 · *a*²⁻¹ until it's 2*a*, and it matches the goal.","3":"Two functions are equal if they agree at every *x*: `⊢ deriv (fun x => x ^ 3) x = 3 * x ^ 2`.","4":"`simp` knows the derivative of powers."}},"archivo":"datos/trazas/19-continuity-3.json"}
 ```
 
-- `hasDerivAt_pow n a` is the power rule: the derivative of *x*ⁿ at *a* is *n* · *a*ⁿ⁻¹. Lean writes it with an arrow, ↑*n*, because *n* is natural and the derivative is real.
+- `hasDerivAt_pow n a` is the power rule: the derivative of *x*ⁿ at *a* is *n* · *a*ⁿ⁻¹. Lean writes it with an arrow, ↑*n*, because *n* is a natural number and the derivative is real.
 - `simpa using h` simplifies the hypothesis (↑2 · *a*²⁻¹ = 2*a*) and uses it to close the goal.
 - For `deriv`, which is a function, you prove the equality of functions point by point with `ext x` (Chapters 16 and 17). After that, `simp` knows how to differentiate powers.
 
@@ -146,7 +146,7 @@ example : ConvexOn ℝ Set.univ (fun x : ℝ => x ^ 2) := by
 
 - `hasDerivAt_id' a` says that the derivative of *x* is 1, and `.const_mul 3` multiplies it by 3. `.fun_add` adds two derivatives: it's the sum rule, already proved.
 - With `deriv`, the sum rule is `deriv_fun_add`, which first asks for two proofs: that each term is differentiable. `fun_prop` gives them.
-- `ConvexOn ℝ Set.univ f` is the ∪ shape on all of ℝ: the segment between two points of the graph stays above the graph. **In this book, that's concave up.** Mathlib, like many texts, calls it convex.
+- `ConvexOn ℝ Set.univ f` is the ∪ shape on all of ℝ: the segment between two points of the graph never goes below the graph. **In this book, that's concave up.** Mathlib, like many texts, calls it convex.
 - `Even.convexOn_pow` says that every even power, *x*², *x*⁴…, is ∪-shaped on all of ℝ. `even_two` is the proof that 2 is even.
 
 ::::{div}
@@ -187,7 +187,7 @@ The key is to factor: |*x*² − *a*²| = |*x* − *a*| · |*x* + *a*|. The firs
 
 That's why the δ is a minimum, `min 1 (ε / (2 * |a| + 1))`. The 1 guarantees the bound in `h3`; the ε/(2|*a*| + 1) keeps the product below ε. `min_le_left` and `min_le_right` give the two consequences: |*x* − *a*| < 1 and |*x* − *a*| < ε/(2|*a*| + 1).
 
-The end is a chain (`calc`): |*x* − *a*| · |*x* + *a*| ≤ |*x* − *a*| · (2|*a*| + 1) < ε/(2|*a*| + 1) · (2|*a*| + 1) = ε. `gcongr` (Chapter 13) does the first two links, comparing piece by piece; the last one, `field_simp`, which cancels the denominator because it's positive.
+The end is a chain (`calc`): |*x* − *a*| · |*x* + *a*| ≤ |*x* − *a*| · (2|*a*| + 1) < ε/(2|*a*| + 1) · (2|*a*| + 1) = ε. `gcongr` (Chapter 13) does the first two links, comparing piece by piece; `field_simp` does the last one: it cancels the denominator, which is positive.
 
 It's the proof you do in your first year of college, and it isn't easy: here every step is in view, with its justification.
 ::::
@@ -230,7 +230,7 @@ All three do the same as in class: the function is a sum of a product and a cons
 
 ## What is still missing
 
-In this chapter and the previous one, names like `hasDerivAt_pow`, `deriv_fun_add`, `Even.convexOn_pow` or `tendsto_one_div_add_atTop_nhds_zero_nat` have appeared. Mathlib has more than a hundred thousand theorems. How do you find the one you need? Do you have to know them by heart? No: there are tactics that search (`exact?`, `apply?`), a search engine in natural language and some rules for guessing the names. We'll see it in **Searching in Mathlib**.
+In this chapter and the previous one you've seen names like `hasDerivAt_pow`, `deriv_fun_add`, `Even.convexOn_pow` or `tendsto_one_div_add_atTop_nhds_zero_nat`. Mathlib has more than a hundred thousand theorems. How do you find the one you need? Do you have to know them by heart? No: there are tactics that search (`exact?`, `apply?`), a natural-language search engine and some rules for guessing the names. We'll see it in **Searching in Mathlib**.
 
 ## Exercises
 
@@ -240,11 +240,11 @@ In this chapter and the previous one, names like `hasDerivAt_pow`, `deriv_fun_ad
 
 3. **The derivative of x³.** Prove `HasDerivAt (fun x => x ^ 3) (3 * a ^ 2) a` with `hasDerivAt_pow`.
 
-4. **The constant.** Prove that the constant function *c* is continuous at any *a*, with the ε-δ definition. Which δ works?
+4. **The constant.** Prove that the constant function *c* is continuous at every *a*, with the ε-δ definition. Which δ works?
 
 5. **The sine.** What is the derivative of `Real.sin`? Look up the theorem `Real.deriv_sin` with `#check` and use it.
 
-6. **The double.** If *f* is continuous at *a*, prove that 2*f* is too. What margin do you ask *f* for?
+6. **Doubling.** If *f* is continuous at *a*, prove that 2*f* is too. What margin do you ask *f* for?
 
 ::::{div}
 :class: afondo

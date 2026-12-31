@@ -3,8 +3,8 @@
 01-calculator.md | texto | Los mensajes de Lean ya están en el idioma del libro: se quitan las frases que avisan de que salen «en inglés» (también en los capítulos 2, 3 y 5).
 03-propositions.md | texto | Corregido un error del original: la grieta de n + 0 = n es la del capítulo 1, no la del «capítulo anterior».
 05-rewriting.md | texto | Corregido un error del original: simp no sabe «cientos» de igualdades, sino miles.
-11-induction.md | texto | Corregido un error del original: el sorryAx del capítulo 3 salía al preguntar por usa, no por suma_formula.
-12-divisibility.md | texto | «Con obtain, use y ring se demuestra cualquier propiedad» → «many properties»: cualquiera, no.
+11-induction.md | cifras | Corregidos errores del original: el sorryAx del capítulo 3 salía al preguntar por usa, no por suma_formula; omega sí sabe algo de potencias; y la inducción vuelve en el 12 y el 13, no en el 15.
+12-divisibility.md | cifras | Corregidos errores del original: con obtain, use y ring no se demuestra «cualquier» propiedad; el 97 no tiene más divisores que 1 y 97 («entre 2 y 97» incluye el 97); minFac es el menor divisor distinto de 1.
 13-inequalities.md | texto | La frase del producto por un negativo se ha aclarado («the reversed inequality»): en el original no se entiende qué queda al revés.
 14-ring.md | texto | «Nunca tarda mucho» → «rarely takes long»: con exponentes grandes, ring sí tarda.
 17-injective.md | texto | Los nombres de los lemas de Coq e Isabelle también van en inglés.
@@ -18,3 +18,23 @@
 27-rsa.md | cifras | Los mensajes son los del libro de Sage en inglés, que no tiene Ñ en el alfabeto: HELLO CLASS, LOCK (22251321, que vuelve como 1815) y SOS (292529, cifrado en 250391786898). El programa con el SOS nuevo se ha comprobado aquí con Lean.
 27-rsa.md | texto | «Funciona, sin explicación»: el reto 8 del libro de Sage sí lo explica a mano. «Termina el libro, y la colección»: hay más libros después; en inglés, solo el libro.
 lab.md | texto | El editor oficial ya va por Lean 4.37.1 (31·XII·2026) y el libro por la 4.36.0: ya no es «la misma versión que el libro». Se dice que si el editor va por delante, el laboratorio avisa (también en 00-how-to-read.md).
+00-how-to-read.md | texto | Con 3k², el error no sale en la línea de ring, sino en la del enunciado: se dice solo que Lean da un error.
+01-calculator.md | texto | Corregidos errores del original: no todos los teoremas sobre la división piden que el divisor no sea 0; #eval enseña «una» sucesión que define el real; en Isabelle basta con dar el tipo una vez por cuenta.
+02-functions.md | texto | «Toda función tiene que terminar» → las que se definen con def a secas (hay partial def). «El siguiente de m»: la misma letra en los tres lenguajes.
+03-propositions.md | texto | Con ∀ no se puede calcular si los casos son infinitos; con ∀ n < 5, decide sí puede.
+04-goals-panel.md | texto | Si el punto acaba sin cerrar su meta, Lean da un error, no un aviso.
+05-rewriting.md | texto | rw no prueba el rfl entero, sino uno rápido; rw con ← y at solo vuelve en unos pocos capítulos; Isabelle sí tiene algo como rw: subst.
+07-disjunction.md | texto | El lado del «o» lo eliges tú, no Lean; inl e inr son «left / right injection»; el ejemplo es una dirección de la propiedad distributiva; Classical.em es de Lean, no de Mathlib.
+08-negation.md | texto | «La más antigua» → «one of the oldest»; en la primera prueba del apartado 5 no se aplica una negación a otra.
+13-inequalities.md | texto | El capítulo 23 abre simp, omega y decide, no linarith ni ring (también en el 14); y ring no sale en «casi todos» los capítulos.
+14-ring.md | texto | a + b − b = a sí es cierta en cualquier anillo (falla en ℕ, que no lo es); con h1 + h2 no falta la mitad: sobra otro tanto.
+15-congruences.md | texto | Lean no «necesita» norm_num para 2¹⁰⁰ mod 7 (decide también puede); (a + b)ᵖ = aᵖ + bᵖ no vale «solo» módulo un primo (también módulo 561).
+17-injective.md | texto | En Rocq, la función la aplica intros, no lia.
+18-sequences.md | texto | [l.NeBot] habla del filtro, no de los reales; el ₀ de los nombres marca las estructuras con un cero.
+21-propositions-as-types.md | texto | Eq.refl no es «el nombre completo» de rfl: rfl es una definición que lo usa.
+22-universes.md | texto | ℕ y Prop viven en Type, y Type, un piso más arriba; la impredicatividad de Prop no da paradojas porque no se pueden sacar datos de una prueba. La «escalera» es staircase: tiene pisos.
+23-automation.md | texto | decide no es lento con números enormes, sino con miles de casos; omega no es (todavía) un procedimiento de decisión completo; y se avisa de que el axioma de native_decide se llama ax_1 en el visualizador y ax_1_1 en el editor.
+25-tactics.md | texto | Lo que se amplía con macro_rules es get_elem_tactic_extensible, una parte de get_elem_tactic; isDefEq hace una comparación parecida a la del núcleo, no la misma.
+26-exercise-maker.md | texto | Que el discriminante sea un cuadrado quita la raíz cuadrada; que las raíces sean enteras es porque se eligieron así. El recorrido por Euler solo es el principio de la respuesta de RSA.
+27-rsa.md | texto | El enunciado con ∀ lo escribe #check con @ delante.
+metas.mjs | texto | La frase de intro habla también de la variable de un ∀: en español solo dice «lo que hay a la izquierda de la flecha», y en los capítulos 3 y 4 no hay flecha.

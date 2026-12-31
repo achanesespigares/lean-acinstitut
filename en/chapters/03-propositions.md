@@ -19,7 +19,7 @@ What is a statement to Lean? What counts as proving it? And how do you state som
 
 ## The idea
 
-- A **proposition** is a statement. Its type is `Prop`. `2 + 2 = 4` is a proposition, and so is `2 + 2 = 5`: saying something false isn't a writing error.
+- A **proposition** is a statement. Its type is `Prop`. `2 + 2 = 4` is a proposition, and so is `2 + 2 = 5`: saying something false isn't a syntax error.
 - A **theorem** puts a proposition together with its **proof**:
 
 ```text
@@ -58,7 +58,7 @@ import Mathlib
 
 - `#check 2 + 2 = 4` and `#check 2 + 2 = 5` give the same answer: `… : Prop`. Both are propositions, even though only one is true.
 - `#check ∀ n : ℕ, n + 0 = n` answers `∀ (n : ℕ), n + 0 = n : Prop`. With ∀, a single proposition talks about infinitely many numbers.
-- `decide (2 + 2 = 5)` gives `false`. For statements about specific numbers, Lean can calculate whether they're true. For statements with ∀, it can't: it would have to try infinitely many cases.
+- `decide (2 + 2 = 5)` gives `false`. For statements about specific numbers, Lean can calculate whether they're true. For a statement about every natural number, it can't: it would have to try infinitely many cases.
 
 ### 2 · Theorems and the `intro` tactic
 
@@ -74,7 +74,7 @@ theorem for_all : ∀ n : ℕ, n + 0 = n := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"From a specific statement to one about everything","etiqueta":"theorem · intro · rfl","idea":"In the second theorem, watch how the panel changes with `intro n`: the ∀ disappears from the goal and `n : ℕ` appears above the line.","notas":{"1":"2 + 2 and 4 are equal by definition: calculating is enough.","2":"“Let *n* be any natural number.” From here on, `n` is a fixed but unknown number, and the goal is only about it.","3":"Because of the way addition is defined in Lean, *n* + 0 reduces to *n*, whatever *n* is."}},"archivo":"datos/trazas/03-propositions-2.json"}
+{"config":{"titulo":"From a specific statement to a “for all” statement","etiqueta":"theorem · intro · rfl","idea":"In the second theorem, watch how the panel changes with `intro n`: the ∀ disappears from the goal and `n : ℕ` appears above the line.","notas":{"1":"2 + 2 and 4 are equal by definition: calculating is enough.","2":"“Let *n* be any natural number.” From here on, `n` is a fixed but unknown number, and the goal is only about it.","3":"Because of the way addition is defined in Lean, *n* + 0 reduces to *n*, whatever *n* is."}},"archivo":"datos/trazas/03-propositions-2.json"}
 ```
 
 - `two_plus_two` is proved with `rfl`: the two sides are equal once you calculate.
@@ -193,19 +193,19 @@ Proof. intro n. apply Nat.add_0_r. Qed.
 lemma plus_zero: "n + 0 = (n::nat)" by simp
 ```
 
-In Rocq it's exactly the other way around from Lean: its addition is defined by looking at the **first** number, so `0 + n = n` works with `reflexivity`, and `n + 0 = n` doesn't (Rocq says *Unable to unify "n" with "n + 0"*). It's the same mathematical truth, and in each proof assistant a different side of it is easy. Isabelle settles it with `simp`, and writes the theorem as `?n + 0 = ?n`: the `?n` means that it holds for any *n*.
+In Rocq it's exactly the other way around: its addition is defined by looking at the **first** number, so `0 + n = n` works with `reflexivity`, and `n + 0 = n` doesn't (Rocq says *Unable to unify "n" with "n + 0"*). It's the same mathematical truth, and in each proof assistant a different side of it is easy. Isabelle settles it with `simp`, and writes the theorem as `?n + 0 = ?n`: the `?n` means that it holds for any *n*.
 :::
 
 ## Connections
 
-- In Chapter 1, `decide` checked statements about specific numbers by calculating. With ∀, you can't calculate anymore: you have to reason.
+- In Chapter 1, `decide` checked statements about specific numbers by calculating. With a ∀ over all the natural numbers, you can't calculate anymore: you have to reason.
 - `intro n` is the “let *n* be any natural number” of every proof. Part II will use it with implications: to prove “if *p*, then *q*”, you assume *p*.
 - `#check commutes 3 5` showed that the type of a proof is what it proves. That's the idea of **propositions as types**, in Part V.
 - `sorry` and `#print axioms` come back in Part V, when we talk about what you have to accept in order to trust a proof.
 
 ## What is still missing
 
-In this chapter Lean wrote out the goals panel, and we only looked at it in passing. But what exactly does each line mean: the names above the line, the `⊢`, the cases? And what happens when there are several goals at once? The next chapter, **The goals panel**, takes its time to explain it.
+In this chapter Lean wrote out the goals panel, and we only looked at it in passing. But what exactly does each line mean: the names above the line, the `⊢`, the cases? And what happens when there are several goals at once? The next chapter, **The goals panel**, takes its time explaining it.
 
 ## Exercises
 

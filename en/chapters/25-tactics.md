@@ -19,7 +19,7 @@ How do you define a new tactic? Can it take arguments? Can you extend it later, 
 
 ## The idea
 
-There are three levels, from less to more power:
+There are three levels, from least to most powerful:
 
 | Tool | What it does | Example |
 |---|---|---|
@@ -57,7 +57,7 @@ example (x : ℝ) : 0 ≤ x ^ 2 := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"Giving a combination a name","etiqueta":"macro · first","espera_error":true,"idea":"`macro` defines a new word that Lean replaces with the tactics you say. `linear` is `first | omega | linarith`: it tries the first one and, if that fails, the second.","notas":{"1":"Natural numbers: `omega` works, the first on the list.","2":"Real numbers: `omega` knows nothing about reals and fails; `first` moves on to `linarith`, which can do it.","3":"*x*² isn't linear: both fail. The error you see is the one from the last, `linarith`."}},"archivo":"datos/trazas/25-tactics-1.json"}
+{"config":{"titulo":"Giving a combination a name","etiqueta":"macro · first","espera_error":true,"idea":"`macro` defines a new word that Lean replaces with the tactics you choose. `linear` is `first | omega | linarith`: it tries the first one and, if that fails, the second.","notas":{"1":"Natural numbers: `omega` works, the first on the list.","2":"Real numbers: `omega` knows nothing about reals and fails; `first` moves on to `linarith`, which can do it.","3":"*x*² isn't linear: both fail. The error you see is the one from the last, `linarith`."}},"archivo":"datos/trazas/25-tactics-1.json"}
 ```
 
 - `macro "linear" : tactic => …` says three things: the name (`"linear"`), what kind of thing it is (a tactic) and what it gets replaced with. What goes inside `` `(tactic| …) `` is ordinary tactic code.
@@ -116,7 +116,7 @@ example : ∃ x : ℝ, 2 * x + 1 = 8 := by
 
 ### 4 · A tactic you can extend
 
-`macro` defines a tactic once and for all. With `syntax` and `macro_rules` you separate the two things: first you declare the name, and then you keep adding **rules** to it, even in other files. That's just how `get_elem_tactic` (Chapter 23) is made.
+`macro` names a tactic and says what it does in a single step. With `syntax` and `macro_rules` you separate the two things: first you declare the name, and then you keep adding **rules** to it, even in other files. That's just how the part of `get_elem_tactic` (Chapter 23) that you can extend is made: it's called `get_elem_tactic_extensible`.
 
 ```lean
 import Mathlib
@@ -136,7 +136,7 @@ example (x : ℝ) : x ≤ x ^ 2 + 1 := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"Rules that pile up","etiqueta":"syntax · macro_rules","espera_error":true,"idea":"`my_auto` has two rules. Lean tries them starting with the **last** one added (`positivity`) and, if that fails, moves on to the one before (`omega`). Each new rule extends what the tactic can do.","notas":{"1":"`positivity` is no use for remainders; Lean moves on to the rule before, `omega`, which is.","2":"Here the last rule works, `positivity`.","3":"Neither works: *x* ≤ *x*² + 1 is neither positivity nor linear arithmetic of natural numbers. The error is from the last one tried, `omega`."}},"archivo":"datos/trazas/25-tactics-4.json"}
+{"config":{"titulo":"Rules that pile up","etiqueta":"syntax · macro_rules","espera_error":true,"idea":"`my_auto` has two rules. Lean tries them starting with the **last** one added (`positivity`) and, if that fails, moves on to the one before (`omega`). Each new rule extends what the tactic can do.","notas":{"1":"`positivity` can't handle remainders; Lean moves on to the rule before, `omega`, which can.","2":"Here the last rule works, `positivity`.","3":"Neither works: *x* ≤ *x*² + 1 is neither a positivity goal nor linear arithmetic with natural numbers. The error is from the last one tried, `omega`."}},"archivo":"datos/trazas/25-tactics-4.json"}
 ```
 
 - `syntax "my_auto" : tactic` only declares that a tactic with that name exists. Without any rules, using it would give the error “has not been implemented”.
@@ -184,18 +184,18 @@ theorem withMy (p : Prop) (hp : p) : p := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"A program that builds the proof","etiqueta":"in depth · elab · TacticM · isDefEq · assign","espera_error":true,"idea":"`my_assumption` goes through the hypotheses one by one. When it finds one whose type is the goal, it uses it as the proof: it fills the goal with it (`assign`) and considers it closed. If it doesn't find any, it gives an error with the message you've written.","notas":{"1":"`look_at_goal` changes nothing: it only writes the goal in the messages. Lean warns you, quite rightly, that it doesn't change the goal.","2":"`my_assumption` goes through *a*, *b*, `h1`, `h2`… and `h2` matches the goal. Lean warns you that `h1` hasn't been used: it's true, the tactic chose `h2`.","3":"Without a hypothesis `b < 10`, the tactic finds nothing and throws its own error.","4":"The term it built is `fun p hp => hp`, and it doesn't depend on any axioms: the kernel has checked it like any other."}},"archivo":"datos/trazas/25-tactics-5.json"}
+{"config":{"titulo":"A program that builds the proof","etiqueta":"in depth · elab · TacticM · isDefEq · assign","espera_error":true,"idea":"`my_assumption` goes through the hypotheses one by one. When it finds one whose type is the goal, it uses it as the proof: it fills the goal with it (`assign`) and considers it closed. If it doesn't find any, it gives an error with the message you've written.","notas":{"1":"`look_at_goal` changes nothing: it only prints the goal in the messages. Lean warns you, quite rightly, that it doesn't change the goal.","2":"`my_assumption` goes through *a*, *b*, `h1`, `h2`… and `h2` matches the goal. Lean warns you that `h1` hasn't been used: it's true, the tactic chose `h2`.","3":"Without a hypothesis `b < 10`, the tactic finds nothing and throws its own error.","4":"The term it built is `fun p hp => hp`, and it doesn't depend on any axioms: the kernel has checked it like any other."}},"archivo":"datos/trazas/25-tactics-5.json"}
 ```
 
 Line by line, this is what `my_assumption` does:
 
-- `getMainGoal` gets the main goal, and `g.getType` its statement: what comes after `⊢`.
+- `getMainGoal` gets the main goal, and `g.getType` gets its statement: what comes after `⊢`.
 - `getLCtx` is the **local context**: everything above the line in the panel. The `for` loop goes through it, skipping the internal pieces that Lean doesn't show (`isImplementationDetail`).
-- `isDefEq d.type target` asks whether the hypothesis's type is, by definition, the type of the goal. It's the same comparison the kernel makes, calculating if need be.
+- `isDefEq d.type target` asks whether the hypothesis's type is, by definition, the type of the goal. It's the same kind of comparison the kernel makes, calculating if need be.
 - If it matches, `g.assign d.toExpr` **fills the hole** of the goal with the hypothesis: that's the term of the proof. `replaceMainGoal []` says that there are no goals left.
 - If none matches, `throwError` gives an error with whatever message we like.
 
-At the end, `#print withMy` shows what it built: `fun p hp => hp`, the same term we would have written by hand in Chapter 21. And `#print axioms withMy` says that it doesn't depend on any axioms. The tactic is ours, but it's the kernel that has checked the proof. It's the idea of the whole of Part V, seen from the inside: **tactics propose, the kernel disposes**.
+At the end, `#print withMy` shows what it built: `fun p hp => hp`, the same term we would have written by hand in Chapter 21. And `#print axioms withMy` says that it doesn't depend on any axioms. The tactic is ours, but it's the kernel that has checked the proof. It's the idea behind all of Part V, seen from the inside: **tactics propose, the kernel disposes**.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -233,13 +233,13 @@ All three systems let users define their own tactics, with a language designed f
 ## Connections
 
 - The division of labor between kernel and tactics in Chapter 24 is what lets you write tactics without risk.
-- `get_elem_tactic` from Chapter 23 is made with `macro_rules`, like `my_auto`.
+- The part of `get_elem_tactic` (Chapter 23) that you can extend is made with `macro_rules`, like `my_auto`.
 - `refine ⟨?_, ?_⟩` (Chapters 12 and 19) and the holes `?_` are the goals a tactic leaves open; `g.assign` fills one in.
 - The term `fun p hp => hp` is the one from Chapter 21: a tactic, in the end, builds an object.
 
 ## What is still missing
 
-Part V ends here: we now know what a proof is (an object), where it lives (on a ladder of universes), who makes it (the tactics, ours included) and who checks it (the kernel, with three axioms). What's missing is to use it all together on something real. The two final projects close what the SageMath book left open: proving that the **exercise maker** always works, and proving that **RSA** decrypts what it encrypts. We start with the first.
+Part V ends here: we now know what a proof is (an object), where it lives (on a staircase of universes), who makes it (the tactics, ours included) and who checks it (the kernel, with three axioms). What's missing is to use it all together on something real. The two final projects close what the SageMath book left open: proving that the **exercise maker** always works, and proving that **RSA** decrypts what it encrypts. We start with the first.
 
 ## Exercises
 
@@ -257,7 +257,7 @@ Part V ends here: we now know what a proof is (an object), where it lives (on a 
 
 ::::{div}
 :class: afondo
-7. **Counting hypotheses.** Write with `elab` a tactic `count_hyps` that writes in the messages how many things there are above the line. Try it with `(a b : ℕ) (h : a < b) : a ≤ b`.
+7. **Counting hypotheses.** Use `elab` to write a tactic `count_hyps` that prints in the messages how many things there are above the line. Try it with `(a b : ℕ) (h : a < b) : a ≤ b`.
 
 8. **What if the tactic gets it wrong?** Imagine that `my_assumption` had a bug and assigned to the goal a hypothesis that **doesn't** match. What would happen? Could it end up proving something false?
 ::::
@@ -280,7 +280,7 @@ Part V ends here: we now know what a proof is (an object), where it lives (on a 
    macro_rules | `(tactic| my_auto) => `(tactic| (norm_num; done))
    ```
    It's the same trick Lean uses in `get_elem_tactic`, with its rule `simp +arith; done`.
-6. With `repeat constructor`, *p* and *q* ∧ *r* are left. `repeat` keeps applying `constructor` to the **first** goal; when it gets to *p*, which can't be split, it fails and stops, without looking at *q* ∧ *r*. That's why `all_goals assumption` fails on *q* ∧ *r*. `repeat'`, on the other hand, carries on with the other goals too.
+6. With `repeat constructor`, *p* and *q* ∧ *r* are left. `repeat` keeps applying `constructor` to the **first** goal; when it gets to *p*, which can't be split, it fails and stops, without looking at *q* ∧ *r*. That's why `all_goals assumption` fails on *q* ∧ *r*. `repeat'`, on the other hand, keeps going with the other goals too.
 
 ::::{div}
 :class: afondo
@@ -292,6 +292,6 @@ Part V ends here: we now know what a proof is (an object), where it lives (on a 
        (fun (k : Nat) d => if d.isImplementationDetail then k else k + 1) 0
      logInfo m!"There are {n} hypotheses"
    ```
-   With `(a b : ℕ) (h : a < b)`, it writes “There are 3 hypotheses”: it counts everything above the line, *a*, *b* and `h`. (You need the `(k : Nat)` so that Lean knows the 0 is a number.)
-8. The kernel would reject it. The tactic only proposes a term; at the end, the kernel checks that its type is the statement of the theorem, and if it doesn't match, it gives an error. A buggy tactic can fail, but it can't pass off a false theorem as a true one. (The only way to slip something false through is an axiom, and `#print axioms` gives it away, as in Chapter 24.)
+   With `(a b : ℕ) (h : a < b)`, it prints “There are 3 hypotheses”: it counts everything above the line, *a*, *b* and `h`. (You need the `(k : Nat)` so that Lean knows the 0 is a number.)
+8. The kernel would reject it. The tactic only proposes a term; at the end, the kernel checks that its type is the statement of the theorem, and if it doesn't match, it gives an error. A buggy tactic can fail, but it can't pass off a false theorem as a true one. (To get something false past the kernel you'd need a false axiom, and `#print axioms` gives it away, as in Chapter 24.)
 ::::

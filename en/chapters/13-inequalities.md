@@ -9,7 +9,7 @@ subtitle: Adding, multiplying, squaring… and letting Lean look for the combina
 
 ## Starting point
 
-Equalities are comfortable: you can do the same thing to both sides without thinking. Inequalities aren't. You can **add** them: if *a* ≤ *b* and *c* ≤ *d*, then *a* + *c* ≤ *b* + *d*. But when you **multiply** you have to look at the sign: a positive number keeps the direction, and a negative one reverses it (from 2 < 3 you get −6 > −9). And when you square, it depends: −3 < 2, but 9 > 4.
+Equalities are easy: you can do the same thing to both sides without thinking. Inequalities aren't. You can **add** them: if *a* ≤ *b* and *c* ≤ *d*, then *a* + *c* ≤ *b* + *d*. But when you **multiply** you have to look at the sign: a positive number keeps the direction, and a negative one reverses it (from 2 < 3 you get −6 > −9). And when you square, it depends: −3 < 2, but 9 > 4.
 
 Half the mistakes people make with inequalities in high school come from forgetting one of these rules. Lean doesn't forget them. And it has tactics that look on their own for the combination of hypotheses that leads to the conclusion.
 
@@ -83,7 +83,7 @@ example (x : ℝ) : x ≤ x ^ 2 + 1 := by
 
 ### 3 · Squares: the hint `nlinarith` needs
 
-The star inequality: 2*xy* ≤ *x*² + *y*², for any *x* and *y*. On the board you prove it in one line: (*x* − *y*)² ≥ 0 and, expanding, *x*² − 2*xy* + *y*² ≥ 0.
+The key inequality: 2*xy* ≤ *x*² + *y*², for any *x* and *y*. On the board you prove it in one line: (*x* − *y*)² ≥ 0 and, expanding, *x*² − 2*xy* + *y*² ≥ 0.
 
 ```lean
 import Mathlib
@@ -99,7 +99,7 @@ example (x : ℝ) : x ≤ x ^ 2 + 1 := by
 {"config":{"titulo":"The square that explains it all","etiqueta":"nlinarith · sq_nonneg","idea":"`sq_nonneg (x - y)` is the fact 0 ≤ (*x* − *y*)². With it, the inequality is linear: you only have to expand the square. The hint is the idea of the proof.","notas":{"1":"0 ≤ (*x* − *y*)² = *x*² − 2*xy* + *y*²: exactly what we're asked for.","2":"0 ≤ (*x* − 1)² = *x*² − 2*x* + 1, so *x*² + 1 ≥ 2*x*… and `nlinarith` combines whatever it needs to get to *x*."}},"archivo":"datos/trazas/13-inequalities-3.json"}
 ```
 
-- Inside the brackets go the **hints**: facts that `nlinarith` adds to the hypotheses. `sq_nonneg (x - y)` is the theorem “a square isn't negative” applied to *x* − *y*: `0 ≤ (x - y) ^ 2`.
+- The **hints** go inside the brackets: facts that `nlinarith` adds to the hypotheses. `sq_nonneg (x - y)` is the theorem “a square is never negative” applied to *x* − *y*: `0 ≤ (x - y) ^ 2`.
 - With that hint, `nlinarith` expands the square and the inequality becomes linear in *x*², *xy* and *y*². From there it works like `linarith`.
 - Without the hint, `nlinarith` fails on 2*xy* ≤ *x*² + *y*²: it tries products of hypotheses, but (*x* − *y*)² doesn't occur to it. Choosing the square is the creative part of the proof, and it's still up to you.
 - 2*xy* ≤ *x*² + *y*² is the inequality between the arithmetic and geometric means in disguise: with *x* = √*a* and *y* = √*b*, it says that √(*ab*) ≤ (*a* + *b*)/2.
@@ -123,7 +123,7 @@ example (x : ℝ) : 0 < x ^ 2 + 1 := by
 ```
 
 - `gcongr` (short for *generalized congruence*) compares two expressions with the same structure. Here it reduces the goal to *a*² ≤ *b*² and 3*a* ≤ 3*b*, and both follow from `h`.
-- To square, you need *a* ≥ 0: with *a* = −3 and *b* = 2 it's false. `gcongr` looks for that condition among the hypotheses, and if it doesn't find it, it leaves it as a goal.
+- To square, you need *a* ≥ 0: with *a* = −3 and *b* = 2, *a*² ≤ *b*² is false. `gcongr` looks for that condition among the hypotheses, and if it doesn't find it, it leaves it as a goal.
 - `positivity` decides the sign of an expression by looking at its pieces: squares are ≥ 0, positive constants are > 0, the sum of something ≥ 0 and something > 0 is > 0, the product of positives is positive…
 - Neither `gcongr` nor `positivity` does algebra: they reason with the **form** of the expression. That's why they're fast and predictable.
 
@@ -199,11 +199,11 @@ All three need the same idea: that (*x* − *y*)² ≥ 0. In Rocq, `nra` (*nonli
 - `linarith` is an automatic proof by contradiction: it negates the goal and looks for the contradiction, like `by_contra` in Chapter 8.
 - `calc` from Chapter 10 chains inequalities by hand; `linarith` and `nlinarith` look for the chain on their own when it's a combination of the hypotheses.
 - The induction of Chapter 11 works just as well for inequalities, as in Bernoulli's or in *n* + 1 ≤ 2*ⁿ*.
-- The inequalities with ε in Chapter 18 (sequences and limits) are proved with these same tactics. And Chapter 23 opens up `linarith`.
+- The inequalities with ε in Chapter 18 (sequences and limits) are proved with these same tactics. And Chapter 23 opens up other automatic tactics: `simp`, `omega` and `decide`.
 
 ## What is still missing
 
-`nlinarith` had to expand (*x* − *y*)² to see that it was *x*² − 2*xy* + *y*². Behind that calculation is `ring`, which has shown up in almost every chapter closing algebraic equalities. What exactly does `ring` know? Why does it work with the integers and the reals but not with the subtraction of natural numbers? And what do you do when it isn't enough? We'll see it in **Algebra with `ring`**.
+`nlinarith` had to expand (*x* − *y*)² to see that it was *x*² − 2*xy* + *y*². Behind that calculation is `ring`, which has shown up again and again, closing algebraic equalities. What exactly does `ring` know? Why does it work with the integers and the reals but not with the subtraction of natural numbers? And what do you do when it isn't enough? We'll see it in **Algebra with `ring`**.
 
 ## Exercises
 
@@ -223,7 +223,7 @@ All three need the same idea: that (*x* − *y*)² ≥ 0. In Rocq, `nra` (*nonli
 :class: afondo
 7. **The counterexample.** Check in Lean that, with *x* = −4 and *n* = 3, Bernoulli's inequality is false: prove `¬ ((1 : ℝ) + 3 * (-4) ≤ (1 + -4) ^ 3)`. Which step of the proof fails when *x* < −1?
 
-8. **The triangle inequality.** Search Mathlib for the theorem that says |*a* + *b*| ≤ |*a*| + |*b*|. Hint: it's called `abs_add_le`. Use it to prove it for real *a*, *b* in a single expression.
+8. **The triangle inequality.** Search Mathlib for the theorem that says |*a* + *b*| ≤ |*a*| + |*b*|. Hint: it's called `abs_add_le`. Use it to prove the inequality for real *a*, *b* in a single expression.
 ::::
 
 ## Answers

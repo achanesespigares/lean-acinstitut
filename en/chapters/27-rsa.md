@@ -9,16 +9,16 @@ subtitle: A guided project. Why decrypting always returns the message, for any m
 
 ## The project
 
-The second-to-last chapter of the SageMath book put together a **toy RSA for the classroom**. With the primes 61 and 53, the public key was *n* = 3233 and *e* = 17, and the private one, *d* = 2753. The message 65 was encrypted as 65¹⁷ mod 3233 = 2790, and decrypting it, 2790²⁷⁵³ mod 3233, brought the 65 back.
+The second-to-last chapter of the SageMath book put together a **toy RSA for the classroom**. With the primes 61 and 53, the public key was *n* = 3233 and *e* = 17, and the private key was *d* = 2753. The message 65 was encrypted as 65¹⁷ mod 3233 = 2790, and decrypting it, 2790²⁷⁵³ mod 3233, brought 65 back.
 
-Sage checked it with a few messages: 65, 7, 3000, HELLO CLASS. And in the step about Euler it found something odd: with the message 61, Euler's calculation didn't give 1 (it gave 1220), and even so the 61 came back intact.
+Sage checked it with a few messages: 65, 7, 3000, HELLO CLASS. And in the step about Euler it found something odd: with the message 61, Euler's calculation didn't give 1 (it gave 1220), and even so 61 came back intact.
 
 In this project we prove in Lean what Sage could only check:
 
 - that Sage's keys are properly made;
 - Euler's theorem, which is the reason RSA works;
 - that decrypting returns the message, first for the messages with no common factors with *n*;
-- why the 61 comes back too;
+- why 61 comes back too;
 - and the full theorem: **for any message and any pair of different primes**, decrypting undoes what encrypting did.
 
 Everything you need is already in the book: congruences and Fermat (Chapter 15), `calc` (Chapter 10), cases (Chapter 7) and `decide` (Chapter 23).
@@ -31,10 +31,10 @@ Everything you need is already in the book: congruences and Fermat (Chapter 15),
 | Encrypting 65 | `power_mod(65, 17, 3233)` gives 2790 | `decide +kernel` checks it |
 | Decrypting | It's tried with a few messages | A theorem for every message *m* |
 | Euler | 65³¹²⁰ mod 3233 = 1 | `Nat.ModEq.pow_totient`, for every *m* coprime to *n* |
-| The 61 | It works, and a challenge asks why | Fermat prime by prime and Chinese remainders |
+| The message 61 | It works, and a challenge asks why | Fermat for each prime, and the Chinese remainder theorem |
 
 :::{important} Why RSA works
-The keys satisfy *e*·*d* = 1 + *k*·(*p* − 1)(*q* − 1). Encrypting and decrypting is raising to *e* and then to *d*, that is, raising to *e*·*d*. And by Fermat, raising to 1 + *k*·(*p* − 1) changes nothing modulo *p*. The same goes for modulo *q*. If it changes nothing modulo *p* or modulo *q*, it changes nothing modulo *p*·*q* either.
+The keys satisfy *e*·*d* = 1 + *k*·(*p* − 1)(*q* − 1). Encrypting and then decrypting means raising to *e* and then to *d*, that is, raising to *e*·*d*. And by Fermat, raising to 1 + *k*·(*p* − 1) changes nothing modulo *p*. The same is true modulo *q*. And if it changes nothing modulo *p* and nothing modulo *q*, it changes nothing modulo *p*·*q* either.
 :::
 
 ## Step 1 · The keys
@@ -60,11 +60,11 @@ theorem phi_n : Nat.totient 3233 = 3120 := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"Sage's keys","etiqueta":"project · Nat.Prime · totient","idea":"Sage's keys, checked: 61 and 53 are primes, *n* = 3233, *e* = 17 has no common factors with 3120, and *e*·*d* = 1 + 15 · 3120. And φ(3233) = φ(61)·φ(53) = 60 · 52 = 3120.","notas":{"1":"61 is prime: `norm_num` knows how to check it.","2":"So is 53.","3":"*n* = 61 · 53 = 3233.","4":"gcd(17, 3120) = 1: that's why 17 has an inverse modulo 3120.","5":"And the inverse is 2753: 17 · 2753 = 46801 = 1 + 15 · 3120.","6":"φ(3233): you write 3233 as 61 · 53 and apply two rules, φ(*a*·*b*) = φ(*a*)·φ(*b*) if *a* and *b* are coprime, and φ(*p*) = *p* − 1 if *p* is prime.","7":"The first rule asks for 61 and 53 to be coprime…","8":"…the second, for 61 to be prime…","9":"…and for 53 to be prime. That leaves 60 · 52 = 3120, and `rw` closes it by calculating."}},"archivo":"datos/trazas/27-rsa-1.json"}
+{"config":{"titulo":"Sage's keys","etiqueta":"project · Nat.Prime · totient","idea":"Sage's keys, checked: 61 and 53 are primes, *n* = 3233, *e* = 17 has no common factors with 3120, and *e*·*d* = 1 + 15 · 3120. And φ(3233) = φ(61)·φ(53) = 60 · 52 = 3120.","notas":{"1":"61 is prime: `norm_num` knows how to check it.","2":"So is 53.","3":"*n* = 61 · 53 = 3233.","4":"gcd(17, 3120) = 1: that's why 17 has an inverse modulo 3120.","5":"And the inverse is 2753: 17 · 2753 = 46801 = 1 + 15 · 3120.","6":"φ(3233): you write 3233 as 61 · 53 and apply two rules, φ(*a*·*b*) = φ(*a*)·φ(*b*) if *a* and *b* are coprime, and φ(*p*) = *p* − 1 if *p* is prime.","7":"The first rule asks for 61 and 53 to be coprime…","8":"…the second asks for 61 to be prime…","9":"…and for 53 to be prime. That leaves 60 · 52 = 3120, and `rw` closes it by calculating."}},"archivo":"datos/trazas/27-rsa-1.json"}
 ```
 
 - `Nat.totient n` is φ(*n*), Euler's function: how many numbers from 1 to *n* have no common factors with *n*. In Sage it exists as `euler_phi`.
-- `Nat.totient_mul` asks for the two factors to be coprime, and `Nat.totient_prime`, for the number to be prime. `norm_num` checks the three conditions inside each `(by …)`.
+- `Nat.totient_mul` asks for the two factors to be coprime, and `Nat.totient_prime` asks for the number to be prime. `norm_num` checks the three conditions inside each `(by …)`.
 - `show 3233 = 61 * 53 from rfl` changes the number into its factorization: Lean accepts it because the calculation gives the same thing.
 
 **Check:** in Sage, φ = 60 · 52 = 3120, `gcd(17, 3120)` gave 1 and `inverse_mod(17, 3120)` gave 2753, with *k* = 15.
@@ -98,9 +98,9 @@ example : 2369 ^ 2753 % 3233 = 7 := by
 
 - The warning from `norm_num` is literal: “exponent 2753 exceeds the threshold 256”. It's a safeguard so that it doesn't hang on enormous powers. You can raise the limit with `set_option exponentiation.threshold`, but here there's a more direct way.
 - `decide +kernel` is the `decide` of Chapter 23 with one difference: it isn't the elaborator that does the calculation but the **kernel**, which has fast arithmetic for natural numbers (Chapter 24). Plain `decide` doesn't get there: on the second calculation it stops with “maximum recursion depth has been reached”.
-- 2790²⁷⁵³ has more than nine thousand digits. The kernel calculates the whole of it and then divides. Checking is possible; what isn't possible is checking **every** message one by one. For that you need a theorem.
+- 2790²⁷⁵³ has more than nine thousand digits. The kernel calculates all of it and then divides. Checking is possible; what isn't possible is checking **every** message one by one. For that you need a theorem.
 
-**Check:** Sage gave `power_mod(65, 17, 3233)` = 2790, the way back 65, and 7 → 2369.
+**Check:** Sage gave `power_mod(65, 17, 3233)` = 2790, then 65 on the way back, and 7 → 2369.
 
 ## Step 3 · Euler's theorem
 
@@ -121,12 +121,12 @@ example : 65 ^ 3120 ≡ 1 [MOD 3233] := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"Euler, in one case","etiqueta":"project · Nat.ModEq.pow_totient","idea":"Euler's theorem generalizes the one by Fermat in Chapter 15: the exponent is no longer *p* − 1 but φ(*n*). It's enough that *m* and *n* have no common factors.","notas":{"1":"φ(3233) = 3120, as in step 1.","2":"Checking that 61 and 53 are coprime…","3":"…that 61 is prime…","4":"…and that 53 is prime.","5":"65 and 3233 have no common factors (3233 = 61 · 53, and 65 = 5 · 13).","6":"`norm_num` checks it.","7":"Euler, applied to 65 and 3233: it gives 65^φ(3233) ≡ 1.","8":"φ(3233) is replaced with 3120…","9":"…and that's exactly what was asked for."}},"archivo":"datos/trazas/27-rsa-3.json"}
+{"config":{"titulo":"Euler, in one case","etiqueta":"project · Nat.ModEq.pow_totient","idea":"Euler's theorem generalizes Fermat's little theorem from Chapter 15: the exponent is no longer *p* − 1 but φ(*n*). It's enough that *m* and *n* have no common factors.","notas":{"1":"φ(3233) = 3120, as in step 1.","2":"Checking that 61 and 53 are coprime…","3":"…that 61 is prime…","4":"…and that 53 is prime.","5":"65 and 3233 have no common factors (3233 = 61 · 53, and 65 = 5 · 13).","6":"`norm_num` checks it.","7":"Euler, applied to 65 and 3233: it gives 65^φ(3233) ≡ 1.","8":"φ(3233) is replaced with 3120…","9":"…and that's exactly what was asked for."}},"archivo":"datos/trazas/27-rsa-3.json"}
 ```
 
-- `Nat.ModEq.pow_totient` is Euler's theorem in Mathlib. Its statement, just as `#check` writes it: `∀ {x n : ℕ}, x.Coprime n → x ^ n.totient ≡ 1 [MOD n]`.
+- `Nat.ModEq.pow_totient` is Euler's theorem in Mathlib. Its statement, just as `#check @Nat.ModEq.pow_totient` prints it: `∀ {x n : ℕ}, x.Coprime n → x ^ n.totient ≡ 1 [MOD n]`.
 - `≡ [MOD n]` is the congruence from Chapter 15: `a ≡ b [MOD n]` means `a % n = b % n`.
-- Fermat's is the case where *n* is prime: φ(*p*) = *p* − 1.
+- Fermat's little theorem is the case where *n* is prime: φ(*p*) = *p* − 1.
 - The hypothesis of being coprime is essential. With 61, which divides 3233, it fails. We'll see that in step 5.
 
 **Check:** Sage calculated `power_mod(65, 3120, 3233)` = 1.
@@ -161,7 +161,7 @@ example : (65 ^ 17) ^ 2753 ≡ 65 [MOD 3233] := by
 ```
 
 - The chain of rewrites in the first link: `← pow_mul` joins (*m*^*e*)^*d* into *m*^(*e*·*d*); `hed` changes *e*·*d* into 1 + *k*·φ; `pow_add` and `pow_one` separate *m* · *m*^(*k*·φ); and `mul_comm k` with `pow_mul` write it as (*m*^φ)^*k*.
-- `h.pow k` raises the congruence *m*^φ ≡ 1 to *k*, and `.mul_left m` multiplies both sides by *m*. They're the rules from Chapter 15 for operating with congruences as if they were equalities.
+- `h.pow k` raises the congruence *m*^φ ≡ 1 to *k*, and `.mul_left m` multiplies both sides by *m*. These are the rules from Chapter 15 for calculating with congruences as if they were equalities.
 - This theorem holds for **any** *n*, not only for *n* = *p*·*q*. But it asks for *m* to have no common factors with *n*.
 
 **Check:** the final example is Sage's round trip, 65 → 2790 → 65, proved without doing the calculation with nine thousand digits.
@@ -198,11 +198,11 @@ theorem fermat (p m t : ℕ) (hp : p.Prime) : m ^ (1 + t * (p - 1)) ≡ m [MOD p
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"The 61, and Fermat without exceptions","etiqueta":"project · by_cases · Fermat","idea":"61 divides 3233, so Euler doesn't apply: 61³¹²⁰ mod 3233 = 1220. But raising to 1 + *t*·(*p* − 1) changes nothing modulo a prime *p*, **whatever** the number is: if *p* divides it, both sides are 0; if not, it's Fermat.","notas":{"1":"61 is a common factor of 61 and 3233.","2":"Euler fails: 61³¹²⁰ mod 3233 = 1220, not 1.","3":"And yet encrypting and decrypting returns the 61.","4":"Fermat without exceptions: two cases, depending on whether *p* divides *m* or not.","5":"Case *p* ∣ *m*: then *m* ≡ 0 (mod *p*).","6":"A chain: *m*^(…) ≡ 0^(…), which is 0, which is ≡ *m*.","7":"0^(…) = 0, because the exponent 1 + … isn't 0…","8":"…(`omega` checks it). The last link, 0 ≡ *m*, is `h0` turned around.","9":"Case *p* ∤ *m*: then *m* and *p* are coprime.","10":"Euler for *m* and *p*…","11":"…with φ(*p*) = *p* − 1: it's the Fermat of Chapter 15.","12":"And the same chain as in step 4, with *p* − 1 instead of φ(*n*).","13":"Separate the power; the next link uses *m*^(*p* − 1) ≡ 1…","14":"…and at the end it's simplified. Fermat holds for every *m*."}},"archivo":"datos/trazas/27-rsa-5.json"}
+{"config":{"titulo":"The message 61, and Fermat without exceptions","etiqueta":"project · by_cases · Fermat","idea":"61 divides 3233, so Euler doesn't apply: 61³¹²⁰ mod 3233 = 1220. But raising to 1 + *t*·(*p* − 1) changes nothing modulo a prime *p*, **whatever** the number is: if *p* divides it, both sides are 0; if not, it's Fermat.","notas":{"1":"61 is a common factor of 61 and 3233.","2":"Euler fails: 61³¹²⁰ mod 3233 = 1220, not 1.","3":"And yet encrypting and decrypting returns 61.","4":"Fermat without exceptions: two cases, depending on whether *p* divides *m* or not.","5":"Case *p* ∣ *m*: then *m* ≡ 0 (mod *p*).","6":"A chain: *m*^(…) ≡ 0^(…), which is 0, which is ≡ *m*.","7":"0^(…) = 0, because the exponent 1 + … isn't 0…","8":"…(`omega` checks it). The last link, 0 ≡ *m*, is `h0` turned around.","9":"Case *p* ∤ *m*: then *m* and *p* are coprime.","10":"Euler for *m* and *p*…","11":"…with φ(*p*) = *p* − 1: it's the Fermat of Chapter 15.","12":"And the same chain as in step 4, with *p* − 1 instead of φ(*n*).","13":"Separate the power; the next link uses *m*^(*p* − 1) ≡ 1…","14":"…and at the end it's simplified. Fermat holds for every *m*."}},"archivo":"datos/trazas/27-rsa-5.json"}
 ```
 
 - `by_cases h : p ∣ m` opens two cases: either *p* divides *m*, or it doesn't (Chapter 7). In the first, *m* ≡ 0 and everything is 0; in the second, *m* and *p* are coprime and Euler applies.
-- `Nat.Prime.coprime_iff_not_dvd` says that a prime *p* is coprime to *m* if and only if it doesn't divide it.
+- `Nat.Prime.coprime_iff_not_dvd` says that a prime *p* is coprime to *m* if and only if *p* doesn't divide *m*.
 - Euler needs “coprime to *n*”; this Fermat, on the other hand, asks nothing of *m*. The price is working with one prime at a time. Step 6 puts the two primes together.
 
 **Check:** Sage calculated that 61^φ mod *n* = 1220 and 61^(*e*·*d*) mod *n* = 61, but a calculation doesn't say why. Now the reason is proved: modulo 61 both sides are 0, and modulo 53 it's Fermat.
@@ -247,13 +247,13 @@ example : (61 ^ 17) ^ 2753 ≡ 61 [MOD 61 * 53] :=
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"The RSA theorem","etiqueta":"project · Chinese remainders · convert","idea":"If two numbers are congruent modulo *p* and modulo *q*, with *p* and *q* coprime, they're congruent modulo *p*·*q*: that's the Chinese remainder theorem. Modulo *p*, the exponent 1 + *k*(*p* − 1)(*q* − 1) is 1 + [*k*(*q* − 1)]·(*p* − 1), and Fermat says that it changes nothing. The same goes for modulo *q*.","notas":{"1":"Fermat without exceptions, as in step 5: two cases.","2":"If *p* ∣ *m*: *m* ≡ 0…","3":"…the chain…","4":"…0^(…) = 0…","5":"…with the exponent different from 0 (`omega`).","6":"If *p* ∤ *m*: coprime…","7":"…Euler…","8":"…with φ(*p*) = *p* − 1…","9":"…the chain…","10":"…separate the power…","11":"…and simplify.","12":"RSA. First: two different primes are coprime.","13":"The two powers are joined and *e*·*d* is replaced with 1 + *k*(*p* − 1)(*q* − 1).","14":"Chinese remainders: it's enough to prove it modulo *p* and modulo *q*.","15":"Two goals: modulo *p* and modulo *q*.","16":"Modulo *p*: Fermat with *t* = *k*·(*q* − 1).","17":"Fermat's exponent, 1 + *k*(*q* − 1)(*p* − 1), and ours, 1 + *k*((*p* − 1)(*q* − 1)), are the same one written differently: `convert` leaves that equality…","18":"…and `ring` proves it.","19":"Modulo *q*: Fermat with *t* = *k*·(*p* − 1)…","20":"…the same adjustment…","21":"…and `ring`. RSA is proved.","22":"Sage's 61, as a particular case. Four hypotheses: 61 is prime…","23":"…so is 53…","24":"…61 ≠ 53…","25":"…and 17 · 2753 = 1 + 15 · (60 · 52)."}},"archivo":"datos/trazas/27-rsa-6.json"}
+{"config":{"titulo":"The RSA theorem","etiqueta":"project · Chinese remainder theorem · convert","idea":"If two numbers are congruent modulo *p* and modulo *q*, with *p* and *q* coprime, they're congruent modulo *p*·*q*: that's the Chinese remainder theorem. Modulo *p*, the exponent 1 + *k*(*p* − 1)(*q* − 1) is 1 + [*k*(*q* − 1)]·(*p* − 1), and Fermat says that it changes nothing. The same is true modulo *q*.","notas":{"1":"Fermat without exceptions, as in step 5: two cases.","2":"If *p* ∣ *m*: *m* ≡ 0…","3":"…the chain…","4":"…0^(…) = 0…","5":"…with the exponent different from 0 (`omega`).","6":"If *p* ∤ *m*: coprime…","7":"…Euler…","8":"…with φ(*p*) = *p* − 1…","9":"…the chain…","10":"…separate the power…","11":"…and simplify.","12":"RSA. First: two different primes are coprime.","13":"The two powers are joined and *e*·*d* is replaced with 1 + *k*(*p* − 1)(*q* − 1).","14":"By the Chinese remainder theorem, it's enough to prove it modulo *p* and modulo *q*.","15":"Two goals: modulo *p* and modulo *q*.","16":"Modulo *p*: Fermat with *t* = *k*·(*q* − 1).","17":"Fermat's exponent, 1 + *k*(*q* − 1)(*p* − 1), and ours, 1 + *k*((*p* − 1)(*q* − 1)), are the same one written differently: `convert` leaves that equality, without the “1 +” they share…","18":"…and `ring` proves it.","19":"Modulo *q*: Fermat with *t* = *k*·(*p* − 1)…","20":"…the same adjustment…","21":"…and `ring`. RSA is proved.","22":"Sage's 61, as a particular case. Four hypotheses: 61 is prime…","23":"…so is 53…","24":"…61 ≠ 53…","25":"…and 17 · 2753 = 1 + 15 · (60 · 52)."}},"archivo":"datos/trazas/27-rsa-6.json"}
 ```
 
 - `Nat.modEq_and_modEq_iff_modEq_mul` is the Chinese remainder theorem in the form we need: `m.Coprime n → (a ≡ b [MOD m] ∧ a ≡ b [MOD n] ↔ a ≡ b [MOD m * n])`. With `.mp` you use it from left to right.
 - `convert this using 3` compares the goal with what Fermat gives and leaves only the differences as goals: here, the two exponents. `ring` sees that they're equal (it treats *p* − 1 and *q* − 1 as blocks).
 - `Nat.coprime_primes` says that two primes are coprime if and only if they're different.
-- The theorem asks nothing of *m*: not that it's coprime to *n*, not even that it's less than *n*. What it says is that the **remainder** of *m* modulo *n* comes back. That's why in Sage LOCK (22251321, greater than 3233) came back as 1815, the remainder when 22251321 is divided by 3233.
+- The theorem asks nothing of *m*: not that it's coprime to *n*, not even that it's less than *n*. What it says is that the **remainder** of *m* modulo *n* comes back. That's why, in Sage, LOCK (22251321, greater than 3233) came back as 1815, the remainder when 22251321 is divided by 3233.
 
 **Check:** the final example is Sage's 61, now as a particular case of a theorem.
 
@@ -261,7 +261,7 @@ example : (61 ^ 17) ^ 2753 ≡ 61 [MOD 61 * 53] :=
 :class: afondo
 ## In depth · Breaking the key
 
-In the In depth section of the Sage chapter, we broke a small key: *n* = 999985999949, *e* = 65537. `factor` split it into 999983 · 1000003, and with that you calculated *d* = 83020476125 and read the message SOS (292529), encrypted as 250391786898. Lean can check all those numbers, and something more: that decrypting with that *d* works for any message.
+The In depth section of the Sage chapter broke a small key: *n* = 999985999949, *e* = 65537. `factor` split it into 999983 · 1000003, and that was enough to calculate *d* = 83020476125 and read the message SOS (292529), encrypted as 250391786898. Lean can check all those numbers, and something more: that decrypting with that *d* works for any message.
 
 ```lean
 import Mathlib
@@ -314,7 +314,7 @@ lemma encrypts: "(65::int) ^ 17 mod 3233 = 2790" by eval
 lemma decrypts: "(2790::int) ^ 2753 mod 3233 = 65" by eval
 ```
 
-All three pass the calculation to a calculating machine they trust: Lean's kernel, Coq's virtual machine (`vm_compute`), the code that Isabelle generates (`eval`). In Coq you use the binary natural numbers `N`: Peano's `nat` writes each number as a chain of successors, and a number with nine thousand digits doesn't fit that way. In Isabelle you use `int`: with `nat`, even 65¹⁷ ran for several minutes without finishing, and with `int` the two calculations take seconds.
+All three pass the calculation to a calculating machine they trust: Lean's kernel, Coq's virtual machine (`vm_compute`) and the code that Isabelle generates (`eval`). In Coq you use the binary natural numbers `N`: Peano's `nat` writes each number as a chain of successors, and a number with nine thousand digits doesn't fit that way. In Isabelle you use `int`: with `nat`, even 65¹⁷ ran for several minutes without finishing, and with `int` the two calculations take seconds.
 :::
 
 ## Connections
@@ -329,7 +329,7 @@ All three pass the calculation to a calculating machine they trust: Lean's kerne
 
 The book ends with this project. The two projects have done the same thing: taken something that the SageMath book checked with a few cases and proved it for all of them.
 
-One last thing is still missing, and it's an honest one: there are questions no machine can close yet, because nobody knows the answer. Whether factoring is really hard is one of them. Lean doesn't guess theorems; it checks the ones that someone is able to prove. What it does guarantee is that what's proved is proved.
+One last thing is still missing, and it's only fair to say so: there are questions no machine can close yet, because nobody knows the answer. Whether factoring is really hard is one of them. Lean doesn't guess theorems; it checks the ones that someone is able to prove. What it does guarantee is that what's proved is proved.
 
 ## Challenges
 
@@ -337,7 +337,7 @@ One last thing is still missing, and it's an honest one: there are questions no 
 
 2. **Encrypting and decrypting.** With the key from challenge 1, check that 88 is encrypted as 11 and that 11 is decrypted as 88.
 
-3. **No inverse.** Prove that 3 has no inverse modulo 3120: there is no *d* with 3·*d* ≡ 1 (mod 3120). Why is *e* = 3 no use with Sage's key?
+3. **No inverse.** Prove that 3 has no inverse modulo 3120: there is no *d* with 3·*d* ≡ 1 (mod 3120). Why doesn't *e* = 3 work with Sage's key?
 
 4. **The message 3000.** Check that 3000 is encrypted as 1780 and comes back.
 

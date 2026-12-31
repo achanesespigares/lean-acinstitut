@@ -11,7 +11,7 @@ subtitle: Talking about every number, or about some number, and proving it
 
 “For every real number *x*, *x*² ≥ 0.” “There exists a natural number *n* such that *n*² = 49.” Almost every interesting statement in mathematics has one of these two expressions, or both: the **quantifiers**.
 
-We already know half of ∀: in Chapter 3, `intro n` said “let *n* be any natural number”. The other half is missing, using a hypothesis that holds for everything, and so is the whole of ∃. On the board you do it like this:
+We already know half of ∀: in Chapter 3, `intro n` said “let *n* be any natural number”. Two things are missing: the other half, using a hypothesis that holds for every number, and all of ∃. On the board you do it like this:
 
 - To prove that something **exists**, you give an example and check it.
 - If you **know** that something exists, you give it a name and work with it: “let *k* be such that *n* = 2*k*”.
@@ -30,7 +30,7 @@ With the quantifiers, the “prove / use” table is complete:
 | `∃ x, P x` | `use a`: you give the example *a*, and `P a` is left to prove | `obtain ⟨x, hx⟩ := h`: an *x* with a name, and `hx : P x` |
 
 - You type `∀` as `\forall` and `∃` as `\exists`.
-- `∀ x, P x` works like an implication: it's a machine that, to each *a*, assigns a proof of `P a`. That's why you use it by applying it, `h a`.
+- `∀ x, P x` works like an implication: it's a machine that takes any *a* and gives you a proof of `P a`. That's why you use it by applying it, `h a`.
 - `∃ x, P x` works like an “and”: an object **and** a proof that it has the property. That's why you take it apart with `obtain ⟨x, hx⟩`, in the same form as in Chapter 6.
 
 :::{important} The object ∃ gives you is arbitrary
@@ -60,7 +60,7 @@ example (h : ∀ n : ℕ, n * 0 = 0) : 12345 * 0 = 0 := by
 {"config":{"titulo":"What holds for all holds for this one","etiqueta":"∀ · h a · specialize","idea":"You use a hypothesis “for every *x*” by giving it a specific value: `hf 3` is the equality for *x* = 3. `specialize` does the same and replaces the hypothesis with that case.","notas":{"1":"`hf 3` is `f 3 = 2 * 3 + 1`. `rw` changes `f 3` to `2 * 3 + 1`, and `2 * 3 + 1 = 7` is closed by calculating.","2":"`specialize h 12345` replaces `h`, which was about every *n*, with the case *n* = 12345.","3":"And that's exactly the goal."}},"archivo":"datos/trazas/09-quantifiers-1.json"}
 ```
 
-- `hf 3` is the proof of `f 3 = 2 * 3 + 1`: what `hf` says for *x* = 3. You write it just like applying a function, because a “for all” works like a function.
+- `hf 3` is the proof of `f 3 = 2 * 3 + 1`: what `hf` says for *x* = 3. You write it the way you apply a function, because a “for all” works like a function.
 - `rw [hf 3]` uses that specific case to rewrite. `rw [hf]` works too: Lean looks in the goal for something of the form `f _` and fills in the blank by itself.
 - `specialize h 12345` replaces `h` with its case for *n* = 12345. It's useful when you're going to use that case several times.
 
@@ -102,10 +102,10 @@ example (a b : ℕ) (ha : Even a) (hb : Even b) : Even (a + b) := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"The sum of two even numbers is even","etiqueta":"∃ · obtain · use · ring","idea":"You get the numbers the hypotheses give (*a* = *x* + *x*, *b* = *y* + *y*), you propose the example for the goal (*x* + *y*) and you check it with algebra.","notas":{"1":"“Since *a* is even, let *x* be such that *a* = *x* + *x*.” `ha` disappears and `x` and `hx` come in.","2":"The same with *b*.","3":"The goal asks for an *r* with *a* + *b* = *r* + *r*. We propose *r* = *x* + *y*.","4":"We replace *a* and *b* with their values.","5":"What's left is an algebraic equality: `ring` checks it."}},"archivo":"datos/trazas/09-quantifiers-3.json"}
+{"config":{"titulo":"The sum of two even numbers is even","etiqueta":"∃ · obtain · use · ring","idea":"You get the numbers the hypotheses give (*a* = *x* + *x*, *b* = *y* + *y*), you propose the example for the goal (*x* + *y*) and you check it with algebra.","notas":{"1":"“Since *a* is even, let *x* be such that *a* = *x* + *x*.” `ha` disappears, and `x` and `hx` appear.","2":"The same with *b*.","3":"The goal asks for an *r* with *a* + *b* = *r* + *r*. We propose *r* = *x* + *y*.","4":"We replace *a* and *b* with their values.","5":"What's left is an algebraic equality: `ring` checks it."}},"archivo":"datos/trazas/09-quantifiers-3.json"}
 ```
 
-- `obtain ⟨x, hx⟩ := ha` does what you do on the board: “let *x* be such that *a* = *x* + *x*”. `ha` disappears from the panel and `x : ℕ` and `hx : a = x + x` come in.
+- `obtain ⟨x, hx⟩ := ha` does what you do on the board: “let *x* be such that *a* = *x* + *x*”. `ha` disappears from the panel, and `x : ℕ` and `hx : a = x + x` appear.
 - Now the goal, `Even (a + b)`, asks for its own example. From what we know, it's *x* + *y*: `use x + y`.
 - That leaves `a + b = x + y + (x + y)`. With `rw [hx, hy]` and `ring`, it's algebra.
 - The order matters: first you get the numbers out of the hypotheses, and then you use them to build the example for the goal. You couldn't do it the other way around: before `obtain`, `x` and `y` don't exist.
@@ -138,9 +138,9 @@ example : ¬ ∀ n : ℕ, n ≤ 10 := by
 ```
 
 - In `∀ n, ∃ m, m > n`, you choose the *m* **after** you know *n*, so it can depend on it: *m* = *n* + 1.
-- In `∃ n, ∀ m, m ≤ n`, the same *n* would have to work for every *m* at once. To see that it doesn't exist, you assume it does (`intro ⟨n, hn⟩`, which also takes the “there exists” apart) and use `hn` with *m* = *n* + 1.
+- In `∃ n, ∀ m, m ≤ n`, the same *n* would have to work for every *m* at once. To show that it doesn't exist, you assume it does (`intro ⟨n, hn⟩`, which also takes the “there exists” apart) and use `hn` with *m* = *n* + 1.
 - `have h := hn (n + 1)` adds the specific case to the panel under a name, without removing `hn`.
-- `push Not` knows how to negate quantifiers: “it's not true that all of them satisfy *P*” becomes “there exists one that doesn't satisfy *P*”. And the other way around: “there isn't any” becomes “all of them satisfy the opposite”.
+- `push Not` knows how to negate quantifiers: “it's not true that all of them satisfy *P*” becomes “there exists one that doesn't satisfy *P*”. And the other way around: “there isn't any that satisfies *P*” becomes “all of them fail to satisfy *P*”.
 
 ::::{div}
 :class: afondo
@@ -188,7 +188,7 @@ example (a b : ℕ) (ha : ∃ k, a = 2 * k) (hb : ∃ k, b = 2 * k) :
 ```
 
 ```coq
-(* Rocq (Coq): the patterns [x hx] take apart on introduction; exists gives the witness *)
+(* Rocq (Coq): the patterns [x hx] take each hypothesis apart as it comes in; exists gives the witness *)
 Require Import Lia.
 Theorem sum_of_evens : forall a b : nat,
   (exists k, a = 2 * k) -> (exists k, b = 2 * k) -> exists k, a + b = 2 * k.
@@ -216,7 +216,7 @@ In Rocq, `intros a b [x hx] [y hy]` takes the two “there exists” apart while
 
 - The “prove / use” table is complete: →, ∧, ∨, ¬, ∀ and ∃. With it you can start any proof: the form of the goal tells you the first step.
 - The first proof in the book, in Chapter 0, used `obtain ⟨k, hk⟩ := h` and `use 2 * k ^ 2` on `Even`. Now you can understand every line.
-- “For all” as a function comes back in Part V, in **propositions as types**. And ∃ as a dependent pair, in **dependent types and universes**.
+- “For all” as a function comes back in Part V, in **propositions as types**. And ∃ as a dependent pair comes back in **dependent types and universes**.
 - Definitions with nested ∀ and ∃, like the one for a limit (“for every ε > 0 there exists *N* such that…”), come in Part IV.
 
 ## What is still missing

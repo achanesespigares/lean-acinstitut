@@ -35,7 +35,7 @@ The book is complete: five parts and two projects. Start with [How to read this 
 | V · Inside Lean | [Propositions as types](chapters/21-propositions-as-types.md) · [Dependent types and universes](chapters/22-universes.md) · [What `simp`, `omega` and `decide` do](chapters/23-automation.md) · [The kernel and the axioms](chapters/24-kernel.md) · [Your own tactics](chapters/25-tactics.md) |
 | Projects | [Proving that the exercise maker works](chapters/26-exercise-maker.md) · [RSA proved](chapters/27-rsa.md) |
 
-The two projects close what the SageMath book left open. There, an exercise maker checked with examples that the discriminant always came out as a square, and RSA correctly decrypted every message that was tried. Here you prove that it has to be that way, always.
+The two projects close what the SageMath book left open. There, an exercise maker checked with examples that the discriminant was always a perfect square, and RSA correctly decrypted every message that was tried. Here you prove that it has to be that way, always.
 
 :::{note} How to cite this book
 Chanes Espigares, A. (2026). *Mirar y ver · Lean 4 · cómo piensa tu código* (version 0.1.0). AC Institut. [https://doi.org/10.5281/zenodo.25641599](https://zenodo.org/records/25641599)

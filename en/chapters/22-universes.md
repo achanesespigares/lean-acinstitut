@@ -1,6 +1,6 @@
 ---
 title: Dependent types and universes
-subtitle: Types that depend on a number, and an endless ladder of types
+subtitle: Types that depend on a number, and an endless staircase of types
 ---
 
 ```{anywidget} ../widgets/rutas.mjs
@@ -11,7 +11,7 @@ subtitle: Types that depend on a number, and an endless ladder of types
 
 Chapter 21 left two loose ends. The first: `#check Prop` answers `Prop : Type`, so types have a type too. And what is the type of `Type`? The second: a proof of ∀ *n*, *n* + 0 = *n* is a function whose **result changes type** depending on the input: for *n* = 5 it returns a proof of 5 + 0 = 5, and for *n* = 7, one of 7 + 0 = 7.
 
-In mathematics this is so common that you don't even notice it. “Let *v* be a vector in ℝⁿ” is an object whose type depends on a number, *n*. “For each *n*, the identity matrix of size *n*” is a function that gives, in each case, an object of a different type. Lean has this built in, and it's called **dependent types**.
+In mathematics this is so common that you don't even notice it. In “let *v* be a vector in ℝⁿ”, *v* is an object whose type depends on a number, *n*. “For each *n*, the identity matrix of size *n*” is a function that gives, in each case, an object of a different type. Lean has this built in, and it's called **dependent types**.
 
 ## The question
 
@@ -35,7 +35,7 @@ The “for all” of logic and the dependent function are **the same constructio
 
 ## Building it
 
-### 1 · The ladder of universes
+### 1 · The staircase of universes
 
 :::{tip} Predict
 `ℕ : Type` and `Prop : Type`. What do you think `#check Type` will answer? What about `#check Type → Type`?
@@ -54,10 +54,10 @@ import Mathlib
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"An endless ladder","etiqueta":"universes · Prop · Type · Type 1","idea":"Each type lives in a **universe**: `ℕ` and `Prop` in `Type`, `Type` in `Type 1`, `Type 1` in `Type 2`… No type is of its own type. And what you build out of types lives in the universe of the highest one.","notas":{"1":"The natural numbers are a data type: they live in `Type`.","2":"Propositions also form a type, and it lives in `Type`.","3":"`Type` isn't of type `Type`: it's of type `Type 1`, one floor up.","4":"And `Type 1` lives in `Type 2`. The ladder never ends.","5":"Functions between natural numbers are still in `Type`.","6":"But a function that takes a type and returns a type goes up one floor: `Type 1`.","7":"`List` accepts types from any floor: `List.{u}` says that it works in whichever universe *u* is needed, and the list stays on that same floor."}},"archivo":"datos/trazas/22-universes-1.json"}
+{"config":{"titulo":"An endless staircase","etiqueta":"universes · Prop · Type · Type 1","idea":"Each type lives in a **universe**: `ℕ` and `Prop` in `Type`, `Type` in `Type 1`, `Type 1` in `Type 2`… No type has itself as its type. And what you build out of types lives in the universe of the highest one.","notas":{"1":"The natural numbers are a data type: they live in `Type`.","2":"Propositions also form a type, and it lives in `Type`.","3":"`Type` isn't of type `Type`: it's of type `Type 1`, one floor up.","4":"And `Type 1` lives in `Type 2`. The staircase never ends.","5":"Functions between natural numbers are still in `Type`.","6":"But a function that takes a type and returns a type goes up one floor: `Type 1`.","7":"`List` accepts types from any floor: `List.{u}` says that it works in whichever universe *u* is needed, and the list stays on that same floor."}},"archivo":"datos/trazas/22-universes-1.json"}
 ```
 
-- The floors of the ladder are called **universes**. `Prop` and `Type` both live on the first floor, `Type`; `Type` itself is in `Type 1`; and so on forever. Lean also numbers them another way, `Sort 0 = Prop`, `Sort 1 = Type`, `Sort 2 = Type 1`…, but in practice you use the names in the table.
+- The floors of the staircase are called **universes**. `ℕ` and `Prop` live on the floor called `Type`; `Type` itself lives one floor up, in `Type 1`; and so on forever. Lean also numbers them another way, `Sort 0 = Prop`, `Sort 1 = Type`, `Sort 2 = Type 1`…, but in practice you use the names in the table.
 - The rule is simple: **what you build out of types lives on the floor of the highest one**. `ℕ → ℕ` only uses `ℕ`, which is in `Type`, and stays in `Type`. `Type → Type` talks about `Type` itself, and that's why it goes up to `Type 1`.
 - `List.{u}` has a universe parameter, *u*. It's a definition that works **on every floor at once**: there are lists of numbers (in `Type`), lists of types (in `Type 1`)… This is called universe polymorphism.
 
@@ -83,10 +83,10 @@ def v : Vector ℕ 3 := #v[10, 20, 30]
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"The type carries the length","etiqueta":"Fin n · Vector ℕ n · safe positions","espera_error":true,"idea":"Since the length of `v` is in its type, `Vector ℕ 3`, Lean knows before running anything which positions exist. Asking for position 3 of a vector with three elements isn't a failure at runtime: it's an error as you write it.","notas":{"1":"`Fin 3` is a type: the one of the natural numbers less than 3.","2":"In `Fin 3` you count as on a clock with three hours: 2 + 2 = 4, which is 1 (modulo 3).","3":"The type of `zeros` depends on its input: `zeros n` is a vector of length *n*, whatever *n* is.","4":"`zeros 3` is a vector of three zeros.","5":"The positions of a vector of length 3 are 0, 1 and 2. Position 1 holds 20.","6":"Position 3 doesn't exist, and Lean says so without running anything: it can't prove `3 < 3`."}},"archivo":"datos/trazas/22-universes-2.json"}
+{"config":{"titulo":"The type carries the length","etiqueta":"Fin n · Vector ℕ n · safe positions","espera_error":true,"idea":"Since the length of `v` is in its type, `Vector ℕ 3`, Lean knows before running anything which positions exist. Asking for position 3 of a vector with three elements isn't a failure at runtime: it's an error as you write it.","notas":{"1":"`Fin 3` is a type: the type of the natural numbers less than 3.","2":"In `Fin 3` you count as on a clock with three hours: 2 + 2 = 4, which is 1 (modulo 3).","3":"The type of `zeros` depends on its input: `zeros n` is a vector of length *n*, whatever *n* is.","4":"`zeros 3` is a vector of three zeros.","5":"The positions of a vector of length 3 are 0, 1 and 2. Position 1 holds 20.","6":"Position 3 doesn't exist, and Lean says so without running anything: it can't prove `3 < 3`."}},"archivo":"datos/trazas/22-universes-2.json"}
 ```
 
-- `Fin 3` is a type, like `ℕ`, but with only three elements. You add the numbers in `Fin n` **modulo *n***: it's clock arithmetic, the one of `ZMod` in Chapter 15.
+- `Fin 3` is a type, like `ℕ`, but with only three elements. You add the numbers in `Fin n` **modulo *n***: it's clock arithmetic, the same as in `ZMod` (Chapter 15).
 - `zeros` has type `(n : ℕ) → Vector ℕ n`, although `#check` writes it as `zeros (n : ℕ) : Vector ℕ n`. It's a dependent function: its result has a different type for each *n*.
 - The important part is the last `#eval`. To read `v[3]`, Lean needs a proof that 3 is a valid position, that is, of `3 < 3`, and there is none. The error shows the goal it couldn't close: `⊢ 3 < 3`. In other languages, going past the end of a list is a failure **at runtime**; here Lean won't even let you write it.
 
@@ -132,12 +132,12 @@ def four : {n : ℕ // Even n} := ⟨4, ⟨2, rfl⟩⟩
 ```
 
 - `{n : ℕ // Even n}` reads “the natural numbers *n* such that *n* is even”. Each element is a pair ⟨number, proof⟩. The proof `⟨2, rfl⟩` says that 4 = 2 + 2: `Even 4` is defined as “there exists *r* with 4 = *r* + *r*”.
-- It looks a lot like ∃ *n*, Even *n* from Chapter 21, which was also a pair ⟨witness, proof⟩. The difference is in the universe: ∃ lives in `Prop`, and because of proof irrelevance **you can't get the witness out** to calculate with it. The subtype lives in `Type`, and `.val` returns the number.
+- It looks a lot like ∃ *n*, Even *n*, which is also a pair ⟨witness, proof⟩, as you saw in Chapter 21. The difference is in the universe: ∃ lives in `Prop`, and because of proof irrelevance **you can't get the witness out** to calculate with it. The subtype lives in `Type`, and `.val` returns the number.
 - In `(n : ℕ) × Fin n` the second component depends on the first: if the first is 3, the second has to be in `Fin 3`.
 
 ::::{div}
 :class: afondo
-### 5 · Why a ladder, and why `Prop` is special
+### 5 · Why a staircase, and why `Prop` is special
 
 ```lean
 import Mathlib
@@ -151,14 +151,14 @@ example : Type := Type
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"No type contains itself","etiqueta":"in depth · Girard · impredicativity · Sort u","espera_error":true,"idea":"If `Type` were of type `Type`, you could prove False: that's Girard's paradox. That's why the ladder has no end. `Prop` is the exception: a proposition that talks about all propositions is still a proposition.","notas":{"1":"It quantifies over all propositions, and even so it lives in `Prop`. `Prop` is **impredicative**.","2":"The same with types goes up one floor: quantifying over `Type` gives something in `Type 1`.","3":"`id` works on any floor: `Sort u_1` includes `Prop` and every `Type`.","4":"Applied to a number…","5":"…and applied to a proof. The same function, on two different floors.","6":"`Type` isn't of type `Type`, and Lean rejects it: `Type` is of type `Type 1`."}},"archivo":"datos/trazas/22-universes-5.json"}
+{"config":{"titulo":"No type contains itself","etiqueta":"in depth · Girard · impredicativity · Sort u","espera_error":true,"idea":"If `Type` were of type `Type`, you could prove False: that's Girard's paradox. That's why the staircase has no end. `Prop` is the exception: a proposition that talks about all propositions is still a proposition.","notas":{"1":"It quantifies over all propositions, and even so it lives in `Prop`. `Prop` is **impredicative**.","2":"The same with types goes up one floor: quantifying over `Type` gives something in `Type 1`.","3":"`id` works on any floor: `Sort u_1` includes `Prop` and every `Type`.","4":"Applied to a number…","5":"…and applied to a proof. The same function, on two different floors.","6":"`Type` isn't of type `Type`, and Lean rejects it: `Type` is of type `Type 1`."}},"archivo":"datos/trazas/22-universes-5.json"}
 ```
 
-Why not a single `Type` that contains itself? Because it would be **contradictory**. Jean-Yves Girard proved in 1972 that, in a type theory with `Type : Type`, you can build a proof of False. It's a cousin of Russell's paradox (the set of all sets that don't contain themselves), and the solution is the usual one: levels. Each floor can only talk about the ones below. That's why the last example gives an error: `Type` lives in `Type 1`, not in `Type`.
+Why not a single `Type` that contains itself? Because the theory would be **inconsistent**. Jean-Yves Girard proved in 1972 that, in a type theory with `Type : Type`, you can build a proof of False. It's a cousin of Russell's paradox (the set of all sets that don't contain themselves), and the solution is the usual one: levels. Each floor can only talk about the ones below. That's why the last example gives an error: `Type` lives in `Type 1`, not in `Type`.
 
-`Prop` is the exception, and a useful one. `∀ p : Prop, p → p` talks about **all** propositions, itself included, and even so it's a proposition: it lives in `Prop`, not in `Type`. We say that `Prop` is **impredicative**. With `Type` that doesn't happen: `(α : Type) → α → α` goes up to `Type 1`. The impredicativity of `Prop` causes no paradoxes thanks to the proof irrelevance of Chapter 21: since the only thing that matters about a proof is that it exists, you can't use it to build data that chases its own tail.
+`Prop` is the exception, and a useful one. `∀ p : Prop, p → p` talks about **all** propositions, itself included, and even so it's a proposition: it lives in `Prop`, not in `Type`. We say that `Prop` is **impredicative**. `Type` isn't like that: `(α : Type) → α → α` goes up to `Type 1`. The impredicativity of `Prop` causes no paradoxes because Lean doesn't let you get data out of a proof: all that matters about a proof is that it exists (the proof irrelevance of Chapter 21), so you can't use it to build data that chases its own tail.
 
-Finally, `#check @id` shows `{α : Sort u_1} → α → α`. `Sort u` is the full ladder with `Prop` on the ground: `Sort 0 = Prop`, `Sort 1 = Type`, `Sort 2 = Type 1`… A single definition of `id` works for numbers (`id 3 : ℕ`) and for proofs (`id (Nat.le_refl 2) : 2 ≤ 2`). It's the universe polymorphism of `List.{u}`, taken all the way down to `Prop`.
+Finally, `#check @id` shows `{α : Sort u_1} → α → α`. `Sort u` is the full staircase, with `Prop` on the ground floor: `Sort 0 = Prop`, `Sort 1 = Type`, `Sort 2 = Type 1`… A single definition of `id` works for numbers (`id 3 : ℕ`) and for proofs (`id (Nat.le_refl 2) : 2 ≤ 2`). It's the universe polymorphism of `List.{u}`, taken all the way down to `Prop`.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -187,14 +187,14 @@ term "{..<(3::nat)}"
 lemma "card {..<(3::nat)} = 3" by simp
 ```
 
-Lean and Rocq have dependent types and a ladder of universes. Rocq hides it: `Check Type` answers `Type : Type`, which looks like Girard's paradox, but with `Set Printing Universes` the levels appear, `Type@{u.2} : Type@{u.2+1}`. Rocq puts them in by itself, out of sight. In Isabelle/HOL a type can't depend on a number: types and values are kept apart. The numbers less than 3 are written as a **set**, `{..<3}`, of type `nat set`, and its size is a theorem, not part of the type.
+Lean and Rocq have dependent types and a staircase of universes. Rocq hides it: `Check Type` answers `Type : Type`, which looks like Girard's paradox, but with `Set Printing Universes` the levels appear, `Type@{u.2} : Type@{u.2+1}`. Rocq puts them in by itself, out of sight. In Isabelle/HOL a type can't depend on a number: types and values are kept apart. The numbers less than 3 are written as a **set**, `{..<3}`, of type `nat set`, and its size is a theorem, not part of the type.
 :::
 
 ## Connections
 
 - Chapter 21 showed that you prove ∀ with a function; here you see that it's a **dependent function**.
 - ∃ from Chapter 21 and the subtype `{x // P x}` are the same pair in two universes: `Prop` and `Type`.
-- The arithmetic of `Fin n` is the one of `ZMod n` in Chapter 15.
+- `Fin n` has the same arithmetic as `ZMod n` in Chapter 15.
 - Universe parameters, `List.{u}` and `Sort u_1`, already appeared in the `#check`s of Chapter 20 (`mul_comm.{u_1}`).
 
 ## What is still missing
@@ -229,7 +229,7 @@ Lean and Rocq have dependent types and a ladder of universes. Rocq hides it: `Ch
 3. `def ones (n : ℕ) : Vector ℕ n := Vector.replicate n 1`, and `#eval ones 4` gives `#v[1, 1, 1, 1]`.
 4. `2`. In `Fin 5` the numbers wrap around when they reach 5, like a clock: 7 is 2 modulo 5.
 5. `def six : {n : ℕ // n % 3 = 0} := ⟨6, rfl⟩`, and `#eval six.val` gives `6`. `rfl` works because 6 % 3 = 0 is checked by calculating.
-6. `(n : ℕ) → Vector ℕ n : Type`. It's a data type: the one of the functions that, to each *n*, assign a vector of length *n*.
+6. `(n : ℕ) → Vector ℕ n : Type`. It's a data type: the type of the functions that, to each *n*, assign a vector of length *n*.
 
 ::::{div}
 :class: afondo

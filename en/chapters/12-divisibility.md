@@ -9,13 +9,13 @@ subtitle: “a divides b” is a “there exists”, and there are infinitely ma
 
 ## Starting point
 
-The arithmetic of the natural numbers revolves around one question: who divides whom? 3 divides 12, 7 divides 91, 5 doesn't divide 12. That question is how you define multiples, the greatest common divisor and **primes**, the numbers that only 1 and themselves divide.
+The arithmetic of the natural numbers revolves around one question: who divides whom? 3 divides 12, 7 divides 91, 5 doesn't divide 12. That question is how you define multiples, the greatest common divisor and **primes**, the numbers divisible only by 1 and themselves.
 
 In school, you check “3 divides 12” by doing the division. To prove general things, such as “if 3 divides *a* and *b*, it divides *a* + *b*”, you need another way of looking at it: 3 divides 12 because there **exists** a number, 4, such that 12 = 3 · 4.
 
 ## The question
 
-How does Lean write “*a* divides *b*”? How do you prove it and how do you use it? What does Mathlib know about primes? And can you write in Lean Euclid's proof that there are infinitely many primes?
+How does Lean write “*a* divides *b*”? How do you prove it and how do you use it? What does Mathlib know about primes? And can Euclid's proof that there are infinitely many primes be written in Lean?
 
 ## The idea
 
@@ -28,11 +28,11 @@ How does Lean write “*a* divides *b*”? How do you prove it and how do you us
 The symbol `∣` for “divides” isn't the vertical bar `|` on your keyboard: it's a different character, which you type as `\|` or `\mid`. If you write `3 | 12` with the normal bar, Lean doesn't understand it.
 :::
 
-Mathlib also has the usual theorems under a name: `dvd_add` (if *a* divides *b* and *c*, it divides *b* + *c*), `dvd_mul_right` (*a* divides *a* · *b*), `dvd_trans`… In the names, `dvd` stands for *divides*.
+Mathlib also has the usual theorems, each with its name: `dvd_add` (if *a* divides *b* and *c*, it divides *b* + *c*), `dvd_mul_right` (*a* divides *a* · *b*), `dvd_trans`… In the names, `dvd` stands for *divides*.
 
 ## Building it
 
-### 1 · What dividing is
+### 1 · What it means to divide
 
 :::{tip} Predict
 To prove `3 ∣ 12` with `use`, what number do you have to give?
@@ -53,7 +53,7 @@ example (a b c : ℕ) (h1 : a ∣ b) (h2 : b ∣ c) : a ∣ c := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"To divide is to have a quotient","etiqueta":"∣ · use · obtain","idea":"`a ∣ b` is “there exists *c* with *b* = *a* · *c*”. You prove it by giving the quotient, and you use it by getting the quotient out with `obtain`.","notas":{"1":"With quotient 4 that leaves `12 = 3 * 4`, which `use` checks by calculating.","2":"From `a ∣ b` you get a quotient: `hx : b = a * x`.","3":"From `b ∣ c`, another one: `hy : c = b * y`.","4":"The quotient of *c* divided by *a* will be *x* · *y*.","5":"We replace *c* and then *b* with their values.","6":"(*a* · *x*) · *y* = *a* · (*x* · *y*): associative property."}},"archivo":"datos/trazas/12-divisibility-1.json"}
+{"config":{"titulo":"To divide means there is a quotient","etiqueta":"∣ · use · obtain","idea":"`a ∣ b` is “there exists *c* with *b* = *a* · *c*”. You prove it by giving the quotient, and you use it by getting the quotient out with `obtain`.","notas":{"1":"With quotient 4 that leaves `12 = 3 * 4`, which `use` checks by calculating.","2":"From `a ∣ b` you get a quotient: `hx : b = a * x`.","3":"From `b ∣ c`, another one: `hy : c = b * y`.","4":"The quotient of *c* divided by *a* will be *x* · *y*.","5":"We replace *c* and then *b* with their values.","6":"(*a* · *x*) · *y* = *a* · (*x* · *y*): associative property."}},"archivo":"datos/trazas/12-divisibility-1.json"}
 ```
 
 - `(3 : ℕ) ∣ 12` has the type annotation because `∣` works for many types of numbers, and you have to say which ones you mean.
@@ -82,7 +82,7 @@ example (a b : ℕ) (ha : 3 ∣ a) (hb : 3 ∣ b) : 3 ∣ a + 2 * b := by
 
 ### 3 · Induction and divisibility
 
-Is *n*³ + 2*n* always a multiple of 3? For *n* = 1, 3; for *n* = 2, 12; for *n* = 3, 33. By induction, for all of them.
+Is *n*³ + 2*n* always a multiple of 3? For *n* = 1 it's 3, for *n* = 2 it's 12, and for *n* = 3 it's 33. Induction proves it for all of them.
 
 ```lean
 import Mathlib
@@ -122,10 +122,10 @@ example : ¬ Nat.Prime 91 := by norm_num
 {"config":{"titulo":"What Mathlib knows about primes","etiqueta":"Nat.Prime · norm_num · factors","idea":"`norm_num` decides whether a specific number is prime. Mathlib can factor numbers and calculate the greatest common divisor, and it knows that there are infinitely many primes.","notas":{"1":"97 is prime: `norm_num` tries the possible divisors.","2":"91 = 7 · 13 isn't."}},"archivo":"datos/trazas/12-divisibility-4.json"}
 ```
 
-- `Nat.Prime 97` is proved with `norm_num`, which checks that it has no divisors between 2 and 97. With `¬ Nat.Prime 91`, it finds the 7.
+- `Nat.Prime 97` is proved with `norm_num`, which checks that it has no divisors other than 1 and 97. With `¬ Nat.Prime 91`, it finds the 7.
 - `#eval Nat.primeFactorsList 360` gives `[2, 2, 2, 3, 3, 5]`: 360 = 2³ · 3² · 5. `#eval Nat.gcd 84 120` gives `12`, the greatest common divisor.
 - `Nat.prime_def` is the definition you learned in school: *p* is prime if *p* ≥ 2 and its only divisors are 1 and *p*.
-- `Nat.exists_infinite_primes` is Euclid's theorem: for every *n*, there exists a prime *p* ≥ *n*. In other words, no prime is the last one.
+- `Nat.exists_infinite_primes` is Euclid's theorem: for every *n*, there exists a prime *p* ≥ *n*. In other words, there is no largest prime.
 
 ::::{div}
 :class: afondo
@@ -149,16 +149,16 @@ theorem infinitely_many (n : ℕ) : ∃ p, n ≤ p ∧ p.Prime := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"No prime is the last one","etiqueta":"in depth · Euclid · minFac · by_contra","idea":"*p* is the smallest prime factor of *n*! + 1. If we had *p* < *n*, it would divide *n*! and *n*! + 1, and therefore 1: absurd.","notas":{"1":"`set` gives a name to *p*, the smallest divisor of *n*! + 1 other than 1 (`minFac`).","2":"*p* is prime, because *n*! + 1 ≠ 1. That condition is proved inside the parentheses…","3":"…with *n*! > 0…","4":"…and `omega`.","5":"We propose *p* as the prime we're looking for; we already know it's prime, *n* ≤ *p* is still missing.","6":"Proof by contradiction: suppose not.","7":"That is, *p* < *n*.","8":"Then *p* divides *n*! = 1 · 2 ⋯ *n*, because it's one of the factors.","9":"And *p* divides *n*! + 1, because it's its smallest divisor.","10":"If it divides *n*! and *n*! + 1, it divides 1.","11":"But a prime is greater than 1, and only 1 divides 1: contradiction."}},"archivo":"datos/trazas/12-divisibility-5.json"}
+{"config":{"titulo":"There is no largest prime","etiqueta":"in depth · Euclid · minFac · by_contra","idea":"*p* is the smallest prime factor of *n*! + 1. If we had *p* < *n*, it would divide *n*! and *n*! + 1, and therefore 1: absurd.","notas":{"1":"`set` gives a name to *p*, the smallest divisor of *n*! + 1 other than 1 (`minFac`).","2":"*p* is prime, because *n*! + 1 ≠ 1. That condition is proved inside the parentheses…","3":"…with *n*! > 0…","4":"…and `omega`.","5":"We propose *p* as the prime we're looking for; we already know it's prime, so only *n* ≤ *p* is left to prove.","6":"Proof by contradiction: suppose not.","7":"That is, *p* < *n*.","8":"Then *p* divides *n*! = 1 · 2 ⋯ *n*, because it's one of the factors.","9":"And *p* divides *n*! + 1, because *p* is its smallest divisor other than 1.","10":"If it divides *n*! and *n*! + 1, it divides 1.","11":"But a prime is greater than 1, and only 1 divides 1: contradiction."}},"archivo":"datos/trazas/12-divisibility-5.json"}
 ```
 
 Each line of the proof is a sentence of Euclid's argument:
 
-- `set p := …` gives a name to the candidate prime: `minFac` is the smallest divisor of a number other than 1 (*min factor*). The smallest divisor of a number greater than 1 is always prime: that's `Nat.minFac_prime`.
+- `set p := …` gives a name to the candidate prime: `minFac` (*min factor*) is the smallest divisor of a number, leaving out 1. If the number is greater than 1, that divisor is always prime: that's `Nat.minFac_prime`.
 - `refine ⟨p, ?_, hp⟩` proposes *p* as the witness of the “there exists” and leaves what's missing as the goal, `n ≤ p`. It's a `use` that leaves holes (`?_`) on purpose.
 - `by_contra` and `push Not` turn the goal into a proof by contradiction with `h : p < n`.
 - `Nat.dvd_factorial`: a number between 1 and *n* divides *n*!. `Nat.dvd_add_right`: if *p* divides *a*, then *p* divides *a* + *b* exactly when it divides *b*. With *b* = 1, you get `p ∣ 1`.
-- `hp.one_lt` says that *p* > 1, and `Nat.dvd_one` that only 1 divides 1. Together they give the contradiction.
+- `hp.one_lt` says that *p* > 1, and `Nat.dvd_one` says that only 1 divides 1. Together they give the contradiction.
 
 Mathlib proves `Nat.exists_infinite_primes` in just this way. The 2300-year-old proof fits in ten lines, and Lean checks every one of them.
 ::::
@@ -211,7 +211,7 @@ All three define “divides” as a “there exists”, with one small differenc
 
 ## What is still missing
 
-For induction and divisibility, equalities have been enough. But *p* < *n* appeared in Euclid's proof and, in Chapter 11, *n* + 1 ≤ 2*ⁿ*. Inequalities have their own rules: you can add them, but you can't always multiply them; squaring keeps the order only if the numbers are positive… How does Lean handle them, and what tactics are there for them? We'll see it in **Inequalities**.
+For induction and divisibility, equalities have been enough. But *p* < *n* appeared in Euclid's proof and, in Chapter 11, *n* + 1 ≤ 2*ⁿ*. Inequalities have their own rules: you can add them, but you can't always multiply them; squaring is only sure to keep the order if the numbers are positive… How does Lean handle them, and what tactics are there for them? We'll see it in **Inequalities**.
 
 ## Exercises
 
@@ -225,13 +225,13 @@ For induction and divisibility, equalities have been enough. But *p* < *n* appea
 
 5. **Prime or not?** Prove that 101 is prime and that 221 isn't. What are the factors of 221?
 
-6. **Factors and divisors.** What does `#eval Nat.primeFactorsList 1001` give? And `#eval Nat.gcd 1001 143`?
+6. **Factors and divisors.** What does `#eval Nat.primeFactorsList 1001` give? What about `#eval Nat.gcd 1001 143`?
 
 ::::{div}
 :class: afondo
-7. **1 isn't prime.** Does `norm_num` know that 1 isn't prime? What about 0? Why aren't they, according to `Nat.prime_def`?
+7. **1 isn't prime.** Does `norm_num` know that 1 isn't prime? What about 0? Why aren't they prime, according to `Nat.prime_def`?
 
-8. **Why n! + 1?** In Euclid's proof, what would go wrong if you took the smallest prime factor of *n*! instead of the one of *n*! + 1?
+8. **Why n! + 1?** In Euclid's proof, what would go wrong if you took the smallest prime factor of *n*! instead of the smallest prime factor of *n*! + 1?
 ::::
 
 ## Answers

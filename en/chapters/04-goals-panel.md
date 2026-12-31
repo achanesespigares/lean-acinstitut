@@ -11,7 +11,7 @@ subtitle: What Lean knows, what's missing and how to move between the two
 
 In a proof by hand there are two things in view all the time, even if you don't write them down: what you already know (the data, the hypotheses, what you've deduced) and what you still have to prove.
 
-Lean always writes them down. After each tactic, the **goals panel** says what you have and what you're missing. In the earlier chapters we only looked at it in passing. In this one we read it slowly, because it's the tool you work with in the whole rest of the book.
+Lean always writes them down. After each tactic, the **goals panel** says what you have and what you're missing. In the earlier chapters we only looked at it in passing. In this one we read it slowly, because it's the tool you'll work with for the rest of the book.
 
 ## The question
 
@@ -33,7 +33,7 @@ hy : y = 2 * x
 - Each tactic changes the panel: it adds hypotheses, changes the goal, splits it into several or closes it. When there are no goals left, the proof is done.
 
 :::{important} Several goals, one at a time
-Sometimes you have to prove several things: for example, the two halves of an “and”. Then the panel has several goals, each with its own context. Lean always works on the **first** one. With the dot `·` you tell it “now, just this one”, and you can't leave the dot until you close it.
+Sometimes you have to prove several things: for example, the two halves of an “and”. Then the panel has several goals, each with its own context. Lean always works on the **first** one. With the dot `·` you tell it “now, just this one”, and you can't leave the dot until you close that goal.
 :::
 
 ## Building it
@@ -53,7 +53,7 @@ example (x y : ℕ) (hx : x = 3) (hy : y = 2 * x) : y = 6 := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"What you know and what you're missing","etiqueta":"context · ⊢ · goal","idea":"Before the first tactic, the panel copies the statement: the data and the hypotheses go above `⊢`, and what has to be proved goes after it.","notas":{"0":"`x y : ℕ`: two natural numbers. `hx` and `hy`: two hypotheses, with what they state. After `⊢`, the goal.","1":"`rw [hy]` changes `y` to `2 * x` in the goal. The context doesn't change.","2":"Now `x` to `3`: that leaves `2 * 3 = 6`, which Lean checks by calculating. There are no goals left."}},"archivo":"datos/trazas/04-goals-panel-1.json"}
+{"config":{"titulo":"What you know and what you're missing","etiqueta":"context · ⊢ · goal","idea":"Before the first tactic, the panel copies the statement: the data and the hypotheses go above `⊢`, and what has to be proved goes after it.","notas":{"0":"`x y : ℕ`: two natural numbers. `hx` and `hy`: two hypotheses, with what they state. After `⊢`, the goal.","1":"`rw [hy]` changes `y` to `2 * x` in the goal. The context doesn't change.","2":"Now it changes `x` to `3`: that leaves `2 * 3 = 6`, which Lean checks by calculating. There are no goals left."}},"archivo":"datos/trazas/04-goals-panel-1.json"}
 ```
 
 - Before the first tactic, the panel is the statement written vertically. The data `(x y : ℕ)` and the hypotheses `(hx : x = 3)` and `(hy : y = 2 * x)` move above the line. What comes after the last colon, `y = 6`, is the goal.
@@ -81,12 +81,12 @@ example (n : ℕ) (h : n = 4) : n > 3 ∧ n < 5 ∧ n ≠ 0 := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"Splitting the goal and closing it piece by piece","etiqueta":"constructor · ·","idea":"`constructor` splits an “and” into two goals. Each dot `·` works on a single goal and doesn't end until it's closed; the others keep waiting.","notas":{"1":"Two goals, not three: `∧` groups to the right, so the goal was `n > 3 ∧ (n < 5 ∧ n ≠ 0)`. Each one has its name: `left` and `right`.","2":"Inside the first dot, Lean only sees the goal `left`, and `omega` closes it using `h`.","3":"Inside the second dot, another “and”: another `constructor`. The names chain together: `right.left` and `right.right`.","4":"`right.left` is closed. `right.right` is left.","5":"And the last one."}},"archivo":"datos/trazas/04-goals-panel-2.json"}
+{"config":{"titulo":"Splitting the goal and closing it piece by piece","etiqueta":"constructor · ·","idea":"`constructor` splits an “and” into two goals. Each dot `·` works on a single goal and doesn't end until it's closed; the others keep waiting.","notas":{"1":"Two goals, not three: `∧` groups to the right, so the goal was `n > 3 ∧ (n < 5 ∧ n ≠ 0)`. Each one has its name: `left` and `right`.","2":"Inside the first dot, Lean only sees the goal `left`, and `omega` closes it using `h`.","3":"Inside the second dot, another “and”: another `constructor`. The names chain together: `right.left` and `right.right`.","4":"`right.left` is closed. Only `right.right` is still open.","5":"And the last one."}},"archivo":"datos/trazas/04-goals-panel-2.json"}
 ```
 
 - `constructor` gives **two** goals: `∧` groups to the right, and the goal was `n > 3 ∧ (n < 5 ∧ n ≠ 0)`. The first one is `n > 3` and the second is the rest.
 - Each goal has its context, here the same for both, and a name, `case left` and `case right`. The names chain together: splitting `right` gives `right.left` and `right.right`.
-- The dot `·` encloses the work on one goal. Lean shows only that one, and warns you if the dot ends without closing it. The indentation shows where each dot ends, as in a list.
+- The dot `·` encloses the work on one goal. Lean shows only that one, and gives an error if the dot ends without closing it. The indentation shows where each dot ends, as in a list.
 - `omega` solves equalities and inequalities with sums of naturals and integers, using the hypotheses in the context. Here `h : n = 4` is enough.
 
 ### 3 · Choosing the goal by its name
@@ -108,11 +108,11 @@ example (n : ℕ) (h : n = 4) : n > 3 ∧ n < 5 := by
 
 - `case left => omega` does the same as `· omega`, but it says which goal it means. If none of them is called `left`, Lean gives an error.
 - With `case` you can work on the goals in any order: `case right` first and `case left` afterward is fine too.
-- In long proofs, `case` makes them easier to read: it says which part is being proved without having to count goals.
+- `case` makes long proofs easier to read: it says which part is being proved, so you don't have to count goals.
 
 ### 4 · Adding what you know: `have` and `show`
 
-On the board, halfway through a proof, you write “first let's see that *a* = 7”. In Lean, that's `have`.
+On the board, halfway through a proof, you write “first we show that *a* = 7”. In Lean, that's `have`.
 
 ```lean
 import Mathlib

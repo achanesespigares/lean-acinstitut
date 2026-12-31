@@ -27,7 +27,7 @@ Cargando el laboratorio…⟹Loading the lab…
 "No se ha podido cargar el laboratorio ("⟹"The lab could not be loaded ("
 <span class="lb-af">A fondo</span>⟹<span class="lb-af">In depth</span>
 " · A fondo"⟹" · In depth"
-"Aviso: el editor oficial usa ahora " + I.editor.lean + " y el libro " + I.editor.libro + ". Alguna demostración podría comportarse allí de otra forma."⟹"Note: the official editor now uses " + I.editor.lean + ", and the book " + I.editor.libro + ". Some proofs may behave differently there."
+"Aviso: el editor oficial usa ahora " + I.editor.lean + " y el libro " + I.editor.libro + ". Alguna demostración podría comportarse allí de otra forma."⟹"Note: the official editor now uses " + I.editor.lean + ", and the book uses " + I.editor.libro + ". Some proofs may behave differently there."
 "No se ha podido cargar esta demostración ("⟹"This proof could not be loaded ("
 "Paso a paso"⟹"Step by step"
 "Este programa tiene un error a propósito. Ábrelo en el editor oficial de Lean, en el navegador, y arréglalo."⟹"This program has an error on purpose. Open it in the official Lean editor, in your browser, and fix it."
@@ -58,7 +58,7 @@ Cargando el laboratorio…⟹Loading the lab…
 " Ahora hay " + plural(d, "meta", "metas") + " donde " + (a === 1 ? "había una" : "había " + a)⟹" There are now " + plural(d, "goal", "goals") + " where there " + (a === 1 ? "was one" : "were " + a)
 " Quedan " + plural(d, "meta", "metas")⟹" That leaves " + plural(d, "goal", "goals")
 # ── Qué cambia en un paso: las fichas y las tarjetas ──
-"por eslabones" : "por casos"⟹"by links" : "by cases"
+"por eslabones" : "por casos"⟹"link by link" : "by cases"
 "tapada con sorry"⟹"covered up with sorry"
 "✓ meta cerrada"⟹"✓ goal closed"
 "se parte en " + (p.despues.length - p.antes.length + 1) + " metas"⟹"splits into " + (p.despues.length - p.antes.length + 1) + " goals"
@@ -67,7 +67,7 @@ t: n + " cambia"⟹t: n + " changes"
 "sin cambios a la vista"⟹"no visible changes"
 <span class="lb-m mas">nueva</span>⟹<span class="lb-m mas">new</span>
 <span class="lb-m cam">cambia</span><span class="viejo">antes: ⟹<span class="lb-m cam">changes</span><span class="viejo">before: 
-<span class="lb-m menos">se va</span>⟹<span class="lb-m menos">goes</span>
+<span class="lb-m menos">se va</span>⟹<span class="lb-m menos">goes away</span>
 "><span class="viejo">antes: ' + pintaDif⟹"><span class="viejo">before: ' + pintaDif
 '<div class="caso">caso '⟹'<div class="caso">case '
 >Lo que hay que demostrar</p>⟹>What has to be proved</p>

@@ -15,7 +15,7 @@ This chapter opens Part V, which looks inside Lean, and it starts with that sent
 
 ## The question
 
-If a proof is an object, what kind of object is it? What is a proof of “if *p*, then *q*”? And of “*p* and *q*”, or of “there exists an *n* such that…”? And so what do the tactics do?
+If a proof is an object, what kind of object is it? What is a proof of “if *p*, then *q*”? What about “*p* and *q*”, or “there exists an *n* such that…”? And what do the tactics do, then?
 
 ## The idea
 
@@ -33,7 +33,7 @@ Each logical connective corresponds to a way of building objects. This is the **
 | ¬*p* | *p* → False | a function that turns a proof of *p* into one of False | `fun hp => …` |
 
 :::{important} Tactics build the object for you
-When you write `intro`, `constructor` or `use`, you aren't doing something other than building an object: you're building it **piece by piece**. Each tactic fills in a piece and leaves holes, which are the goals in the panel. When there are no holes left, the object is complete. `#print` shows the finished object.
+When you write `intro`, `constructor` or `use`, you're still building an object: you just do it **piece by piece**. Each tactic fills in a piece and leaves holes, which are the goals in the panel. When there are no holes left, the object is complete. `#print` shows the finished object.
 :::
 
 ## Building it
@@ -138,7 +138,7 @@ theorem some_n : ∃ n : ℕ, n + n = 6 := by
 {"config":{"titulo":"Functions and witnesses","etiqueta":"∀ · ∃ · fun · Exists.intro","idea":"A proof of ∀ *n*, *P n* is a function that, for each *n*, gives a proof of *P n*. A proof of ∃ *n*, *P n* is a pair: a specific *n*, the witness, and a proof that it satisfies *P*.","notas":{"1":"“Let *n* be any natural number”: the function receives an *n*.","2":"For that *n*, the proof is `rfl`.","3":"`#print all_n` shows the function: `fun n => Eq.refl (n + 0)`. For the “there exists”, the witness is 3, and `use` checks on its own that 3 + 3 = 6. The object: `Exists.intro 3 (Eq.refl (3 + 3))`."}},"archivo":"datos/trazas/21-propositions-as-types-4.json"}
 ```
 
-- `#print all_n` writes `fun n => Eq.refl (n + 0)`: a function that, to each *n*, assigns a proof of *n* + 0 = *n*. `Eq.refl` is the full name of `rfl`.
+- `#print all_n` writes `fun n => Eq.refl (n + 0)`: a function that, to each *n*, assigns a proof of *n* + 0 = *n*. `rfl` is `Eq.refl` with the value left for Lean to fill in.
 - The difference from an implication is that **the type of the result depends on the input**: for *n* = 5 the function gives a proof of 5 + 0 = 5, and for *n* = 7, one of 7 + 0 = 7. These are dependent functions, and Chapter 22 takes a close look at them.
 - `#print some_n` writes `Exists.intro 3 (Eq.refl (3 + 3))`. It's the pair ⟨witness, proof⟩, which you can also write directly: `⟨3, rfl⟩`.
 - That's why a proof of “there exists” built this way always has **a specific example inside**. It isn't enough to convince someone that there is one: you have to give it.
@@ -165,14 +165,14 @@ example (h1 h2 : 2 + 2 = 4) : h1 = h2 := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"The empty type","etiqueta":"in depth · False · Not · proof irrelevance","idea":"`False` is a type with no constructors: there's no way to make a proof of it. `Not p` is, by definition, `p → False`. And two proofs of the same statement are, to Lean, the same object.","notas":{"1":"If we had a proof of False, we'd have one of anything: `h.elim` does it (*ex falso quodlibet*).","2":"¬False is False → False: you assume a proof of False…","3":"…and return it as is. It's the identity function.","4":"Any two proofs of 2 + 2 = 4 are equal, and `rfl` sees it with nothing else."}},"archivo":"datos/trazas/21-propositions-as-types-5.json"}
+{"config":{"titulo":"The empty type","etiqueta":"in depth · False · Not · proof irrelevance","idea":"`False` is a type with no constructors: there's no way to make a proof of it. `Not p` is, by definition, `p → False`. And two proofs of the same statement are, to Lean, the same object.","notas":{"1":"If we had a proof of False, we'd have one of anything: `h.elim` does it (*ex falso quodlibet*).","2":"¬False is False → False: you assume a proof of False…","3":"…and return it as is. It's the identity function.","4":"Any two proofs of 2 + 2 = 4 are equal, and `rfl` sees it right away."}},"archivo":"datos/trazas/21-propositions-as-types-5.json"}
 ```
 
-`#print False` answers `inductive False : Prop` with an **empty** list of constructors. You define a type by giving the ways to build its objects; `False` has none. That's why there are no proofs of False, and that's why a contradiction is so powerful: if you really had a proof `h : False`, `h.elim` turns it into a proof of anything. There's nothing to build, because that case can't happen.
+`#print False` answers `inductive False : Prop` with an **empty** list of constructors. You define a type by giving the ways to build its objects; `False` has none. That's why there are no proofs of False, and that's why a contradiction is so powerful: if you really had a proof `h : False`, `h.elim` would turn it into a proof of anything. There's nothing to build, because that case can't happen.
 
 `#print Not` answers `fun a => a → False`. Negation isn't a separate connective: ¬*p* **is** *p* → False. That's why, in Chapter 8, proving ¬*p* started with `intro`: you have to build a function that, from a proof of *p*, reaches False. And ¬False is False → False, which you prove with the identity function, `fun h => h`.
 
-The last example is stranger: two proofs `h1` and `h2` of the same statement are equal, and `rfl` accepts it without looking at how they're made. This is **proof irrelevance**: in `Prop`, the only thing that matters about a proof is that it exists, not which one it is. With data that doesn't happen: two natural numbers `a b : ℕ` aren't equal just like that, and `rfl` would fail. That's the difference between `Prop` and `Type`: in `Type` it matters which object you have (3 isn't 5); in `Prop`, only whether you have one.
+The last example is stranger: two proofs `h1` and `h2` of the same statement are equal, and `rfl` accepts it without looking at how they're made. This is **proof irrelevance**: in `Prop`, the only thing that matters about a proof is that it exists, not which one it is. Data is different: two natural numbers `a b : ℕ` aren't equal just like that, and `rfl` would fail. That's the difference between `Prop` and `Type`: in `Type` it matters which object you have (3 isn't 5); in `Prop`, only whether you have one.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -205,12 +205,12 @@ lemma chain: "(p \<longrightarrow> q) \<Longrightarrow> (q \<longrightarrow> r) 
   by blast
 ```
 
-Lean and Rocq share the idea of this chapter: both are built on a type theory, and in both the proof **is** an object. In Rocq, `Print chain` shows the same function as in Lean, after proving it with tactics. Isabelle/HOL works differently: a proposition is a term of type `bool`, true or false, and a theorem isn't an object of the logic but something separate that only the kernel can make (this is the LCF architecture). All three reach the same level of confidence, by different roads.
+Lean and Rocq share the idea of this chapter: both are built on a type theory, and in both the proof **is** an object. In Rocq, `Print chain` shows the same function as in Lean, after proving it with tactics. Isabelle/HOL works differently: a proposition is a term of type `bool`, true or false, and a theorem isn't an object of the logic but something separate that only the kernel can make (this is the LCF architecture). All three reach the same level of confidence, by different routes.
 :::
 
 ## Connections
 
-- Chapter 3 already gave a hint: `#check commutes 3 5` said that its type is the statement it proves.
+- Chapter 3 already gave a hint: `#check commutes 3 5` showed that the type of a proof is the statement it proves.
 - `fun h => ⟨h.2, h.1⟩` in Chapter 6 was a proof written as a term; now you can see that they all are.
 - The functions of Chapter 2 (`fun n => n * n`) and implications are the same thing: `ℕ → ℕ` and `p → q` are written with the same arrow because they're the same.
 - The `intro` in Chapter 8 for ¬*p* makes sense because ¬*p* is *p* → False.
@@ -218,7 +218,7 @@ Lean and Rocq share the idea of this chapter: both are built on a type theory, a
 
 ## What is still missing
 
-`Prop : Type`, said `#check`. But then what is the type of `Type`? If it were `Type`, we'd have a type that contains itself, and that, like the barber paradox, causes trouble. Lean answers `Type : Type 1`, and `Type 1 : Type 2`, and so on forever: a ladder of **universes**. And in section 4 there was a function whose output type depended on the input. Both things are the subject of **Dependent types and universes**.
+`#check` said `Prop : Type`. But then what is the type of `Type`? If it were `Type`, we'd have a type that contains itself, and that, like the barber paradox, causes trouble. Lean answers `Type : Type 1`, and `Type 1 : Type 2`, and so on forever: a staircase of **universes**. And in section 4 there was a function whose output type depended on the input. Both things are the subject of **Dependent types and universes**.
 
 ## Exercises
 

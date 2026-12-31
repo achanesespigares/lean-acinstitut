@@ -9,9 +9,9 @@ subtitle: “Not” means “it would lead to a contradiction”
 
 ## Starting point
 
-How do you prove that something does **not** happen? That 2 + 2 isn't 5, that there is no natural number whose square is 2, that √2 isn't a fraction. You can't check it case by case: you have to see that, if it happened, you'd end up with something impossible.
+How do you prove that something is **not** true? For example, that 2 + 2 is 5, that there is a natural number whose square is 2, or that √2 is a fraction. You can't check it case by case: you have to show that, if it were true, you'd end up with something impossible.
 
-This is **proof by contradiction**, the oldest of the proof techniques: “suppose it does; then… and that's a contradiction. So it doesn't”. Euclid used it to show that there are infinitely many primes.
+This is **proof by contradiction**, one of the oldest proof techniques: “suppose it is; then… and that's a contradiction. So it isn't”. Euclid used it in his proof that there are infinitely many primes.
 
 In the previous chapter, `by_cases` brought in a hypothesis with a `¬` in front, and `omega` knew what to do with it. Now it's time to see what `¬` is to Lean.
 
@@ -39,7 +39,7 @@ To prove *p* by contradiction, you write `by_contra h`: Lean puts `h : ¬p` amon
 
 ## Building it
 
-### 1 · Proving that something doesn't happen
+### 1 · Proving that something isn't true
 
 :::{tip} Predict
 The goal is `¬(2 + 2 = 5)`. What goal is left after `intro h`?
@@ -59,7 +59,7 @@ example (n : ℕ) (h : n = 3) : n ≠ 4 := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"If it were so, it would be absurd","etiqueta":"¬ · ≠ · intro · False","idea":"`¬p` is `p → False`. You prove it like any arrow: with `intro`, which assumes *p* and leaves the goal `False`. Then you have to find the contradiction.","notas":{"1":"We suppose that 2 + 2 = 5. The goal becomes `False`: we have to see that this is absurd.","2":"`norm_num at h` calculates 2 + 2 and sees that `h` is false. A false hypothesis closes the goal.","3":"`n ≠ 4` is `¬(n = 4)`: we assume `n = 4`.","4":"With `h`, the hypothesis `h4` now says `3 = 4`.","5":"`3 = 4` is false: contradiction."}},"archivo":"datos/trazas/08-negation-1.json"}
+{"config":{"titulo":"If that were true, it would be absurd","etiqueta":"¬ · ≠ · intro · False","idea":"`¬p` is `p → False`. You prove it like any arrow: with `intro`, which assumes *p* and leaves the goal `False`. Then you have to find the contradiction.","notas":{"1":"We suppose that 2 + 2 = 5. The goal becomes `False`: we have to show that this is absurd.","2":"`norm_num at h` calculates 2 + 2 and sees that `h` is false. A false hypothesis closes the goal.","3":"`n ≠ 4` is `¬(n = 4)`: we assume `n = 4`.","4":"With `h`, the hypothesis `h4` now says `3 = 4`.","5":"`3 = 4` is false: contradiction."}},"archivo":"datos/trazas/08-negation-1.json"}
 ```
 
 - After `intro h`, the panel has `h : 2 + 2 = 5` and the goal is `False`. You can't prove `False` directly: you have to find something contradictory in the hypotheses.
@@ -85,7 +85,7 @@ example (n : ℕ) (h1 : n < 3) (h2 : n > 5) : n = 100 := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"Hypotheses that contradict each other","etiqueta":"exfalso · contradiction · omega","idea":"If the hypotheses contradict each other, the goal doesn't matter. `exfalso` changes it to `False`, and `hnp hp` is a proof of `False`. `contradiction` looks for the contradiction on its own.","notas":{"1":"`exfalso`: instead of *q*, we'll prove `False`. If we reach something impossible, any goal is proved.","2":"`hnp : ¬p` is `p → False`. Applied to `hp`, it gives `False`.","3":"`contradiction` finds `hp` and `hnp` and closes the goal in one step.","4":"*n* < 3 and *n* > 5 can't happen at the same time. `omega` sees it, and that's why it can even prove *n* = 100."}},"archivo":"datos/trazas/08-negation-2.json"}
+{"config":{"titulo":"Hypotheses that contradict each other","etiqueta":"exfalso · contradiction · omega","idea":"If the hypotheses contradict each other, the goal doesn't matter. `exfalso` changes it to `False`, and `hnp hp` is a proof of `False`. `contradiction` looks for the contradiction on its own.","notas":{"1":"`exfalso`: instead of *q*, we'll prove `False`. If we reach something impossible, any goal is proved.","2":"`hnp : ¬p` is `p → False`. Applied to `hp`, it gives `False`.","3":"`contradiction` finds `hp` and `hnp` and closes the goal in one step.","4":"*n* < 3 and *n* > 5 can't both be true. `omega` sees it, and that's why it can even prove *n* = 100."}},"archivo":"datos/trazas/08-negation-2.json"}
 ```
 
 - `exfalso` changes any goal to `False`. It's the principle that **from something false, anything follows** (*ex falso quodlibet*, which is where the name comes from).
@@ -112,14 +112,14 @@ example (n : ℕ) (h : n * n ≤ 9) : n ≤ 3 := by
 {"config":{"titulo":"Suppose not","etiqueta":"by_contra · push Not · nlinarith","idea":"`by_contra hc` assumes the opposite of the goal and asks you to reach `False`. `push Not` rewrites the negation in a more useful way.","notas":{"1":"“Suppose that *n* is not ≤ 3.” The goal becomes `False`.","2":"`¬n ≤ 3` is the same as `3 < n`: `push Not` rewrites it.","3":"If *n* > 3, then *n* · *n* > 9, which contradicts `h`. `nlinarith` multiplies the inequalities and finds the contradiction."}},"archivo":"datos/trazas/08-negation-3.json"}
 ```
 
-- `by_contra hc` is proof by contradiction: it puts in `hc : ¬n ≤ 3` and changes the goal to `False`.
+- `by_contra hc` is proof by contradiction: it adds `hc : ¬n ≤ 3` to the hypotheses and changes the goal to `False`.
 - `push Not at hc` pushes the negation inward until it disappears: `¬n ≤ 3` becomes `3 < n`. With inequalities, you can swap a negation for the opposite inequality.
 - `nlinarith` is `linarith` with products: it multiplies the hypotheses by each other and looks for the contradiction. From 3 < *n*, it gets that *n* · *n* > 9, which contradicts `h`.
 - In Lean books and forums you'll see `push_neg` instead of `push Not`. It's the earlier name: in this book's version of Mathlib it still works, but Lean warns you that it's deprecated and suggests `push Not`.
 
 ### 4 · Negating compound statements
 
-What is “not (*p* or *q*)”? In plain English: neither *p* nor *q*. These are **De Morgan's laws**, and in Lean you prove them with what we already know.
+What is “not (*p* or *q*)”? In plain English: neither *p* nor *q*. These are **De Morgan's laws**, and in Lean you prove them with what you already know.
 
 ```lean
 import Mathlib
@@ -174,7 +174,7 @@ theorem drop_double_not (p : Prop) (h : ¬¬p) : p := by
 {"config":{"titulo":"Two “nots” cancel out… with an axiom","etiqueta":"in depth · ¬¬ · by_contra · axioms","idea":"From *p* you get ¬¬*p* with nothing extra. The other way around, from ¬¬*p* to *p*, you need proof by contradiction, and `#print axioms` gives away that it uses `Classical.choice`.","notas":{"1":"`¬¬p` is `¬p → False`: we assume `¬p`…","2":"…and with `hp` we reach `False`.","3":"To drop the double negation you need `by_contra`: we assume `¬p`…","4":"…and `h : ¬¬p` applied to that gives `False`."}},"archivo":"datos/trazas/08-negation-5.json"}
 ```
 
-The two proofs are almost the same: two lines each, and in both of them one negation is applied to another. But `#print axioms` tells them apart:
+The two proofs are almost the same: two lines each, and both end by applying a negation to a proof of what it denies. But `#print axioms` tells them apart:
 
 - `'double_not' does not depend on any axioms`: going from *p* to ¬¬*p* is pure logic, with no axioms.
 - `'drop_double_not' depends on axioms: [propext, Classical.choice, Quot.sound]`: going from ¬¬*p* to *p* needs `Classical.choice`.
@@ -228,7 +228,7 @@ In Rocq, `~p` is also `p -> False`, and `intros` goes all the way to `hp`: the p
 
 ## What is still missing
 
-We've negated “and”, “or” and inequalities. But many theorems are about **all** numbers, or say that some number **exists**. How do you prove that there is a number with a certain property? How do you use a hypothesis “for every *n*”? And what is “not all numbers are even”? We'll see it in **For all and there exists**.
+We've negated “and”, “or” and inequalities. But many theorems are about **all** numbers, or say that some number **exists**. How do you prove that there is a number with a certain property? How do you use a hypothesis “for every *n*”? And what does “not all numbers are even” mean? We'll see it in **For all and there exists**.
 
 ## Exercises
 

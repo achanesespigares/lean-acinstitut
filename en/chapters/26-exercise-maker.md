@@ -9,7 +9,7 @@ subtitle: A guided project. What the SageMath book checked in twelve cases, prov
 
 ## The project
 
-The last chapter of the SageMath book built an **exercise maker**: it chose the solution at random and made the question backwards. For a quadratic equation with roots *r*₁ and *r*₂, it wrote *a*(*x* − *r*₁)(*x* − *r*₂) = 0. For a system with solution (2, −1, 3), it looked for a matrix with determinant ±1 and calculated the constant terms.
+The last chapter of the SageMath book built an **exercise maker**: it chose the solution at random and worked backward to the question. For a quadratic equation with roots *r*₁ and *r*₂, it wrote *a*(*x* − *r*₁)(*x* − *r*₂) = 0. For a system with solution (2, −1, 3), it looked for a matrix with determinant ±1 and calculated the right-hand sides.
 
 Sage checked everything: twelve equations solved out of twelve, seven doctests out of seven. But that chapter ended with something still missing:
 
@@ -84,12 +84,12 @@ example : (3 : ℤ) ^ 2 - 4 * 3 * (-60) = 27 ^ 2 := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"Always a square","etiqueta":"project · discriminant · IsSquare","idea":"In Sage, the discriminants came out as 9, 729, 0 and 324, and one line of reasoning said it's always a square. Here that reasoning is a theorem: *b*² − 4*ac* = (*a*(*r*₁ − *r*₂))², for any choice.","notas":{"1":"The discriminant identity, expanding both sides.","2":"The discriminant is replaced with (*a*(*r*₁ − *r*₂))², using the previous theorem.","3":"To be a square is “there exists *r* with *x* = *r* · *r*”: the witness is *a*(*r*₁ − *r*₂)…","4":"…and `ring` checks that its square is *r* · *r*.","5":"The case from Sage (3, 3, −60): 9 + 720 = 729 = 27²."}},"archivo":"datos/trazas/26-exercise-maker-2.json"}
+{"config":{"titulo":"Always a square","etiqueta":"project · discriminant · IsSquare","idea":"In Sage, the discriminants were 9, 729, 0 and 324, and one line of reasoning said it's always a square. Here that reasoning is a theorem: *b*² − 4*ac* = (*a*(*r*₁ − *r*₂))², for any choice.","notas":{"1":"The discriminant identity, expanding both sides.","2":"The discriminant is replaced with (*a*(*r*₁ − *r*₂))², using the previous theorem.","3":"Being a square means “there exists *r* with *x* = *r* · *r*”: the witness is *a*(*r*₁ − *r*₂)…","4":"…and `ring` checks that its square is *r* · *r*.","5":"The case from Sage (3, 3, −60): 9 + 720 = 729 = 27²."}},"archivo":"datos/trazas/26-exercise-maker-2.json"}
 ```
 
 - `IsSquare x` is Mathlib's definition of “*x* is a perfect square”: there exists an *r* with *x* = *r* · *r*. You prove it like any “there exists”: by giving the witness (Chapter 9).
 - `rw [discriminant]` reuses the previous theorem. That's how you build a project: each step rests on the ones already proved.
-- The fact that the discriminant is a square is **why** the roots come out as integers in the formula: √(*b*² − 4*ac*) = |*a*(*r*₁ − *r*₂)| is an integer.
+- The fact that the discriminant is a square is **why** the quadratic formula leaves no square root in the answer: √(*b*² − 4*ac*) = |*a*(*r*₁ − *r*₂)| is an integer.
 
 **Check:** the second equation in Sage was (3, 3, −60), with roots 4 and −5 and discriminant 729. The theorem says that it's (3 · (4 − (−5)))² = 27² = 729, and `norm_num` confirms it with the numbers.
 
@@ -120,7 +120,7 @@ theorem only_those (a r₁ r₂ x : ℤ) (ha : a ≠ 0) :
 
 - `mul_eq_zero` says that *x* · *y* = 0 ↔ *x* = 0 ∨ *y* = 0. It's the property you use in class to solve factored equations, and in ℤ (and in ℝ) it's a theorem of Mathlib.
 - The hypothesis *a* ≠ 0 is essential: if *a* = 0, every *x* is a solution. The maker chose *a* from 1, 2 and 3, so it always satisfies it.
-- The way back uses Chapter 25: `rintro (h | h) <;> subst h <;> ring` deals with both cases in the same line.
+- The other direction uses Chapter 25: `rintro (h | h) <;> subst h <;> ring` deals with both cases in the same line.
 
 **Check:** this theorem is what the In depth section of the Sage chapter checked with `solve` in twelve equations. Here it holds for **all** the ones the maker could ever make.
 
@@ -184,7 +184,7 @@ example : B *ᵥ ![13, 13, -10] = ![2, -1, 3] := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"The Sage matrix, in Lean","etiqueta":"project · Matrix · det · decide","idea":"*A* has determinant 1, and its inverse *B* = [[2, 2, 5], [2, 1, 4], [1, 0, 1]] has all integer entries. `decide` multiplies the matrices and checks it entry by entry.","notas":{"1":"The formula for the 3 × 3 determinant (`det_fin_three`), and `simp` does the calculations: 1.","2":"*A* · *B* is the identity…","3":"…and so is *B* · *A*: *B* is the inverse of *A*.","4":"*A* · (2, −1, 3) = (13, 13, −10): the chosen solution gives the constant terms.","5":"And the other way around: *B* · (13, 13, −10) returns the solution."}},"archivo":"datos/trazas/26-exercise-maker-5.json"}
+{"config":{"titulo":"The Sage matrix, in Lean","etiqueta":"project · Matrix · det · decide","idea":"*A* has determinant 1, and its inverse *B* = [[2, 2, 5], [2, 1, 4], [1, 0, 1]] has all integer entries. `decide` multiplies the matrices and checks it entry by entry.","notas":{"1":"The formula for the 3 × 3 determinant (`det_fin_three`), and `simp` does the calculations: 1.","2":"*A* · *B* is the identity…","3":"…and so is *B* · *A*: *B* is the inverse of *A*.","4":"*A* · (2, −1, 3) = (13, 13, −10): the chosen solution gives the right-hand sides.","5":"And the other way around: *B* · (13, 13, −10) returns the solution."}},"archivo":"datos/trazas/26-exercise-maker-5.json"}
 ```
 
 - `!![…; …; …]` writes a matrix row by row, and `Matrix (Fin 3) (Fin 3) ℤ` is its type: 3 × 3 matrices of integers, with rows and columns numbered by `Fin 3` (Chapter 22).
@@ -196,7 +196,7 @@ example : B *ᵥ ![13, 13, -10] = ![2, -1, 3] := by
 
 ## Step 6 · Any system with determinant ±1
 
-**Aim:** prove that, for **any** 3 × 3 matrix of integers with determinant 1 or −1, and any integer *b*, the system *A*·*x* = *b* has a unique integer solution.
+**Aim:** prove that, for **any** 3 × 3 matrix of integers with determinant 1 or −1, and any vector *b* of integers, the system *A*·*x* = *b* has a unique integer solution.
 
 ```lean
 import Mathlib
@@ -219,11 +219,11 @@ theorem only_solution (A : Matrix (Fin 3) (Fin 3) ℤ) (h : A.det = 1 ∨ A.det 
 ```
 
 - `∃! x, P x` is “there exists a unique *x* with *P x*”. You prove it by giving the *x* and proving two things: that it satisfies *P*, and that any other one that satisfies it is equal to it.
-- `IsUnit A.det` says that the determinant has an inverse **in ℤ**. Only 1 and −1 have one; a determinant of 2, for example, would give an inverse with halves. This is the deeper reason behind the maker: with det ±1, neither Cramer nor Gauss leaves fractions.
+- `IsUnit A.det` says that the determinant has an inverse **in ℤ**. Only 1 and −1 have one; a determinant of 2, for example, would give an inverse with halves. This is the deeper reason behind the maker: with det ±1, the solution has no fractions, whether you use Cramer's rule or Gaussian elimination.
 - `A⁻¹` is Mathlib's inverse. For matrices whose determinant isn't a unit, Mathlib defines it as 0, by convention; that's why the theorems `mul_nonsing_inv` and `nonsing_inv_mul` ask for the hypothesis `hu`.
 - The calculation is the one from class, using the associativity of the matrix product (`mulVec_mulVec`): *A*(*A*⁻¹*b*) = (*AA*⁻¹)*b*.
 
-**Check:** the theorem holds for the *A* of step 5, and also for the matrix from `random_matrix(ZZ, 3, algorithm='unimodular')` in the Sage book, `[1 -1 -1; 1 0 -3; -1 3 -2]` (challenge 4).
+**Check:** the theorem holds for the *A* of step 5, and also for the matrix of size 3 that `random_matrix` made in the Sage book with `algorithm='unimodular'`, `[1 -1 -1; 1 0 -3; -1 3 -2]` (challenge 4).
 
 ::::{div}
 :class: afondo
@@ -258,14 +258,14 @@ example : ∫ x in (1 : ℝ)..4, 2 * (x - 1) * (x - 4) = -9 := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"The fundamental theorem, for any parabola","etiqueta":"in depth · integral · HasDerivAt · fundamental theorem","idea":"An antiderivative of *a*(*x* − *r*)(*x* − *s*) is *F*(*x*) = *a*(*x*³/3 − (*r* + *s*)*x*²/2 + *rs*·*x*). By the fundamental theorem of calculus, the integral is *F*(*s*) − *F*(*r*), and `ring` checks that this is −*a*(*s* − *r*)³/6.","notas":{"1":"First, that *F*′ = *f* on the whole interval.","2":"Any *x* in the interval (the dash discards the hypothesis that it's in there, which isn't needed).","3":"The derivative of *x*³…","4":"…the one of *x*²…","5":"…and the one of *x*.","6":"They're combined with the rules for sums, differences, products by constants and division by constants (Chapter 19).","7":"The derivative that came out and the one we want are the same function, written differently…","8":"…(this tidies up the arrows ↑ in the exponents)…","9":"…and `ring` checks it.","10":"The fundamental theorem: the integral is *F*(*s*) − *F*(*r*), if *F*′ = *f* and *f* is integrable.","11":"For integrability it's enough that *f* is continuous…","12":"…and `fun_prop` checks that it is.","13":"That leaves *F*(*s*) − *F*(*r*) = −*a*(*s* − *r*)³/6, which is pure algebra.","14":"The case from Sage: *a* = 2, roots 1 and 4.","15":"−2 · 3³/6 = −9."}},"archivo":"datos/trazas/26-exercise-maker-7.json"}
+{"config":{"titulo":"The fundamental theorem, for any parabola","etiqueta":"in depth · integral · HasDerivAt · fundamental theorem","idea":"An antiderivative of *a*(*x* − *r*)(*x* − *s*) is *F*(*x*) = *a*(*x*³/3 − (*r* + *s*)*x*²/2 + *rs*·*x*). By the fundamental theorem of calculus, the integral is *F*(*s*) − *F*(*r*), and `ring` checks that this is −*a*(*s* − *r*)³/6.","notas":{"1":"First, that *F*′ = *f* on the whole interval.","2":"Any *x* in the interval (the dash discards the hypothesis that it's in there, which isn't needed).","3":"The derivative of *x*³…","4":"…the derivative of *x*²…","5":"…and the derivative of *x*.","6":"They're combined with the rules for sums and differences, and for multiplying and dividing by a constant (Chapter 19).","7":"The derivative we got and the one we want are the same function, written differently…","8":"…(this removes the arrows ↑ and simplifies the exponents)…","9":"…and `ring` checks it.","10":"The fundamental theorem: the integral is *F*(*s*) − *F*(*r*), if *F*′ = *f* and *f* is integrable.","11":"For integrability it's enough that *f* is continuous…","12":"…and `fun_prop` checks that it is.","13":"That leaves *F*(*s*) − *F*(*r*) = −*a*(*s* − *r*)³/6, which is pure algebra.","14":"The case from Sage: *a* = 2, roots 1 and 4.","15":"−2 · 3³/6 = −9."}},"archivo":"datos/trazas/26-exercise-maker-7.json"}
 ```
 
 The proof follows the path you know from class: find an antiderivative, check that it is one, and apply the fundamental theorem of calculus.
 
 - The antiderivative *F* is differentiated term by term with the rules of Chapter 19 (`hasDerivAt_pow`, `.div_const`, `.sub`, `.add`, `.const_mul`). `convert … using 1` leaves as the goal that the two derivatives, the one obtained and the one we want, are equal; after `push_cast`, which tidies up the exponents, it's an identity that `ring` closes.
 - `intervalIntegral.integral_eq_sub_of_hasDerivAt` is the fundamental theorem of calculus in Mathlib: if *F*′ = *f* on the interval and *f* is integrable, ∫ₐᵇ *f* = *F*(*b*) − *F*(*a*). Integrability comes from continuity (`fun_prop`).
-- The result is negative when *a* > 0: between the roots, the parabola is below the axis. That's why Sage wrote `integrate(...)` = −9 and the area was 9. The area is the absolute value, |*a*|·*d*³/6.
+- The result is negative when *a* > 0: between the roots, the parabola is below the axis. That's why, in Sage, `integrate(...)` gave −9 and the area was 9. The area is the absolute value, |*a*|·*d*³/6.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -302,19 +302,19 @@ All three prove the identity with a single algebra tactic (`ring`, `ring`, `alge
 
 - The SageMath book (Chapter 27) built the maker; this project proves that it does what it promises.
 - `ring` (Chapter 14) for the identities; “or” and cases (Chapter 7) for “there are no other roots”; `positivity` (Chapter 13) for the positive discriminant.
-- `Fin 3` as the indices of the matrices comes from Chapter 22, and `decide` to check them, from Chapter 23.
+- `Fin 3` as the indices of the matrices comes from Chapter 22, and `decide`, which checks them, comes from Chapter 23.
 - The derivatives and `fun_prop` of the In depth section are the ones from Chapter 19.
 - `<;>` in one line for several cases is Chapter 25 in action.
 
 ## What is still missing
 
-The maker is proved. That leaves the other project from the SageMath book: **Toy RSA for the classroom**. There, with *n* = 61 · 53, *e* = 17 and *d* = 2753, the message 65 was encrypted as 2790 and decrypted back into 65. Sage checked it with a few messages. Why does decrypting **always** return the original message? The answer is Euler's theorem, and it's the last project: **RSA proved**.
+The maker is proved correct. That leaves the other project from the SageMath book: **Toy RSA for the classroom**. There, with *n* = 61 · 53, *e* = 17 and *d* = 2753, the message 65 was encrypted as 2790 and decrypted back into 65. Sage checked it with a few messages. Why does decrypting **always** return the original message? The answer starts with Euler's theorem, and it's the last project: **RSA proved**.
 
 ## Challenges
 
 1. **Another equation.** Prove with `ring` that 2(*x* − 3)(*x* + 5) = 2*x*² + 4*x* − 30.
 
-2. **The discriminant of one case.** With *a* = 3, *r*₁ = 4 and *r*₂ = −5, calculate *b*² − 4*ac* with `norm_num`. Which square comes out?
+2. **The discriminant of one case.** With *a* = 3, *r*₁ = 4 and *r*₂ = −5, calculate *b*² − 4*ac* with `norm_num`. Which square do you get?
 
 3. **The double root.** Prove that, if *r*₁ = *r*₂ = *r*, the discriminant is 0.
 
@@ -334,7 +334,7 @@ The maker is proved. That leaves the other project from the SageMath book: **Toy
 ## Answers
 
 1. `example (x : ℤ) : 2 * (x - 3) * (x + 5) = 2 * x ^ 2 + 4 * x - 30 := by ring`.
-2. `example : (-(3 * ((4 : ℤ) + -5))) ^ 2 - 4 * 3 * (3 * (4 * -5)) = 729 := by norm_num`. It comes out as 729 = 27², and 27 = 3 · (4 − (−5)).
+2. `example : (-(3 * ((4 : ℤ) + -5))) ^ 2 - 4 * 3 * (3 * (4 * -5)) = 729 := by norm_num`. You get 729 = 27², and 27 = 3 · (4 − (−5)).
 3. `example (a r : ℤ) : (-(a * (r + r))) ^ 2 - 4 * a * (a * (r * r)) = 0 := by ring`. With a double root, *a*(*r*₁ − *r*₂) = 0.
 4. As in step 5:
    ```lean

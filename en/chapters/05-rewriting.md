@@ -23,7 +23,7 @@ If you have an equality, how do you use it to change the goal? Can you use it th
 - `rw [← h]` uses it the other way around: it looks for `B` and changes it to `A`.
 - `rw [h] at h₂` rewrites in the hypothesis `h₂`, not in the goal.
 - The equality can be a hypothesis or a theorem that's already proved: `mul_comm`, `add_zero`, `two_mul`…
-- When it's done, `rw` tries `rfl`. If the two sides of the goal turn out equal when calculated, it closes by itself.
+- When it's done, `rw` tries a quick version of `rfl`. If the two sides of the goal are the same, or a calculation with specific natural numbers makes them the same, the goal closes by itself.
 - `simp` rewrites with a list of equalities that Mathlib has marked as simplifications, over and over again, until it can't go any further.
 
 :::{important} rw doesn't reason: it searches and replaces
@@ -51,17 +51,17 @@ example (a b : ℕ) (h : a = b) (hb : b = 5) : a + a = 10 := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"Swapping equals for equals","etiqueta":"rw · ← · at","idea":"`rw [h]` changes the left side of `h` to the right side. With `←`, the other way around. With `at`, in a hypothesis instead of in the goal.","notas":{"1":"`a` becomes `b + 1`. The hypotheses don't change.","2":"`b` becomes `2 * c`. That would leave `2 * c + 1 = 2 * c + 1`, and the `rfl` that `rw` tries at the end closes it.","3":"`← h` uses `a = b` the other way around: it looks for `b` and puts `a`. And `at hb` does it in the hypothesis `hb`, which becomes `a = 5`.","4":"Now it works: `a` to `5`, and `5 + 5 = 10` is closed by calculating."}},"archivo":"datos/trazas/05-rewriting-1.json"}
+{"config":{"titulo":"Swapping equals for equals","etiqueta":"rw · ← · at","idea":"`rw [h]` changes the left side of `h` to the right side. With `←`, the other way around. With `at`, in a hypothesis instead of in the goal.","notas":{"1":"`a` becomes `b + 1`. The hypotheses don't change.","2":"`b` becomes `2 * c`. That would leave `2 * c + 1 = 2 * c + 1`, and the `rfl` that `rw` tries at the end closes it.","3":"`← h` uses `a = b` the other way around: it looks for `b` and puts `a` in its place. And `at hb` does it in the hypothesis `hb`, which becomes `a = 5`.","4":"Now it works: `a` to `5`, and `5 + 5 = 10` is closed by calculating."}},"archivo":"datos/trazas/05-rewriting-1.json"}
 ```
 
 - `rw [h1]` changes **every** `a` in the goal to `b + 1`. Here there's only one.
 - After `rw [h2]`, the goal would be `2 * c + 1 = 2 * c + 1`. `rw` tries `rfl` and closes it: that's why you don't need anything else.
-- In the second example, `hb` gives the value of `b`, but the goal only has `a`. `rw [hb]` wouldn't find anything. That's why you change `hb` first: `rw [← h] at hb` looks for `b` in `hb` and puts `a`.
+- In the second example, `hb` gives the value of `b`, but the goal only has `a`. `rw [hb]` wouldn't find anything. That's why you change `hb` first: `rw [← h] at hb` looks for `b` in `hb` and puts `a` in its place.
 - There are two ways to do the same thing: change the goal until it fits what you know, or change what you know until it fits the goal.
 
 ### 2 · Rewriting with theorems
 
-A hypothesis is an equality. So is a theorem from Mathlib, except that it holds for all numbers. `mul_comm` says that *a* · *b* = *b* · *a*; `two_mul`, that 2 · *a* = *a* + *a*; `add_zero`, that *a* + 0 = *a*.
+A hypothesis can be an equality. So can a theorem from Mathlib, except that the theorem holds for all numbers. `mul_comm` says that *a* · *b* = *b* · *a*; `two_mul` says that 2 · *a* = *a* + *a*; and `add_zero` says that *a* + 0 = *a*.
 
 ```lean
 import Mathlib
@@ -195,14 +195,14 @@ lemma
   by (simp only: h1 h2)
 ```
 
-In Rocq, `rewrite` works just like `rw`, also with `<-` to go the other way and with `in hb` instead of `at hb`. But it doesn't close the goal: after the two `rewrite`s you're left with `2 * c + 1 = 2 * c + 1`, and you have to write `reflexivity`. Isabelle has no separate `rw`: its `simp` rewrites with the equalities you give it, from left to right, and `simp only` uses just those.
+In Rocq, `rewrite` works just like `rw`, also with `<-` to go the other way and with `in hb` instead of `at hb`. But it doesn't close the goal: after the two `rewrite`s you're left with `2 * c + 1 = 2 * c + 1`, and you have to write `reflexivity`. In Isabelle, the closest thing to `rw` is `subst`, which makes one rewrite at a time. Here we use `simp`, which rewrites with the equalities you give it, from left to right, and `simp only` uses just those.
 :::
 
 ## Connections
 
 - In Chapter 3, `simp` proved `0 + n = n`, which `rfl` couldn't. Now you know why: `simp` uses the theorem `zero_add`.
 - `rw [hk]` appeared in the first proof in the book, in Chapter 0, to change `n` to `k + k`.
-- `rw` with `←` and `at` will come back in every chapter about mathematics. In Part II, with equality and `calc`, many rewrites will be chained together in a single calculation.
+- `rw` will come back in almost every chapter about mathematics, and `←` and `at` will come back when the proofs get longer, as in the RSA project. In Part II, with equality and `calc`, many rewrites will be chained together in a single calculation.
 - In Part V, the chapter “What `simp`, `omega` and `decide` do” opens up `simp`: how it chooses and in what order.
 
 ## What is still missing

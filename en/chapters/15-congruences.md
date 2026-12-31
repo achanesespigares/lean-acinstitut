@@ -11,7 +11,7 @@ subtitle: Counting with remainders, and a theorem from 1640 in one line
 
 What day of the week will it be 100 days from now? You don't need to count all 100: the remainder when you divide by 7 is enough. What is the last digit of 7¹⁰⁰? You only need to look at the remainders when you divide by 10. The hours on a clock, the days of the week and last digits all work the same way: only the remainder matters.
 
-Gauss gave it a name in 1801: *a* and *b* are **congruent modulo *n*** if they give the same remainder when divided by *n*. You write it *a* ≡ *b* (mod *n*). And the best part is that you can add, multiply and raise to powers working only with the remainders.
+Gauss gave this idea a name in 1801: *a* and *b* are **congruent modulo *n*** if they give the same remainder when divided by *n*. You write it *a* ≡ *b* (mod *n*). And the best part is that you can add, multiply and raise to powers working only with the remainders.
 
 ## The question
 
@@ -104,10 +104,10 @@ example : (3 : ZMod 6) * 2 = 0 := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"The clock with n hours","etiqueta":"ZMod · decide","idea":"In `ZMod n` each number is its remainder. Addition and multiplication wrap around when they reach *n*. With *n* prime, everything that isn't 0 has an inverse; with *n* composite, it doesn't.","notas":{"1":"3 · 2 = 6, which on the 5-hour clock is 1: 2 is the inverse of 3.","2":"4 + 5 = 9, and 9 − 7 = 2.","3":"3 · 2 = 6 = 0 in `ZMod 6`: two numbers that aren't 0 multiply to 0."}},"archivo":"datos/trazas/15-congruences-3.json"}
+{"config":{"titulo":"The clock with n hours","etiqueta":"ZMod · decide","idea":"In `ZMod n` each number is its remainder. Addition and multiplication wrap around when they reach *n*. With *n* prime, everything that isn't 0 has an inverse; with *n* composite, not everything does.","notas":{"1":"3 · 2 = 6, which on the 5-hour clock is 1: 2 is the inverse of 3.","2":"4 + 5 = 9, and 9 − 7 = 2.","3":"3 · 2 = 6 = 0 in `ZMod 6`: two numbers that aren't 0 multiply to 0."}},"archivo":"datos/trazas/15-congruences-3.json"}
 ```
 
-- `(3 : ZMod 5)` is the remainder 3 on the 5-hour clock. `#eval (17 : ZMod 5)` gives `2`: Lean reduces the number when it writes it.
+- `(3 : ZMod 5)` is the remainder 3 on the 5-hour clock. `#eval (17 : ZMod 5)` gives `2`: Lean reduces the number to its remainder.
 - In `ZMod 5`, 3 · 2 = 1: 2 is the **inverse** of 3, and dividing by 3 is multiplying by 2. `#eval (3 : ZMod 7)⁻¹` gives `5`, because 3 · 5 = 15 = 1 in `ZMod 7`.
 - In `ZMod 6`, on the other hand, 3 · 2 = 0 without either of them being 0. There you can't divide by 2 or by 3. That's why theorems about remainders often require the modulus to be **prime**: with *p* prime, `ZMod p` is a field, like ℚ or ℝ.
 - Inside `ZMod n`, congruences become equalities, and you can use `ring`, `rw` and everything from the previous chapters.
@@ -133,16 +133,16 @@ example (a : ℤ) (h : IsCoprime a 7) : a ^ 6 ≡ 1 [ZMOD 7] := by
 {"config":{"titulo":"aᵖ⁻¹ = 1","etiqueta":"Fermat · ZMod · ZMOD","idea":"The specific case is calculated with `decide`; the general one is a theorem from Mathlib. `[Fact p.Prime]` is how you tell Lean, once and for all, that *p* is prime.","notas":{"1":"One case: 3⁶ = 729, and 729 = 104 · 7 + 1.","2":"The theorem, for every prime *p* and every *a* ≠ 0 in `ZMod p`.","3":"The version with integers: if *a* and 7 have no common factors, *a*⁶ ≡ 1 (mod 7).","4":"`norm_num` checks that 7 is prime, which the theorem requires."}},"archivo":"datos/trazas/15-congruences-4.json"}
 ```
 
-- `[Fact p.Prime]`, in brackets, is a special hypothesis: Lean looks for it on its own every time a theorem needs it. That's how `ZMod.pow_card_sub_one_eq_one` knows that *p* is prime without us passing it along.
+- `[Fact p.Prime]`, in brackets, is a special hypothesis: Lean looks for it on its own every time a theorem needs it. That's how `ZMod.pow_card_sub_one_eq_one` knows that *p* is prime without us having to say so.
 - The version with integers, `Int.ModEq.pow_card_sub_one_eq_one`, asks for two things: that *p* is prime (`by norm_num` checks it for 7) and that *a* and *p* are coprime (`IsCoprime a 7`).
-- There's an even stronger version, without the condition *a* ≠ 0: `ZMod.pow_card` says that *x*ᵖ = *x* for every *x* in `ZMod p`. It's the one that settles what the previous chapter left open.
+- There's another version, without the condition *a* ≠ 0: `ZMod.pow_card` says that *x*ᵖ = *x* for every *x* in `ZMod p`. It's the one that settles what the previous chapter left open.
 - `#check @ZMod.pow_card` → `∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (x : ZMod p), x ^ p = x`.
 
 ::::{div}
 :class: afondo
 ### 5 · What was still missing: (*a* + *b*)⁵ = *a*⁵ + *b*⁵
 
-In Chapter 14, `ring` couldn't handle (*a* + *b*)⁵ = *a*⁵ + *b*⁵ in `ZMod 5`: it left the coefficients 5 and 10, which there are equal to 0. With Fermat it takes one line: the three terms have the form *x*⁵, and *x*⁵ = *x*.
+In Chapter 14, `ring` couldn't handle (*a* + *b*)⁵ = *a*⁵ + *b*⁵ in `ZMod 5`: it left the coefficients 5 and 10, which are equal to 0 there. With Fermat it takes one line: the three terms have the form *x*⁵, and *x*⁵ = *x*.
 
 ```lean
 import Mathlib
@@ -153,7 +153,7 @@ example (a b : ZMod 5) : (a + b) ^ 5 = a ^ 5 + b ^ 5 := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"The freshman's dream, modulo p","etiqueta":"in depth · Fact · pow_card","idea":"In `ZMod 5`, *x*⁵ = *x* for every *x*. Applied three times, the goal becomes *a* + *b* = *a* + *b*. It's the “freshman's dream” (*a* + *b*)ᵖ = *a*ᵖ + *b*ᵖ, which is true modulo a prime.","notas":{"1":"First, that 5 is prime, in the form the theorems about `ZMod` ask for: a `Fact`.","2":"`norm_num` checks it.","3":"Three times *x*⁵ = *x*: (*a* + *b*)⁵ becomes *a* + *b*, *a*⁵ becomes *a* and *b*⁵ becomes *b*. That leaves *a* + *b* = *a* + *b*, and `rw` closes it."}},"archivo":"datos/trazas/15-congruences-5.json"}
+{"config":{"titulo":"The freshman's dream, modulo p","etiqueta":"in depth · Fact · pow_card","idea":"In `ZMod 5`, *x*⁵ = *x* for every *x*. Apply it three times and the goal becomes *a* + *b* = *a* + *b*. This is the “freshman's dream” (*a* + *b*)ᵖ = *a*ᵖ + *b*ᵖ, which is true modulo a prime.","notas":{"1":"First, that 5 is prime, in the form the theorems about `ZMod` ask for: a `Fact`.","2":"`norm_num` checks it.","3":"Three times *x*⁵ = *x*: (*a* + *b*)⁵ becomes *a* + *b*, *a*⁵ becomes *a* and *b*⁵ becomes *b*. That leaves *a* + *b* = *a* + *b*, and `rw` closes it."}},"archivo":"datos/trazas/15-congruences-5.json"}
 ```
 
 `have : Fact (Nat.Prime 5) := ⟨by norm_num⟩` puts into the context the fact that 5 is prime, in the `Fact` wrapper that the theorems about `ZMod` look for. From then on, you can use `ZMod.pow_card` with *p* = 5.
@@ -191,7 +191,7 @@ lemma remainder: "(2::nat) ^ 100 mod 7 = 2"
   by simp
 ```
 
-All three do the whole calculation: they work out 2¹⁰⁰ (31 digits) and divide it by 7. In Rocq `reflexivity` is enough, because the integers `Z` are in binary and the calculation is fast; in Isabelle, `simp` evaluates the expression. Lean needs `norm_num`, which also has a limit: with exponents greater than 256 it doesn't calculate and you have to switch to `ZMod`.
+All three do the whole calculation: they work out 2¹⁰⁰ (31 digits) and divide it by 7. In Rocq `reflexivity` is enough, because the integers `Z` are in binary and the calculation is fast; in Isabelle, `simp` evaluates the expression. In Lean we use `norm_num`, which has a limit: with exponents greater than 256 it doesn't calculate, and it's better to switch to `ZMod`.
 :::
 
 ## Connections
@@ -238,11 +238,11 @@ All three do the whole calculation: they work out 2¹⁰⁰ (31 digits) and divi
      simpa using h.pow n
    ```
    A number is Σ *cₖ* · 10ᵏ, where the *cₖ* are its digits. Since each 10ᵏ ≡ 1, the number is congruent to Σ *cₖ*, the sum of its digits.
-6. `example : (5 : ZMod 6) ^ 5 ≠ 1 := by decide`. What fails is that the modulus isn't prime: 6 = 2 · 3. (In `ZMod 6`, 5 = −1, and (−1)⁵ = −1 = 5.)
+6. `example : (5 : ZMod 6) ^ 5 ≠ 1 := by decide`. The hypothesis that fails is that the modulus is prime: 6 = 2 · 3. (In `ZMod 6`, 5 = −1, and (−1)⁵ = −1 = 5.)
 
 ::::{div}
 :class: afondo
-7. Both work. 341 = 11 · 31 isn't prime and yet 2³⁴⁰ ≡ 1 (mod 341): the converse of Fermat is false. *a*ⁿ⁻¹ ≡ 1 (mod *n*) doesn't guarantee that *n* is prime; these numbers are called **pseudoprimes** (341 is the smallest in base 2).
+7. Both work. 341 = 11 · 31 isn't prime and yet 2³⁴⁰ ≡ 1 (mod 341): the converse of Fermat is false. *a*ⁿ⁻¹ ≡ 1 (mod *n*) doesn't guarantee that *n* is prime; the composite numbers that pass this test are called **pseudoprimes** (341 is the smallest in base 2).
 8. ```lean
    example (a b : ZMod 7) : (a + b) ^ 7 = a ^ 7 + b ^ 7 := by
      have : Fact (Nat.Prime 7) := ⟨by norm_num⟩

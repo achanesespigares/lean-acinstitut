@@ -32,17 +32,17 @@ How do you do an induction in Lean? What goals are left, and what is this “ind
 | Base | `zero` | the statement for *n* = 0 | nothing new |
 | Step | `succ` | the statement for *k* + 1 | the statement for *k*: the **induction hypothesis** |
 
-You work on each case with `case`, as in Chapter 4, which also gives names to what the case comes with: `case succ k ih =>` calls the number `k` and the induction hypothesis `ih` (its initials).
+You work on each case with `case`, as in Chapter 4. `case` also gives names to what the case comes with: `case succ k ih =>` calls the number `k` and the induction hypothesis `ih` (its initials).
 
 :::{important} The induction hypothesis isn't cheating
-In the step you don't assume what you want to prove. You assume the statement for one particular *k* and prove it for *k* + 1. The trick in the step is always the same: write the *k* + 1 part so that the *k* part appears, and then use `ih`.
+In the step you don't assume what you want to prove. You assume the statement for one fixed *k* and prove it for *k* + 1. The trick in the step is always the same: write the *k* + 1 part so that the *k* part appears, and then use `ih`.
 :::
 
 ## Building it
 
 ### 1 · Your first induction
 
-In Chapter 3, `rfl` couldn't handle 0 + *n* = *n*: Lean's addition looks at the second number, and with an arbitrary *n* it doesn't know what to do. By induction it works.
+In Chapter 3, `rfl` couldn't handle 0 + *n* = *n*: Lean's addition looks at the second number, and with an arbitrary *n* it doesn't know what to do. With induction, it works.
 
 :::{tip} Predict
 After `induction n`, how many goals will there be? What will the one in the `succ` case say?
@@ -115,7 +115,7 @@ theorem two_pow (n : ℕ) : n + 1 ≤ 2 ^ n := by
 ```
 
 - `pow_succ` writes the next power in terms of the previous one: 2*ᵏ*⁺¹ = 2*ᵏ* · 2. That makes 2*ᵏ* appear, which is what `ih` is about.
-- `omega` knows nothing about powers, but it doesn't need to: it treats `2 ^ k` as an unknown number, say *P*. With *k* + 1 ≤ *P*, it sees that *k* + 2 ≤ 2*P*.
+- `omega` knows very little about powers, but here it doesn't need to know more: it treats `2 ^ k` as an unknown number, say *P*. With *k* + 1 ≤ *P*, it sees that *k* + 2 ≤ 2*P*.
 - Without `ih`, `omega` couldn't do it: nothing follows from the goal alone. The induction hypothesis is the previous domino pushing.
 
 ### 4 · Sums with Σ
@@ -223,15 +223,15 @@ lemma sumTo_formula: "2 * sumTo n = n * (n + 1)"
   done
 ```
 
-All three do the same induction on the same definition of the natural numbers: zero and the next one (`0` and `S` in Rocq, `0` and `Suc` in Isabelle). In Rocq, `induction n as [| k ih]` names the two cases in one go, and in the step the panel shows `ih : 2 * sumTo k = k * (k + 1)`. Isabelle shows the two subgoals, `2 * sumTo 0 = 0 * (0 + 1)` and `⋀n. 2 * sumTo n = n * (n + 1) ⟹ 2 * sumTo (Suc n) = …`, and `auto` closes both with no further hints: it opens up `sumTo`, uses the hypothesis and does the algebra.
+All three do the same induction on the same definition of the natural numbers: zero and successor (`0` and `S` in Rocq, `0` and `Suc` in Isabelle). In Rocq, `induction n as [| k ih]` gives the names for both cases at once, and in the step the panel shows `ih : 2 * sumTo k = k * (k + 1)`. Isabelle shows the two subgoals, `2 * sumTo 0 = 0 * (0 + 1)` and `⋀n. 2 * sumTo n = n * (n + 1) ⟹ 2 * sumTo (Suc n) = …`, and `auto` closes both with no further hints: it opens up `sumTo`, uses the hypothesis and does the algebra.
 :::
 
 ## Connections
 
 - The `sorry` from Chapter 3 is now closed, and `#print axioms` confirms it.
-- The definitions by cases of Chapter 2 and induction are two sides of the same coin: the natural numbers are built up from zero with “the next one”.
+- The definitions by cases of Chapter 2 and induction are two sides of the same coin: the natural numbers are built up from zero with the successor.
 - `case` and the names with a dagger are the ones from Chapter 4.
-- `sum_range_succ` will be back in the sequences of Part IV, and induction in Chapters 12 (divisibility) and 15 (congruences).
+- Induction will be back in Chapters 12 (divisibility) and 13 (inequalities).
 
 ## What is still missing
 

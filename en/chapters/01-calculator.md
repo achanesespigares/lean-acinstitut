@@ -56,13 +56,13 @@ What will Lean answer on each line? Think especially about the fourth and the fi
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"Calculating with natural numbers","etiqueta":"#eval · Nat","idea":"Each `#eval` is a question, and Lean answers in **Lean messages**. All these numbers are natural: no negatives and no fractions.","notas":{"2":"It's **integer division**: 2 goes into 7 three times.","3":"`%` is the **remainder** of the division: 7 = 2 · 3 + 1.","4":"The natural numbers have no negatives: the subtraction stops at 0. It's called **truncated subtraction**.","5":"Dividing by 0 gives 0. It's a convention, and it doesn't break anything: the theorems about division require the divisor not to be 0.","6":"Natural numbers in Lean have no limit on their digits: you get 2¹⁰⁰ in full, all 31 digits."}},"archivo":"datos/trazas/01-calculator-1.json"}
+{"config":{"titulo":"Calculating with natural numbers","etiqueta":"#eval · Nat","idea":"Each `#eval` is a question, and Lean answers in **Lean messages**. All these numbers are natural: no negatives and no fractions.","notas":{"2":"It's **integer division**: 2 goes into 7 three times.","3":"`%` is the **remainder** of the division: 7 = 2 · 3 + 1.","4":"The natural numbers have no negatives: the subtraction stops at 0. It's called **truncated subtraction**.","5":"Dividing by 0 gives 0. It's a convention, and it doesn't break anything: the theorems that need it come with the condition that the divisor isn't 0.","6":"Natural numbers in Lean have no limit on their digits: you get 2¹⁰⁰ in full, all 31 digits."}},"archivo":"datos/trazas/01-calculator-1.json"}
 ```
 
 - `2 + 3` gives `5`, as on any calculator.
 - `7 / 2` gives `3`: it's the **quotient** of the integer division. And `7 % 2` gives `1`, the **remainder**: 7 = 2 · 3 + 1.
 - `2 - 5` gives `0`. Among the natural numbers there is no −3, so the subtraction stops at zero.
-- `10 / 0` gives `0`. Lean needs division to always give some number, and it picks 0. The theorems about division come with the condition that the divisor isn't 0, so this convention doesn't spoil any of them.
+- `10 / 0` gives `0`. Lean needs division to always give some number, and it picks 0. The theorems that need it come with the condition that the divisor isn't 0, so this convention doesn't spoil any of them.
 - `2 ^ 100` gives `1267650600228229401496703205376`, all 31 digits: natural numbers in Lean have no limit.
 
 ### 2 · The type is in charge
@@ -137,7 +137,7 @@ example : (0.1 + 0.2 : ℝ) = 0.3 := by norm_num
 :class: afondo
 ### 5 · What `#eval` can't do with the reals
 
-Rational numbers can be written down: a fraction is two integers. A real number can't always: √2 has infinitely many digits that never settle into a repeating pattern. In Mathlib, a real number is, internally, a sequence of rational numbers that get closer and closer to it (a Cauchy sequence).
+Rational numbers can be written down: a fraction is two integers. A real number can't always: √2 has infinitely many digits that never settle into a repeating pattern. In Mathlib, a real number is, internally, given by a sequence of rational numbers that get closer and closer to it (a Cauchy sequence).
 
 ```lean
 import Mathlib
@@ -148,7 +148,7 @@ example : (2 : ℝ) + 2 = 4 := by norm_num
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"Reals aren't calculated: they're proved","etiqueta":"in depth · ℝ","espera_error":true,"idea":"`#eval` writes a real number as the sequence that defines it. `decide` doesn't work with the reals: whether two reals are equal can't be decided by calculating. `norm_num` does prove it.","notas":{"1":"You can't check that two reals are equal with a finite calculation: you'd have to compare infinitely many digits."}},"archivo":"datos/trazas/01-calculator-5.json"}
+{"config":{"titulo":"With the reals, you don't calculate: you prove","etiqueta":"in depth · ℝ","espera_error":true,"idea":"`#eval` writes a real number as a sequence that defines it. `decide` doesn't work with the reals: whether two reals are equal can't be decided by calculating. `norm_num` does prove it.","notas":{"1":"You can't check that two reals are equal with a finite calculation: you'd have to compare infinitely many digits."}},"archivo":"datos/trazas/01-calculator-5.json"}
 ```
 
 - `#eval (2 : ℝ) + 2` writes `Real.ofCauchy (sorry /- 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, ... -/)`. It's the real number as a Cauchy sequence: 4, 4, 4… Lean can't give “the value” of an arbitrary real number, only the first terms of its sequence.
@@ -168,7 +168,7 @@ The three major proof assistants have natural numbers with integer division and 
 | Answer | `(3, 0)` | `= (3, 0) : nat * nat` | `"(3, 0)" :: "nat × nat"` |
 | Prove 7 / 2 = 3 | `example : 7 / 2 = 3 := by decide` | `Example e : 7 / 2 = 3. Proof. reflexivity. Qed.` | `lemma "(7::nat) div 2 = 3" by simp` |
 
-In Rocq you first need `Require Import Arith.` to use `/`. In Isabelle, integer division is written `div`, and you have to give the type, `nat`, of each number: if you only put it on one of them, Isabelle doesn't know the type of the other one and gives an error. All three make the same choice: in the natural numbers, subtraction never goes below zero.
+In Rocq you first need `Require Import Arith.` to use `/`. In Isabelle, integer division is written `div`, and you have to give the type, `nat`, once in each calculation: if you only put it in one of them, Isabelle doesn't know the type of the other one and gives an error. All three make the same choice: in the natural numbers, subtraction never goes below zero.
 :::
 
 ## Connections

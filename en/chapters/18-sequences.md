@@ -26,12 +26,12 @@ def Approaches (a : ℕ → ℝ) (L : ℝ) : Prop :=
   ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| < ε
 ```
 
-| Piece | It reads | Tactic |
+| Piece | How to read it | Tactic |
 |---|---|---|
 | `∀ ε > 0` | let ε be any positive margin | `intro ε hε` |
-| `∃ N : ℕ` | there is a term from which… | `use N` (we give it) |
-| `∀ n ≥ N` | …all the terms that follow… | `intro n hn` |
-| `\|a n - L\| < ε` | …are less than ε away from *L* | the calculation |
+| `∃ N : ℕ` | there is a term such that… | `use N` (we give it) |
+| `∀ n ≥ N` | …from there on, every term… | `intro n hn` |
+| `\|a n - L\| < ε` | …is less than ε away from *L* | the calculation |
 
 :::{important} N depends on ε
 First comes ε, and then you have to find *N*. The smaller ε is, the farther you have to go: for 1/(*n* + 1) and ε = 0.01, you need *N* = 100. The creative part of each proof is finding *N* in terms of ε; the rest is taking the quantifiers apart.
@@ -96,13 +96,13 @@ example : Approaches (fun n => 1 / ((n : ℝ) + 1)) 0 := by
 
 - The *N* comes from solving: 1/(*n* + 1) < ε ⇔ *n* + 1 > 1/ε. Taking a natural number *N* greater than 1/ε is enough.
 - It isn't obvious that such an *N* exists: that's the **Archimedean property** of the reals (there are no “infinitely large” real numbers). In Mathlib it's called `exists_nat_gt`.
-- The arrow ↑ appears because *N* and *n* are natural and ε is real (Chapter 13). `exact_mod_cast` moves *N* ≤ *n* from the natural numbers to the reals.
-- `div_lt_iff₀` is the rule for moving a positive denominator to the other side by multiplying: *a*/*c* < *b* ⇔ *a* < *b* · *c*. The `₀` in the name tells you it works in ordered fields, with the condition *c* > 0.
+- The arrow ↑ appears because *N* and *n* are natural numbers and ε is real (Chapter 13). `exact_mod_cast` moves *N* ≤ *n* from the natural numbers to the reals.
+- `div_lt_iff₀` is the rule for moving a positive denominator to the other side by multiplying: *a*/*c* < *b* ⇔ *a* < *b* · *c*. The `₀` in the name marks the lemmas for structures with a zero, like fields, and that's why there's a condition: *c* > 0.
 - It's the longest proof so far, but each line is a step you'd write on the board. The hard part is choosing *N*; everything else is inequalities.
 
 ### 3 · The limit of a sum
 
-You use the rule “the limit of the sum is the sum of the limits” without thinking. Its proof has a trick that shows up all over analysis: splitting up the margin, ε/2 for each term.
+You use the rule “the limit of the sum is the sum of the limits” without thinking. Its proof has a trick that shows up all over analysis: splitting up the margin, ε/2 for each sequence.
 
 ```lean
 import Mathlib
@@ -193,7 +193,7 @@ theorem limit_unique (a : ℕ → ℝ) (L M : ℝ) (hL : Approaches a L) (hM : A
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"You can't be close to two places","etiqueta":"in depth · uniqueness · by contradiction","idea":"If *L* ≠ *M*, you take as the margin half the distance between them. A term far enough along would be within that half of both *L* and *M*, and by the triangle inequality *L* and *M* would be closer than their own distance. Absurd.","notas":{"1":"We suppose *L* ≠ *M*. We have to reach `False`.","2":"Then their distance |*L* − *M*| is positive.","3":"The margin: half that distance. *a* gets closer to *L* than that from *N*₁ onward…","4":"…(and half of a positive number is positive)…","5":"…and to *M* from *N*₂ onward.","6":"(The same for the second margin.)","7":"Term number max(*N*₁, *N*₂) is close to *L*…","8":"…and close to *M*.","9":"Triangle inequality: |*L* − *M*| ≤ |*L* − *aₙ*| + |*aₙ* − *M*|.","10":"We flip `e₁`: |*L* − *aₙ*| < |*L* − *M*|/2.","11":"Adding: |*L* − *M*| < |*L* − *M*|. Absurd."}},"archivo":"datos/trazas/18-sequences-5.json"}
+{"config":{"titulo":"You can't be close to two places","etiqueta":"in depth · uniqueness · by contradiction","idea":"If *L* ≠ *M*, you take as the margin half the distance between them. A term far enough along would be within that half of both *L* and *M*, and by the triangle inequality the distance between *L* and *M* would be less than itself. That's a contradiction.","notas":{"1":"We suppose *L* ≠ *M*. We have to reach `False`.","2":"Then the distance between them, |*L* − *M*|, is positive.","3":"The margin: half that distance. From *N*₁ onward, *a* is closer than that to *L*…","4":"…(and half of a positive number is positive)…","5":"…and to *M* from *N*₂ onward.","6":"(The same for the second margin.)","7":"Term number max(*N*₁, *N*₂) is close to *L*…","8":"…and close to *M*.","9":"Triangle inequality: |*L* − *M*| ≤ |*L* − *aₙ*| + |*aₙ* − *M*|.","10":"We flip `e₁`: |*L* − *aₙ*| < |*L* − *M*|/2.","11":"Adding: |*L* − *M*| < |*L* − *M*|. A contradiction."}},"archivo":"datos/trazas/18-sequences-5.json"}
 ```
 
 The proof is by contradiction (Chapter 8): you suppose *L* ≠ *M* and look for a contradiction. The margin is a clever choice, *d*/2, where *d* = |*L* − *M*| is the distance between the two supposed limits.
@@ -243,7 +243,7 @@ lemma const_seq: "(\<lambda>n. (5::real)) \<longlonglongrightarrow> 5"
   done
 ```
 
-All three use the same definition, the one by Cauchy and Weierstrass. In Rocq it's called `Un_cv` and it measures the distance with `R_dist`; the proof is the one in Lean, step by step: ε, *N* = 0, *n*, and the calculation 5 − 5 = 0. In Isabelle, `⟶` (in the file, `\<longlonglongrightarrow>`) is the limit of a sequence, and the rule `LIMSEQ_I` turns it into ε-*N*; then `simp` does the calculation and finds the *N* on its own.
+All three use the same definition, the one by Cauchy and Weierstrass. In Rocq it's called `Un_cv` and it measures the distance with `R_dist`; the proof is the one in Lean, step by step: ε, *N* = 0, *n*, and the calculation 5 − 5 = 0. In Isabelle, the long arrow (in the file, `\<longlonglongrightarrow>`) is the limit of a sequence, and the rule `LIMSEQ_I` turns it into ε-*N*; then `simp` does the calculation and finds the *N* on its own.
 :::
 
 ## Connections
@@ -263,11 +263,11 @@ A function is continuous if, as *x* gets close to *a*, *f*(*x*) gets close to *f
 
 2. **Adding 1.** If *a* tends to *L*, prove that *aₙ* + 1 tends to *L* + 1. Hint: the same *N* works; rewrite *aₙ* + 1 − (*L* + 1) as *aₙ* − *L*.
 
-3. **The double.** If *a* tends to *L*, prove that 2*aₙ* tends to 2*L*. What margin do you ask *a* for?
+3. **Doubling.** If *a* tends to *L*, prove that 2*aₙ* tends to 2*L*. What margin do you ask *a* for?
 
 4. **A specific N.** For 1/(*n* + 1) and ε = 0.01, does *N* = 100 work? Check with `norm_num` that 1/(100 + 1) < 0.01.
 
-5. **Moving over one place.** If *a* tends to *L*, prove that *aₙ*₊₁ also tends to *L*.
+5. **Shifting by one.** If *a* tends to *L*, prove that *aₙ*₊₁ also tends to *L*.
 
 6. **With Mathlib.** Which theorem in Mathlib says that 1/(*n* + 1) tends to 0? Use it with `exact`.
 
@@ -326,5 +326,5 @@ A function is continuous if, as *x* gets close to *a*, *f*(*x*) gets close to *f
      have h := hN n hn
      rwa [show -a n - -L = -(a n - L) by ring, abs_neg]
    ```
-8. `tendsto_nhds_unique : Tendsto f l (𝓝 a) → Tendsto f l (𝓝 b) → a = b`, with `[T2Space X]` (a Hausdorff space: two different points have disjoint neighborhoods) and `[l.NeBot]` (the filter isn't trivial). The reals satisfy both.
+8. `tendsto_nhds_unique : Tendsto f l (𝓝 a) → Tendsto f l (𝓝 b) → a = b`, with `[T2Space X]` (a Hausdorff space: two different points have disjoint neighborhoods) and `[l.NeBot]` (the filter isn't trivial). Both hold here: ℝ is a Hausdorff space, and `atTop` on ℕ isn't trivial.
 ::::

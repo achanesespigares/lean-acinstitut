@@ -9,7 +9,7 @@ subtitle: When a function doesn't repeat, when it reaches everything, and when y
 
 ## Starting point
 
-In high school, functions are formulas with a graph: *f*(*x*) = 2*x* + 1 is a line, *f*(*x*) = *x*² a parabola. And some of them are said to “have an inverse”: the line does (from *y* = 2*x* + 1, solving for *x*, *x* = (*y* − 1)/2), the parabola doesn't, because *x*² = 4 has two solutions.
+In high school, functions are formulas with a graph: *f*(*x*) = 2*x* + 1 is a line and *f*(*x*) = *x*² is a parabola. And some of them are said to “have an inverse”: the line does (solve *y* = 2*x* + 1 for *x* and you get *x* = (*y* − 1)/2), but the parabola doesn't, because *x*² = 4 has two solutions.
 
 Behind that are two questions that have nothing to do with graphs. Can two different values of *x* go to the same *y*? If they can't, the function is **injective**. Does the function reach every possible value of *y*? If it does, it's **surjective**. And if it does both, it's **bijective**: then, and only then, you can undo it.
 
@@ -19,7 +19,7 @@ How do you write “injective” and “surjective” in Lean? How do you prove 
 
 ## The idea
 
-Both definitions are a sentence with quantifiers, and you prove them with the tools from Part II:
+Both definitions are sentences with quantifiers, and you prove them with the tools from Part II:
 
 | Property | Definition in Mathlib | In words | To prove it |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Both definitions are a sentence with quantifiers, and you prove them with the to
 | `Function.Surjective f` | ∀ *b*, ∃ *a*, *f a* = *b* | every *b* has something that reaches it | `intro y` and `use` the candidate |
 | `Function.Bijective f` | injective ∧ surjective | both things | `constructor` |
 
-:::{important} What changes is where it starts and where it lands
+:::{important} What changes is the domain and the codomain
 The same formula can be injective or not depending on where it lives. *x*² isn't injective in ℤ (1 and −1 go to 1), but it is in ℕ. 2*n* is surjective in ℝ, but not in ℕ (nothing reaches 1). That's why in Lean you always write the type: `fun x : ℤ => x ^ 2`.
 :::
 
@@ -70,11 +70,11 @@ example : ¬ Function.Injective (fun x : ℤ => x ^ 2) := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"Two that go to the same place","etiqueta":"¬ Injective · counterexample","idea":"“Not injective” is a negation: you assume it is and reach something absurd. A counterexample provides the absurdity: 1² = (−1)², so injectivity would force 1 = −1.","notas":{"1":"You assume that *x*² is injective. You have to reach `False`.","2":"You apply `h` to 1 and −1. First you have to give it the proof that they go to the same place…","3":"…1² = (−1)², which `norm_num` checks. You get `h1 : 1 = -1`.","4":"And 1 = −1 is false."}},"archivo":"datos/trazas/17-injective-2.json"}
+{"config":{"titulo":"Two that go to the same place","etiqueta":"¬ Injective · counterexample","idea":"“Not injective” is a negation: you assume it is and reach a contradiction. A counterexample provides it: 1² = (−1)², so injectivity would force 1 = −1.","notas":{"1":"You assume that *x*² is injective. You have to reach `False`.","2":"You apply `h` to 1 and −1. First you have to give it the proof that they go to the same place…","3":"…1² = (−1)², which `norm_num` checks. You get `h1 : 1 = -1`.","4":"And 1 = −1 is false."}},"archivo":"datos/trazas/17-injective-2.json"}
 ```
 
-- “It isn't injective” is `¬ Function.Injective …`, that is, “if it were injective, there would be something absurd” (Chapter 8). That's why it starts with `intro h`.
-- The values *a*₁ and *a*₂ in the definition go between ⦃ ⦄: they're implicit, Lean infers them. To give them by hand you write `@h 1 (-1)`. The third argument is the proof that 1² = (−1)².
+- “It isn't injective” is `¬ Function.Injective …`, that is, “if it were injective, there would be a contradiction” (Chapter 8). That's why it starts with `intro h`.
+- The values *a*₁ and *a*₂ in the definition go between ⦃ ⦄: they're implicit, so Lean infers them. To give them by hand you write `@h 1 (-1)`. The third argument is the proof that 1² = (−1)².
 - With that, `h1 : 1 = -1`, and `norm_num` knows it's false.
 - The same pattern works for any “not injective”: find two different values with the same image.
 
@@ -100,12 +100,12 @@ example : ¬ Function.Surjective (fun n : ℕ => 2 * n) := by
 ```
 
 - Surjective is a ∀ followed by a ∃: `intro y` and then `use` with the candidate (Chapter 9).
-- You find the candidate the same way as on the board: solving *f*(*x*) = *y* for *x*. Lean doesn't look for it; we give it.
+- You find the candidate the same way as on the board: solving *f*(*x*) = *y* for *x*. Lean doesn't look for it; it's up to us to give it.
 - To see that 2*n* isn't surjective in ℕ, you choose a value it doesn't reach, 1, and take the ∃ apart with `obtain`. `2 * n = 1` is impossible in the natural numbers, and `omega` knows it.
 
 ### 4 · Composing functions
 
-If *f* goes from α to β and *g* from β to γ, the composition *g* ∘ *f* goes from α to γ: first *f*, then *g*. Does it keep injectivity?
+If *f* goes from α to β and *g* from β to γ, the composition *g* ∘ *f* goes from α to γ: first *f*, then *g*. Is injectivity preserved?
 
 ```lean
 import Mathlib
@@ -119,7 +119,7 @@ example {α β γ : Type} (f : α → β) (g : β → γ) (hf : Function.Injecti
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"The composition of injective functions is injective","etiqueta":"∘ · apply","idea":"From *g*(*f a*) = *g*(*f b*), the injectivity of *g* gives *f a* = *f b*, and that of *f* gives *a* = *b*. With `apply` you reason backward, from the goal.","notas":{"1":"`h : (g ∘ f) a = (g ∘ f) b`. The goal: *a* = *b*.","2":"Since *f* is injective, *f a* = *f b* is enough.","3":"Since *g* is injective, *g*(*f a*) = *g*(*f b*) is enough.","4":"And that's `h`: (*g* ∘ *f*) *a* is, by definition, *g*(*f a*)."}},"archivo":"datos/trazas/17-injective-4.json"}
+{"config":{"titulo":"The composition of injective functions is injective","etiqueta":"∘ · apply","idea":"From *g*(*f a*) = *g*(*f b*), the injectivity of *g* gives *f a* = *f b*, and the injectivity of *f* gives *a* = *b*. With `apply` you reason backward, from the goal.","notas":{"1":"`h : (g ∘ f) a = (g ∘ f) b`. The goal: *a* = *b*.","2":"Since *f* is injective, *f a* = *f b* is enough.","3":"Since *g* is injective, *g*(*f a*) = *g*(*f b*) is enough.","4":"And that's `h`: (*g* ∘ *f*) *a* is, by definition, *g*(*f a*)."}},"archivo":"datos/trazas/17-injective-4.json"}
 ```
 
 - `{α β γ : Type}` says that the proof holds for any three types: you don't need to know what they are or what *f* and *g* do, only that they're injective.
@@ -192,12 +192,12 @@ lemma inj_double: "inj (\<lambda>x::int. 2 * x + 1)"
   done
 ```
 
-The definition is the same in all three: if the images match, so do the values. In Rocq, `Injective` comes from the library `FinFun`, and `lia` (Rocq's `omega`) solves it without having to apply the function first. In Isabelle it's called `inj`; the rule `injI` takes the two values and the hypothesis, and `simp` solves it. In the file, the λ of the function is written `\<lambda>`.
+The definition is the same in all three: if the images match, so do the values. In Rocq, `Injective` comes from the library `FinFun`, and `intros` already applies the function, so `lia` (Rocq's `omega`) can solve it right away. In Isabelle it's called `inj`; the rule `injI` takes the two values and the hypothesis, and `simp` solves it. In the file, the λ of the function is written `\<lambda>`.
 :::
 
 ## Connections
 
-- Injective is a ∀ with a → (Chapters 6 and 9); surjective, a ∀ with a ∃ (Chapter 9); “not injective” and “not surjective” are negations (Chapter 8).
+- Injective is a ∀ with a → (Chapters 6 and 9); surjective is a ∀ with a ∃ (Chapter 9); “not injective” and “not surjective” are negations (Chapter 8).
 - `funext` is the extensionality of Chapter 16 for functions.
 - The inverse of a bijective function is what Chapter 27 uses: decrypting in RSA is the inverse of encrypting, and proving it means proving that their composition is the identity.
 - Chapter 18 works with functions from ℕ to ℝ: sequences.
@@ -218,7 +218,7 @@ A function from ℕ to ℝ is an infinite list of numbers: *a*₀, *a*₁, *a*�
 
 5. **With reals.** Prove that `fun x : ℝ => 3 * x - 2` is injective.
 
-6. **Composing surjective functions.** Prove that if *f* and *g* are surjective, so is *g* ∘ *f*. Hint: `intro z`, two `obtain` and `use x`.
+6. **Composing surjective functions.** Prove that if *f* and *g* are surjective, so is *g* ∘ *f*. Hint: `intro z`, two `obtain`s and `use x`.
 
 ::::{div}
 :class: afondo

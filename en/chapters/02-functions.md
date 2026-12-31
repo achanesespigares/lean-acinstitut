@@ -163,7 +163,7 @@ Lean answers with an error: *fail to show termination for bad*. It explains that
 
 It isn't being fussy. If Lean accepted `bad`, you could deduce that `bad 0 = bad 0 + 1` and, subtracting `bad 0` from both sides, that 0 = 1. With a single definition like that, you could prove anything, and the proof assistant would be useless.
 
-That's why, for Lean, every function has to **terminate**. With `fac` and `sumTo` it checks this by itself, because each call is on a smaller number. In harder cases, you have to give it the proof that the function terminates.
+That's why, in Lean, every function you define with a plain `def` has to **terminate**. With `fac` and `sumTo` it checks this by itself, because each call is on a smaller number. In harder cases, you have to give it the proof that the function terminates.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -205,19 +205,19 @@ fun fac :: "nat => nat" where
 value "fac 5"        (* "120" :: "nat" *)
 ```
 
-All three keep ordinary definitions separate from recursive ones: in Rocq they're `Definition` and `Fixpoint`, and in Isabelle, `definition` and `fun`. Rocq and Isabelle write “the number after *m*” as `S m` and `Suc n`, and Lean writes it as `n + 1`. And all three check that the recursion terminates: when it accepts `fac`, Isabelle writes *Found termination order*.
+All three keep ordinary definitions separate from recursive ones: in Rocq they're `Definition` and `Fixpoint`, and in Isabelle, `definition` and `fun`. Rocq and Isabelle write “the number after *n*” as `S n` and `Suc n`, and Lean writes it as `n + 1`. And all three check that the recursion terminates: when it accepts `fac`, Isabelle writes *Found termination order*.
 :::
 
 ## Connections
 
 - In the Python book, `def double(n): return 2 * n` defined something you could only run. Here you can also reason with what it says.
 - `fun n => n * n` is Python's `lambda n: n * n` and Julia's `x -> x^2`.
-- Recursion case by case, `| 0 => … | n + 1 => …`, is the same idea as **induction**: you say what happens at 0 and how to get from *n* to *n* + 1. In Part III, induction will be used to prove things, just as here it's used to define them.
+- Recursion case by case, `| 0 => … | n + 1 => …`, is the same idea as **induction**: you say what happens at 0 and how to get from *n* to *n* + 1. In Part III, you'll use induction for proofs, just as here you use recursion for definitions.
 - The type `ℕ → ℕ` of a function will be back in Part V, where proofs have types too.
 
 ## What is still missing
 
-`sumTo 100` gives 5050, and `sumTo 10` gives 55. In both cases, 2 · `sumTo n` = *n* · (*n* + 1). Does it happen with every number? Calculating them one by one would never end, and `ring` doesn't work, because `sumTo` is recursive.
+`sumTo 100` gives 5050, and `sumTo 10` gives 55. In both cases, 2 · `sumTo n` = *n* · (*n* + 1). Is that true for every number? Checking them one by one would never end, and `ring` doesn't work, because `sumTo` is recursive.
 
 To prove it you need two things: to know how to write a precise statement about all numbers, and a way of reasoning that reaches them all. The first is the subject of the next chapter, **Propositions and proofs**. The second, induction, comes in Part III.
 
@@ -237,7 +237,7 @@ To prove it you need two things: to know how to write a precise statement about 
 
 ::::{div}
 :class: afondo
-7. **A 0 = 1 that never arrives.** If Lean accepted `def bad (n : ℕ) : ℕ := bad n + 1`, why could you prove 0 = 1?
+7. **A 0 = 1 that never arrives.** If Lean accepted `def bad (n : ℕ) : ℕ := bad n + 1`, why would you be able to prove 0 = 1?
 
 8. **Another tactic.** In `double_is_sum`, change `ring` to `omega`. Does it still work?
 ::::
