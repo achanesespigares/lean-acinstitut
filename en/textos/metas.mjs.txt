@@ -1,0 +1,139 @@
+# widgets/metas.mjs · una frase por línea: español⟹inglés. Los trozos son del código fuente tal cual, espacios incluidos.
+# Los nombres de los botones y de los paneles son los que cuenta el capítulo 0: Step ▶, Play, Proof, Goals panel, Lean messages…
+# ── La plantilla ──
+<span>Prueba</span><span class="lm-donde">al empezar</span>⟹<span>Proof</span><span class="lm-donde">at the start</span>
+aria-label="Código de Lean"⟹aria-label="Lean code"
+<span>Panel de metas</span>⟹<span>Goals panel</span>
+>Antes de la táctica<⟹>Before the tactic<
+>Ahora<⟹>Now<
+<p class="lm-micro">Mensajes de Lean</p>⟹<p class="lm-micro">Lean messages</p>
+aria-label="Paso anterior"⟹aria-label="Previous step"
+>Paso ▶</button>⟹>Step ▶</button>
+>Reproducir</button>⟹>Play</button>
+>Reiniciar</button>⟹>Restart</button>
+title="Pantalla completa para proyectar en clase (tecla F)">Proyectar<⟹title="Full screen, for showing it in class (F key)">Present<
+title="Abre esta misma prueba en el editor de Lean en el navegador (live.lean-lang.org)">Lean real ↗<⟹title="Opens this same proof in the Lean editor in your browser (live.lean-lang.org)">Real Lean ↗<
+> Modo predicción<⟹> Prediction mode<
+→ paso · ← atrás · P reproducir · Inicio reiniciar · F proyectar · Esc salir⟹→ step · ← back · P play · Home restart · F present · Esc exit
+# ── Qué hace cada táctica (la frase sigue a su nombre: «intro n introduces…») ──
+"introduce lo que hay a la izquierda de la flecha como hipótesis, con el nombre que le das, y la meta pasa a ser lo de la derecha."⟹"introduces what's to the left of the arrow as a hypothesis, with the name you give it, and the goal becomes what's on the right."
+"introduce todas las hipótesis que puede."⟹"introduces all the hypotheses it can."
+"da exactamente la prueba de la meta: un término cuyo tipo es justo lo que se pide."⟹"gives exactly the proof of the goal: a term whose type is just what's asked for."
+"usa un resultado cuya conclusión encaja con la meta; lo que queda por demostrar son sus premisas."⟹"uses a result whose conclusion fits the goal; what's left to prove is its premises."
+"reescribe: cambia el lado izquierdo de la igualdad por el derecho allí donde aparezca."⟹"rewrites: it changes the left side of the equality into the right side wherever it appears."
+"reescribe solo una de las apariciones: la que dice el número."⟹"rewrites only one of the occurrences: the one the number says."
+"sustituye una variable por su valor en todo el panel y quita la hipótesis."⟹"replaces a variable with its value everywhere in the panel and removes the hypothesis."
+"reescribe con una igualdad."⟹"rewrites with an equality."
+"simplifica con las reglas de simplificación que conoce Lean (y las que le des)."⟹"simplifies with the simplification rules that Lean knows (and the ones you give it)."
+"parte la meta en sus piezas: para un «y», hay que demostrar cada lado por separado."⟹"splits the goal into its pieces: for an “and”, you have to prove each side separately."
+"cierra la meta porque los dos lados son iguales por definición."⟹"closes the goal because the two sides are equal by definition."
+"deja que Lean lo compruebe calculando: sirve para afirmaciones que se pueden decidir haciendo la cuenta."⟹"lets Lean check it by calculating: it works for statements you can decide by doing the calculation."
+"hace las cuentas con números y cierra lo que queda."⟹"does the calculations with numbers and closes what's left."
+"demuestra igualdades de anillos conmutativos: desarrolla los dos lados y comprueba que coinciden."⟹"proves equalities in commutative rings: it expands both sides and checks that they match."
+"combina las desigualdades lineales de las hipótesis para llegar a la meta."⟹"combines the linear inequalities in the hypotheses to get to the goal."
+"funciona como linarith, pero además multiplica las hipótesis entre sí."⟹"works like linarith, but it also multiplies the hypotheses by each other."
+"demuestra que algo es positivo (o no negativo) mirando cómo está construido."⟹"proves that something is positive (or nonnegative) by looking at how it's built."
+"resuelve aritmética lineal con enteros y naturales."⟹"solves linear arithmetic with integers and natural numbers."
+"demuestra la afirmación por inducción: un caso base y un paso inductivo, cada uno con su meta."⟹"proves the statement by induction: a base case and an inductive step, each with its own goal."
+"separa los casos posibles de una hipótesis."⟹"separates the possible cases of a hypothesis."
+"desmonta una hipótesis en sus piezas: un «y» en dos hipótesis, un «o» en dos casos, un «existe» en el objeto y su propiedad."⟹"takes a hypothesis apart into its pieces: an “and” into two hypotheses, an “or” into two cases, a “there exists” into the object and its property."
+"desmonta una hipótesis en sus piezas y les pone nombre."⟹"takes a hypothesis apart into its pieces and names them."
+"da el testigo de un «existe»: la meta pasa a ser que ese valor cumple la propiedad."⟹"gives the witness of a “there exists”: the goal becomes that this value satisfies the property."
+"es intro con patrones: supone y, a la vez, desmonta lo que supone (un «y», un «o»…)."⟹"is intro with patterns: it assumes and, at the same time, takes apart what it assumes (an “and”, an “or”…)."
+"parte la prueba en dos casos: la condición se cumple, o no se cumple."⟹"splits the proof into two cases: the condition holds, or it doesn't."
+"elige demostrar el lado izquierdo del «o»."⟹"chooses to prove the left side of the “or”."
+"elige demostrar el lado derecho del «o»."⟹"chooses to prove the right side of the “or”."
+"cambia la meta por False: si se llega a una contradicción, cualquier cosa queda demostrada."⟹"changes the goal to False: if you get to a contradiction, anything is proved."
+"encuentra entre las hipótesis una contradicción y cierra la meta."⟹"finds a contradiction among the hypotheses and closes the goal."
+"supone lo contrario de la meta como hipótesis; ahora hay que llegar a False."⟹"assumes the opposite of the goal as a hypothesis; now you have to get to False."
+"(aquí, push Not) empuja la negación hacia dentro hasta que desaparece: ¬(a ≤ b) pasa a b < a, ¬(p ∧ q) pasa a p → ¬q…"⟹"(here, push Not) pushes the negation inward until it disappears: ¬(a ≤ b) becomes b < a, ¬(p ∧ q) becomes p → ¬q…"
+"empuja la negación hacia dentro: ¬∀ pasa a ∃¬, ¬(a ≤ b) pasa a b < a…"⟹"pushes the negation inward: ¬∀ becomes ∃¬, ¬(a ≤ b) becomes b < a…"
+"demuestra un resultado intermedio y lo añade como hipótesis."⟹"proves an intermediate result and adds it as a hypothesis."
+"simplifica la meta y la hipótesis indicada con simp, y cierra si las dos coinciden."⟹"simplifies the goal and the hypothesis you name with simp, and closes the goal if the two match."
+"simplifica solo lo que es cierto por definición; con only y sin reglas, aplica las funciones que aún están sin aplicar."⟹"simplifies only what's true by definition; with only and no rules, it applies the functions that haven't been applied yet."
+"como exact, pero arreglando las conversiones de tipo (↑): un hecho sobre naturales sirve para la misma afirmación en los reales."⟹"works like exact, but it takes care of the type conversions (↑): a fact about natural numbers works for the same statement in the reals."
+"reescribe y después cierra con una hipótesis que ya coincide con la meta."⟹"rewrites and then closes with a hypothesis that now matches the goal."
+"pone nombre a una expresión y la sustituye por ese nombre en todo el panel."⟹"gives a name to an expression and replaces it with that name everywhere in the panel."
+"construye la prueba dejando huecos (?_), que pasan a ser las metas que quedan."⟹"builds the proof leaving holes (?_), which become the goals that are left."
+"dice en voz alta cuál es la meta (y Lean comprueba que coincide)."⟹"says out loud what the goal is (and Lean checks that it matches)."
+"encadena igualdades o desigualdades paso a paso, cada una con su justificación."⟹"chains equalities or inequalities step by step, each with its justification."
+"despliega una definición."⟹"unfolds a definition."
+"aplica una hipótesis general a un caso concreto."⟹"applies a general hypothesis to a specific case."
+"quita denominadores (sabiendo que no son cero)."⟹"clears denominators (knowing that they aren't zero)."
+"demuestra propiedades de funciones (continua, derivable…) descomponiéndolas en piezas que ya conoce: sumas, productos, composiciones."⟹"proves properties of functions (continuous, differentiable…) by breaking them down into pieces it already knows: sums, products, compositions."
+"pone los dos lados en forma normal (desarrollados y ordenados) sin exigir que coincidan."⟹"puts both sides in normal form (expanded and ordered) without requiring them to match."
+"comprueba que la meta es la combinación indicada de hipótesis: resta y deja el resto a ring."⟹"checks that the goal is the combination of hypotheses you give: it subtracts and leaves the rest to ring."
+"como ring, pero sin suponer que el producto conmuta."⟹"works like ring, but without assuming that the product commutes."
+"reduce una desigualdad entre expresiones parecidas a desigualdades entre sus piezas."⟹"reduces an inequality between similar expressions to inequalities between their pieces."
+"mueve las conversiones de tipo (↑) hacia dentro: ↑(k + 1) pasa a ser ↑k + 1."⟹"moves the type conversions (↑) inward: ↑(k + 1) becomes ↑k + 1."
+"para demostrar que dos funciones o conjuntos son iguales, toma un elemento cualquiera."⟹"proves that two functions or sets are equal by taking an arbitrary element."
+"para demostrar que dos funciones son iguales, toma un valor cualquiera."⟹"proves that two functions are equal by taking an arbitrary value."
+"cierra metas sencillas."⟹"closes simple goals."
+"busca entre las hipótesis una que sea justo la meta."⟹"looks among the hypotheses for one that is exactly the goal."
+"deja la meta sin demostrar: Lean lo acepta, pero avisa."⟹"leaves the goal unproved: Lean accepts it, but gives you a warning."
+"pone nombre a las variables inaccesibles (las de la cruz ✝)."⟹"names the inaccessible variables (the ones with the dagger ✝)."
+"busca en Mathlib un teorema que cierre la meta tal cual, con las hipótesis que hay. Si lo encuentra, cierra la meta y escribe en <b>Mensajes de Lean</b> la línea que puedes copiar en su lugar."⟹"searches Mathlib for a theorem that closes the goal as it is, with the hypotheses there are. If it finds one, it closes the goal and writes in <b>Lean messages</b> the line you can copy in its place."
+"busca en Mathlib teoremas cuya conclusión encaje con la meta. Si uno la cierra, lo dice; si no, propone los que dejan metas pendientes."⟹"searches Mathlib for theorems whose conclusion fits the goal. If one closes it, it says so; if not, it suggests the ones that leave goals to prove."
+"simplifica como simp y, además, escribe en <b>Mensajes de Lean</b> qué reglas ha usado, con un simp only que puedes copiar."⟹"simplifies like simp and also writes in <b>Lean messages</b> which rules it has used, with a simp only you can copy."
+"busca igualdades de Mathlib con las que reescribir la meta y las propone, cada una con la meta que dejaría."⟹"looks for equalities in Mathlib that could rewrite the goal and suggests them, each with the goal it would leave."
+"aplica la táctica que va detrás a todas las metas abiertas, no solo a la primera."⟹"applies the tactic that comes after it to every open goal, not only to the first."
+"repite la táctica mientras funcione; con repeat', también en las metas nuevas que van apareciendo."⟹"repeats the tactic for as long as it works; with repeat', on the new goals that come up too."
+"prueba las tácticas de la lista, en orden, y se queda con la primera que funciona."⟹"tries the tactics on the list, in order, and keeps the first one that works."
+"intenta la táctica; si falla, no pasa nada y sigue adelante."⟹"attempts the tactic; if it fails, no harm done, and it carries on."
+"hace la cuenta como decide, pero compilada y ejecutada fuera del núcleo: mucho más rápido, a cambio de confiar en el compilador (un axioma más)."⟹"does the calculation like decide, but compiled and run outside the kernel: much faster, in exchange for trusting the compiler (one more axiom)."
+"prueba varias tácticas automáticas a la vez y dice cuáles cierran la meta (🎉) y cuáles solo avanzan."⟹"tries several automatic tactics at once and says which ones close the goal (🎉) and which ones only make progress."
+# ── Qué hace cada orden ──
+"<code>#eval</code> calcula la expresión y escribe su valor."⟹"<code>#eval</code> calculates the expression and writes its value."
+"<code>#check</code> no calcula: escribe la expresión y, después de los dos puntos, su tipo."⟹"<code>#check</code> doesn't calculate: it writes the expression and, after the colon, its type."
+"<code>#print</code> enseña cómo está definido algo."⟹"<code>#print</code> shows how something is defined."
+"<code>#print axioms</code> no enseña la prueba: lista los axiomas de los que depende, siguiendo todo lo que usa hasta el fondo."⟹"<code>#print axioms</code> doesn't show the proof: it lists the axioms it depends on, following everything it uses all the way down."
+"<code>#reduce</code> simplifica la expresión desplegando las definiciones."⟹"<code>#reduce</code> simplifies the expression by unfolding the definitions."
+"<code>example</code> es una afirmación con su demostración, sin nombre."⟹"<code>example</code> is a statement with its proof, without a name."
+"<code>theorem</code> es una afirmación con nombre y su demostración."⟹"<code>theorem</code> is a statement with a name and its proof."
+"<code>def</code> define algo con nombre."⟹"<code>def</code> defines something with a name."
+# ── La carga ──
+Cargando el visualizador…⟹Loading the viewer…
+"No se ha podido cargar el visualizador ("⟹"The viewer could not be loaded ("
+"El visualizador ha fallado: "⟹"The viewer has failed: "
+Falta la traza: ejecuta herramientas/trazar.py sobre este capítulo.⟹The trace is missing: run herramientas/trazar.py on this chapter.
+"Paso a paso"⟹"Step by step"
+# ── El código y las metas ──
+p ? "línea " + p.linea : "al empezar"⟹p ? "line " + p.linea : "at the start"
+'<div class="caso">caso '⟹'<div class="caso">case '
+"meta", "metas"⟹"goal", "goals"
+"Lo que hay que demostrar"⟹"What has to be proved"
+Sin metas.⟹No goals.
+"Después de "⟹"After "
+¿Qué metas quedarán? Piénsalo y pulsa Paso ▶⟹Which goals will be left? Think about it and press Step ▶
+⚠ Meta tapada con sorry: sin demostrar.⟹⚠ Goal covered up with sorry: not proved.
+"La meta se demuestra eslabón a eslabón." : "La meta se reparte en casos, uno por rama.") + ' Pulsa <b>Paso ▶</b> para comprobarlos.</div>'⟹"The goal is proved link by link." : "The goal is split into cases, one per branch.") + ' Press <b>Step ▶</b> to check them.</div>'
+"✓ No quedan metas: demostrado." : "✓ Meta cerrada."⟹"✓ No goals left: proved." : "✓ Goal closed."
+"Sigue abierta" : "Siguen abiertas"⟹"Still open" : "Still open"
+"cadena" : "ramas"⟹"chain" : "branches"
+">línea ' + m.linea⟹">line ' + m.linea
+(todavía nada)⟹(nothing yet)
+"Paso " + k + " de " + N⟹"Step " + k + " of " + N
+"Reproducir"⟹"Play"
+"Pausa"⟹"Pause"
+"Salir de la proyección" : "Proyectar"⟹"Stop presenting" : "Present"
+# ── La explicación de cada paso ──
+"Cada línea es una orden para Lean. Pulsa <b>Paso ▶</b> y mira qué contesta Lean a cada una en <b>Mensajes de Lean</b>."⟹"Each line is a command for Lean. Press <b>Step ▶</b> and see what Lean answers to each one in <b>Lean messages</b>."
+" Lean contesta " + ms.map(m => (m.grave === "error" ? "con un error: " : m.grave === "aviso" ? "con un aviso: " : "") + "<code>" + esc(resumen(m.texto)) + "</code>").join(" y ")⟹" Lean answers " + ms.map(m => (m.grave === "error" ? "with an error: " : m.grave === "aviso" ? "with a warning: " : "") + "<code>" + esc(resumen(m.texto)) + "</code>").join(" and ")
+"Este programa no tiene tácticas ni mensajes."⟹"This program has no tactics and no messages."
+"Al empezar, Lean pone en el panel lo que hay que demostrar: " + (g === 1 ? "una meta" : g + " metas")⟹"At the start, Lean puts in the panel what has to be proved: " + (g === 1 ? "one goal" : g + " goals")
+". Encima de la raya, lo que tienes (las hipótesis); en la línea de <code>⊢</code>, lo que te piden. Pulsa <b>Paso ▶</b>."⟹". Above the line is what you have (the hypotheses); on the <code>⊢</code> line, what you're asked for. Press <b>Step ▶</b>."
+"es una táctica definida en este mismo programa, más arriba, con <code>elab</code>: Lean ejecuta el programa de su definición."⟹"is a tactic defined in this same program, further up, with <code>elab</code>: Lean runs the program in its definition."
+"es una táctica definida en este mismo programa, más arriba: Lean la sustituye por lo que dice su definición."⟹"is a tactic defined in this same program, further up: Lean replaces it with what its definition says."
+"es una táctica: cambia las metas."⟹"is a tactic: it changes the goals."
+" Con <code>?</code> al final, además, escribe en <b>Mensajes de Lean</b> cómo lo ha hecho."⟹" With <code>?</code> at the end, it also writes in <b>Lean messages</b> how it did it."
+" Con <code>at</code>, lo hace en una hipótesis en lugar de en la meta."⟹" With <code>at</code>, it works on a hypothesis instead of on the goal."
+" Con <code>&lt;;&gt;</code>, la táctica de la derecha se aplica a todas las metas que deja la de la izquierda."⟹" With <code>&lt;;&gt;</code>, the tactic on the right is applied to every goal that the one on the left leaves."
+" Lean comprobará cada eslabón por separado: si todos están bien, la meta queda demostrada. Los vemos uno a uno."⟹" Lean will check each link separately: if they're all right, the goal is proved. Let's look at them one by one."
+" Cada rama, la que empieza por <code>|</code>, trabaja un caso: si todas cierran su meta, la demostración está hecha. Las vemos una a una."⟹" Each branch, the part that starts with <code>|</code>, works on one case: if they all close their goal, the proof is done. Let's look at them one by one."
+" Pero aquí no funciona: <b>Lean marca un error</b> en esta línea y la meta sigue abierta. Lo que dice Lean está en <b>Mensajes de Lean</b>."⟹" But it doesn't work here: <b>Lean marks an error</b> on this line and the goal is still open. What Lean says is in <b>Lean messages</b>."
+" La meta desaparece del panel, pero <b>no está demostrada</b>: Lean marca la declaración con un aviso."⟹" The goal disappears from the panel, but <b>it isn't proved</b>: Lean marks the declaration with a warning."
+t += " Esta meta queda <b>demostrada</b>. " + (resto.length === 1 ? "Sigue abierta una meta" : "Siguen abiertas " + resto.length + " metas") + ": la" + (resto.length === 1 ? "" : "s") + " ves debajo.";⟹t += " This goal is <b>proved</b>. " + (resto.length === 1 ? "One goal is still open: you can see it below." : resto.length + " goals are still open: you can see them below.");
+" Esta meta queda <b>demostrada</b>, pero la prueba <b>no está completa</b>: Lean ha marcado un error más arriba."⟹" This goal is <b>proved</b>, but the proof <b>isn't complete</b>: Lean has marked an error further up."
+" <b>No queda ninguna meta: la demostración está completa.</b>" : " Esta meta queda <b>demostrada</b>."⟹" <b>There are no goals left: the proof is complete.</b>" : " This goal is <b>proved</b>."
+" Ahora hay " + plural(d, "meta", "metas") + " donde " + (a === 1 ? "había una" : "había " + a)⟹" There are now " + plural(d, "goal", "goals") + " where there " + (a === 1 ? "was one" : "were " + a)
+" Quedan " + plural(d, "meta", "metas")⟹" That leaves " + plural(d, "goal", "goals")

@@ -1,0 +1,97 @@
+# widgets/laboratorio.mjs · una frase por línea: español⟹inglés. Los trozos son del código fuente tal cual, espacios incluidos.
+# Los nombres son los que cuenta la página del laboratorio: Panel, Film, Now you try ↗, In the book →, «✓ goal closed», «splits into 2 goals»…
+# ── La plantilla ──
+aria-label="Elige una demostración"⟹aria-label="Pick a proof"
+aria-label="Demostraciones"⟹aria-label="Proofs"
+<span>Prueba</span>⟹<span>Proof</span>
+aria-label="Código de Lean"⟹aria-label="Lean code"
+aria-label="Tácticas: pulsa una para ir a ella"⟹aria-label="Tactics: press one to go to it"
+<span>Panel de metas</span>⟹<span>Goals panel</span>
+aria-label="Fotogramas: el panel después de cada táctica"⟹aria-label="Frames: the panel after each tactic"
+aria-label="Paso">⟹aria-label="Step">
+<p class="lb-micro">Mensajes de Lean</p>⟹<p class="lb-micro">Lean messages</p>
+aria-label="Paso anterior"⟹aria-label="Previous step"
+>Paso ▶</button>⟹>Step ▶</button>
+>Reproducir</button>⟹>Play</button>
+>Reiniciar</button>⟹>Restart</button>
+title="Pantalla completa para proyectar en clase (tecla F)">Proyectar<⟹title="Full screen, for showing it in class (F key)">Present<
+aria-label="Vista"⟹aria-label="View"
+>Película</button>⟹>Film</button>
+> Modo predicción<⟹> Prediction mode<
+→ paso · ← atrás · P reproducir · Inicio y Fin · V cambiar de vista · F proyectar · Esc salir⟹→ step · ← back · P play · Home and End · V change view · F present · Esc exit
+<p>¿Y si cambias una táctica? Abre esta misma demostración en el editor oficial de Lean, en el navegador, y escribe la tuya.</p>⟹<p>What if you change a tactic? Open this same proof in the official Lean editor, in your browser, and write your own.</p>
+>Ahora inténtalo tú ↗<⟹>Now you try ↗<
+>En el libro →<⟹>In the book →<
+# ── La carga y el índice ──
+Cargando el laboratorio…⟹Loading the lab…
+"No se ha podido cargar el laboratorio ("⟹"The lab could not be loaded ("
+<span class="lb-af">A fondo</span>⟹<span class="lb-af">In depth</span>
+" · A fondo"⟹" · In depth"
+"Aviso: el editor oficial usa ahora " + I.editor.lean + " y el libro " + I.editor.libro + ". Alguna demostración podría comportarse allí de otra forma."⟹"Note: the official editor now uses " + I.editor.lean + ", and the book " + I.editor.libro + ". Some proofs may behave differently there."
+"No se ha podido cargar esta demostración ("⟹"This proof could not be loaded ("
+"Paso a paso"⟹"Step by step"
+"Este programa tiene un error a propósito. Ábrelo en el editor oficial de Lean, en el navegador, y arréglalo."⟹"This program has an error on purpose. Open it in the official Lean editor, in your browser, and fix it."
+"¿Y si cambias una orden? Abre este mismo programa en el editor oficial de Lean, en el navegador, y prueba las tuyas."⟹"What if you change a command? Open this same program in the official Lean editor, in your browser, and try your own."
+"¿Y si cambias una táctica? Abre esta misma demostración en el editor oficial de Lean, en el navegador, y escribe la tuya."⟹"What if you change a tactic? Open this same proof in the official Lean editor, in your browser, and write your own."
+"En el libro: "⟹"In the book: "
+# ── La explicación de cada paso (las mismas frases que metas.mjs) ──
+"Cada línea es una orden para Lean. Pulsa <b>Paso ▶</b> y mira qué contesta Lean a cada una en <b>Mensajes de Lean</b>."⟹"Each line is a command for Lean. Press <b>Step ▶</b> and see what Lean answers to each one in <b>Lean messages</b>."
+" Lean contesta " + ms.map(m => (m.grave === "error" ? "con un error: " : m.grave === "aviso" ? "con un aviso: " : "") + "<code>" + esc(resumen(m.texto)) + "</code>").join(" y ")⟹" Lean answers " + ms.map(m => (m.grave === "error" ? "with an error: " : m.grave === "aviso" ? "with a warning: " : "") + "<code>" + esc(resumen(m.texto)) + "</code>").join(" and ")
+"Esta demostración no tiene tácticas."⟹"This proof has no tactics."
+"Al empezar, Lean pone en el panel lo que hay que demostrar: " + (g === 1 ? "una meta" : g + " metas")⟹"At the start, Lean puts in the panel what has to be proved: " + (g === 1 ? "one goal" : g + " goals")
+". Encima de la raya, lo que tienes (las hipótesis); en la línea de <code>⊢</code>, lo que te piden. Pulsa <b>Paso ▶</b>."⟹". Above the line is what you have (the hypotheses); on the <code>⊢</code> line, what you're asked for. Press <b>Step ▶</b>."
+"Siguiente táctica: <code>"⟹"Next tactic: <code>"
+"</code>. ¿Qué cambiará en el panel? Piénsalo y pulsa <b>Paso ▶</b>."⟹"</code>. What will change in the panel? Think about it and press <b>Step ▶</b>."
+"es una táctica definida en este mismo programa, más arriba, con <code>elab</code>: Lean ejecuta el programa de su definición."⟹"is a tactic defined in this same program, further up, with <code>elab</code>: Lean runs the program in its definition."
+"es una táctica definida en este mismo programa, más arriba: Lean la sustituye por lo que dice su definición."⟹"is a tactic defined in this same program, further up: Lean replaces it with what its definition says."
+"es una táctica: cambia las metas."⟹"is a tactic: it changes the goals."
+" Con <code>?</code> al final, además, escribe en <b>Mensajes de Lean</b> cómo lo ha hecho."⟹" With <code>?</code> at the end, it also writes in <b>Lean messages</b> how it did it."
+" Con <code>at</code>, lo hace en una hipótesis en lugar de en la meta."⟹" With <code>at</code>, it works on a hypothesis instead of on the goal."
+" Con <code>&lt;;&gt;</code>, la táctica de la derecha se aplica a todas las metas que deja la de la izquierda."⟹" With <code>&lt;;&gt;</code>, the tactic on the right is applied to every goal that the one on the left leaves."
+" Lean comprobará cada eslabón por separado."⟹" Lean will check each link separately."
+" Cada rama, la que empieza por <code>|</code>, trabaja un caso."⟹" Each branch, the part that starts with <code>|</code>, works on one case."
+" Pero aquí no funciona: <b>Lean marca un error</b> en esta línea y la meta sigue abierta."⟹" But it doesn't work here: <b>Lean marks an error</b> on this line and the goal is still open."
+" La meta desaparece del panel, pero <b>no está demostrada</b>."⟹" The goal disappears from the panel, but <b>it isn't proved</b>."
+" Esta meta queda <b>demostrada</b>. " + (resto.length === 1 ? "Sigue abierta una meta." : "Siguen abiertas " + resto.length + " metas.")⟹" This goal is <b>proved</b>. " + (resto.length === 1 ? "One goal is still open." : resto.length + " goals are still open.")
+" Esta meta queda <b>demostrada</b>, pero la prueba <b>no está completa</b>: Lean ha marcado un error más arriba."⟹" This goal is <b>proved</b>, but the proof <b>isn't complete</b>: Lean has marked an error further up."
+" <b>No queda ninguna meta: la demostración está completa.</b>" : " Esta meta queda <b>demostrada</b>."⟹" <b>There are no goals left: the proof is complete.</b>" : " This goal is <b>proved</b>."
+" Ahora hay " + plural(d, "meta", "metas") + " donde " + (a === 1 ? "había una" : "había " + a)⟹" There are now " + plural(d, "goal", "goals") + " where there " + (a === 1 ? "was one" : "were " + a)
+" Quedan " + plural(d, "meta", "metas")⟹" That leaves " + plural(d, "goal", "goals")
+# ── Qué cambia en un paso: las fichas y las tarjetas ──
+"por eslabones" : "por casos"⟹"by links" : "by cases"
+"tapada con sorry"⟹"covered up with sorry"
+"✓ meta cerrada"⟹"✓ goal closed"
+"se parte en " + (p.despues.length - p.antes.length + 1) + " metas"⟹"splits into " + (p.despues.length - p.antes.length + 1) + " goals"
+t: n + " cambia"⟹t: n + " changes"
+"la meta cambia"⟹"the goal changes"
+"sin cambios a la vista"⟹"no visible changes"
+<span class="lb-m mas">nueva</span>⟹<span class="lb-m mas">new</span>
+<span class="lb-m cam">cambia</span><span class="viejo">antes: ⟹<span class="lb-m cam">changes</span><span class="viejo">before: 
+<span class="lb-m menos">se va</span>⟹<span class="lb-m menos">goes</span>
+"><span class="viejo">antes: ' + pintaDif⟹"><span class="viejo">before: ' + pintaDif
+'<div class="caso">caso '⟹'<div class="caso">case '
+>Lo que hay que demostrar</p>⟹>What has to be proved</p>
+<p class="lb-micro">Antes de ⟹<p class="lb-micro">Before 
+¿Qué cambiará con <code>' + esc(p.tactica.split("\n")[0]) + "</code>? Piénsalo y pulsa Paso ▶</div>"⟹What will change with <code>' + esc(p.tactica.split("\n")[0]) + "</code>? Think about it and press Step ▶</div>"
+<p class="lb-micro">Después de ⟹<p class="lb-micro">After 
+⚠ Meta tapada con sorry: sin demostrar.⟹⚠ Goal covered up with sorry: not proved.
+"La meta se demuestra eslabón a eslabón." : "La meta se reparte en casos, uno por rama.") + " Pulsa <b>Paso ▶</b> para comprobarlos.</div>"⟹"The goal is proved link by link." : "The goal is split into cases, one per branch.") + " Press <b>Step ▶</b> to check them.</div>"
+"✓ No quedan metas: demostrado." : "✓ Meta cerrada."⟹"✓ No goals left: proved." : "✓ Goal closed."
+"Sigue abierta" : "Siguen abiertas"⟹"Still open" : "Still open"
+>y ' + plural(p.antes.length - 1, "meta más", "metas más") + " en espera</p>"⟹>and ' + plural(p.antes.length - 1, "more goal", "more goals") + " waiting</p>"
+# ── El código, la cinta y la película ──
+p ? "línea " + p.linea : "al empezar"⟹p ? "line " + p.linea : "at the start"
+data-k="0">inicio</button>⟹data-k="0">start</button>
+{ mas: "+ hip.", menos: "− hip.", cam: "cambia", cierra: "cierra", parte: "parte" }⟹{ mas: "+ hyp.", menos: "− hyp.", cam: "changes", cierra: "closes", parte: "splits" }
+"por partes…"⟹"in parts…"
+"✓ demostrado" : "✓ cerrada"⟹"✓ proved" : "✓ closed"
+"Después del paso " + i : "Al empezar"⟹"After step " + i : "At the start"
+"tras " + i : "inicio"⟹"after " + i : "start"
+"Fotograma " + k + " · tras " + nombreTactica(P[k - 1].tactica) : "Fotograma 0 · al empezar"⟹"Frame " + k + " · after " + nombreTactica(P[k - 1].tactica) : "Frame 0 · at the start"
+"meta", "metas"⟹"goal", "goals"
+>línea ' + m.linea⟹>line ' + m.linea
+(todavía nada)⟹(nothing yet)
+"Paso " + k + " de " + N⟹"Step " + k + " of " + N
+"Reproducir"⟹"Play"
+"Pausa"⟹"Pause"
+"Salir de la proyección" : "Proyectar"⟹"Stop presenting" : "Present"

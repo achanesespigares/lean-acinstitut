@@ -40,6 +40,10 @@ jobs:
           # las trazas de los visualizadores (las genera trazar.py con Lean de verdad)
           mkdir -p _build/html/datos
           cp -r datos/. _build/html/datos/
+      - name: Edición en inglés, en /en
+        run: |
+          python3 en/publica.py
+          sed -i "s#http://pre.render#${SITIO}/en#g" _build/html/en/sitemap.xml _build/html/en/robots.txt
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

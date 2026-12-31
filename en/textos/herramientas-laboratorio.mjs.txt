@@ -1,0 +1,19 @@
+# herramientas/laboratorio.mjs · escribe el índice del laboratorio. Solo cambia de dónde lee: los capítulos en inglés, en chapters/.
+# Lo que dice por pantalla es para quien mantiene el libro y se queda en español.
+"01-calculadora", "02-funciones", "03-proposiciones", "04-panel", "05-reescribir",⟹"01-calculator", "02-functions", "03-propositions", "04-goals-panel", "05-rewriting",
+"06-implicacion", "07-disyuncion", "08-negacion", "09-cuantificadores", "10-calc",⟹"06-implication", "07-disjunction", "08-negation", "09-quantifiers", "10-calc",
+"11-induccion", "12-divisibilidad", "13-desigualdades", "14-ring", "15-congruencias",⟹"11-induction", "12-divisibility", "13-inequalities", "14-ring", "15-congruences",
+"16-conjuntos", "17-inyectivas", "18-sucesiones", "19-continuidad", "20-buscar",⟹"16-sets", "17-injective", "18-sequences", "19-continuity", "20-searching",
+"21-prop-tipos", "22-universos", "23-automaticas", "24-nucleo", "25-tacticas",⟹"21-propositions-as-types", "22-universes", "23-automation", "24-kernel", "25-tactics",
+"26-fabricante", "27-rsa",⟹"26-exercise-maker", "27-rsa",
+join(RAIZ, "capitulos", nombre⟹join(RAIZ, "chapters", nombre
+"capitulos/" + slug(nombre)⟹"chapters/" + slug(nombre)
+file:\s*capitulos\/⟹file:\s*chapters\/
+# MyST quita los apóstrofos antes de hacer el identificador de un título («can't» → «cant»); en español no hay ninguno.
+titulo.toLowerCase().replace(/[^a-z0-9]+/g, "-")⟹titulo.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-")
+=no tiene traza (ejecuta npm run trazas)
+=capítulo(s), 
+=No he podido consultar la versión del editor oficial.
+=::warning::El editor oficial
+=usa la misma versión que el libro
+=: falta 
