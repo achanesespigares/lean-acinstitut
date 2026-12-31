@@ -7,7 +7,7 @@ En inglés ya está bien, salvo donde se dice. «Comprobado» = ejecutado con Le
 
 - **El editor oficial.** El libro dice que live.lean-lang.org usa «la misma versión que el libro» (capítulo 0, página del laboratorio). El 31 de diciembre de 2026 ya va por Lean 4.37.1. El laboratorio lo avisa solo; el texto, no.
 - **Capítulo 23 abre `simp`, `omega` y `decide`.** El 13 promete que abre `linarith`, el 14 que abre `ring`, y el 1 que la parte V explica `norm_num`: no salen.
-- **La cabecera de la web** desborda de 320 a 355 px, de 525 a 580 y de 640 a 875. El mapa del sitio lleva `http://pre.render` en lugar de la dirección, y las páginas dicen `<html lang="en">`.
+- **La cabecera de la web** desborda de 320 a 355 px, de 525 a 580 y de 640 a 875.
 - **El laboratorio** enseña el nombre del apartado con los acentos graves y los asteriscos de Markdown («Por qué *n* + 0 sí…»).
 
 ## Capítulo 0 · Cómo leer este libro
