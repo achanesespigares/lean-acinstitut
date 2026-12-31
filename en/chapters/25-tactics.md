@@ -116,7 +116,7 @@ example : ∃ x : ℝ, 2 * x + 1 = 8 := by
 
 ### 4 · A tactic you can extend
 
-`macro` names a tactic and says what it does in a single step. With `syntax` and `macro_rules` you separate the two things: first you declare the name, and then you keep adding **rules** to it, even in other files. That's just how the part of `get_elem_tactic` (Chapter 23) that you can extend is made: it's called `get_elem_tactic_extensible`.
+In a single step, `macro` names a tactic and says what it does. With `syntax` and `macro_rules` you separate the two things: first you declare the name, and then you keep adding **rules** to it, even in other files. The part of `get_elem_tactic` (Chapter 23) that you can extend, `get_elem_tactic_extensible`, is made just like this.
 
 ```lean
 import Mathlib
@@ -293,5 +293,5 @@ Part V ends here: we now know what a proof is (an object), where it lives (on a 
      logInfo m!"There are {n} hypotheses"
    ```
    With `(a b : ℕ) (h : a < b)`, it prints “There are 3 hypotheses”: it counts everything above the line, *a*, *b* and `h`. (You need the `(k : Nat)` so that Lean knows the 0 is a number.)
-8. The kernel would reject it. The tactic only proposes a term; at the end, the kernel checks that its type is the statement of the theorem, and if it doesn't match, it gives an error. A buggy tactic can fail, but it can't pass off a false theorem as a true one. (To get something false past the kernel you'd need a false axiom, and `#print axioms` gives it away, as in Chapter 24.)
+8. The kernel would reject it. The tactic only proposes a term; at the end, the kernel checks that its type is the statement of the theorem, and if it doesn't match, it gives an error. A buggy tactic can fail, but it can't pass off a false theorem as a true one. (To get something false past the kernel you'd need a false axiom, and `#print axioms` would give it away, as in Chapter 24.)
 ::::

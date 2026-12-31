@@ -53,7 +53,7 @@ example (a b c : ℕ) (h1 : a ∣ b) (h2 : b ∣ c) : a ∣ c := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"To divide means there is a quotient","etiqueta":"∣ · use · obtain","idea":"`a ∣ b` is “there exists *c* with *b* = *a* · *c*”. You prove it by giving the quotient, and you use it by getting the quotient out with `obtain`.","notas":{"1":"With quotient 4 that leaves `12 = 3 * 4`, which `use` checks by calculating.","2":"From `a ∣ b` you get a quotient: `hx : b = a * x`.","3":"From `b ∣ c`, another one: `hy : c = b * y`.","4":"The quotient of *c* divided by *a* will be *x* · *y*.","5":"We replace *c* and then *b* with their values.","6":"(*a* · *x*) · *y* = *a* · (*x* · *y*): associative property."}},"archivo":"datos/trazas/12-divisibility-1.json"}
+{"config":{"titulo":"“Divides” means there is a quotient","etiqueta":"∣ · use · obtain","idea":"`a ∣ b` is “there exists *c* with *b* = *a* · *c*”. You prove it by giving the quotient, and you use it by getting the quotient out with `obtain`.","notas":{"1":"With quotient 4 that leaves `12 = 3 * 4`, which `use` checks by calculating.","2":"From `a ∣ b` you get a quotient: `hx : b = a * x`.","3":"From `b ∣ c`, another one: `hy : c = b * y`.","4":"The quotient of *c* divided by *a* will be *x* · *y*.","5":"We replace *c* and then *b* with their values.","6":"(*a* · *x*) · *y* = *a* · (*x* · *y*): associative property."}},"archivo":"datos/trazas/12-divisibility-1.json"}
 ```
 
 - `(3 : ℕ) ∣ 12` has the type annotation because `∣` works for many types of numbers, and you have to say which ones you mean.
@@ -149,7 +149,7 @@ theorem infinitely_many (n : ℕ) : ∃ p, n ≤ p ∧ p.Prime := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"There is no largest prime","etiqueta":"in depth · Euclid · minFac · by_contra","idea":"*p* is the smallest prime factor of *n*! + 1. If we had *p* < *n*, it would divide *n*! and *n*! + 1, and therefore 1: absurd.","notas":{"1":"`set` gives a name to *p*, the smallest divisor of *n*! + 1 other than 1 (`minFac`).","2":"*p* is prime, because *n*! + 1 ≠ 1. That condition is proved inside the parentheses…","3":"…with *n*! > 0…","4":"…and `omega`.","5":"We propose *p* as the prime we're looking for; we already know it's prime, so only *n* ≤ *p* is left to prove.","6":"Proof by contradiction: suppose not.","7":"That is, *p* < *n*.","8":"Then *p* divides *n*! = 1 · 2 ⋯ *n*, because it's one of the factors.","9":"And *p* divides *n*! + 1, because *p* is its smallest divisor other than 1.","10":"If it divides *n*! and *n*! + 1, it divides 1.","11":"But a prime is greater than 1, and only 1 divides 1: contradiction."}},"archivo":"datos/trazas/12-divisibility-5.json"}
+{"config":{"titulo":"There is no largest prime","etiqueta":"in depth · Euclid · minFac · by_contra","idea":"*p* is the smallest prime factor of *n*! + 1. If we had *p* < *n*, it would divide *n*! and *n*! + 1, and therefore 1, which is impossible.","notas":{"1":"`set` gives a name to *p*, the smallest divisor of *n*! + 1 other than 1 (`minFac`).","2":"*p* is prime, because *n*! + 1 ≠ 1. That condition is proved inside the parentheses…","3":"…with *n*! > 0…","4":"…and `omega`.","5":"We propose *p* as the prime we're looking for; we already know it's prime, so only *n* ≤ *p* is left to prove.","6":"Proof by contradiction: suppose not.","7":"That is, *p* < *n*.","8":"Then *p* divides *n*! = 1 · 2 ⋯ *n*, because it's one of the factors.","9":"And *p* divides *n*! + 1, because *p* is its smallest divisor other than 1.","10":"If it divides *n*! and *n*! + 1, it divides 1.","11":"But a prime is greater than 1, and only 1 divides 1: contradiction."}},"archivo":"datos/trazas/12-divisibility-5.json"}
 ```
 
 Each line of the proof is a sentence of Euclid's argument:
@@ -211,7 +211,7 @@ All three define “divides” as a “there exists”, with one small differenc
 
 ## What is still missing
 
-For induction and divisibility, equalities have been enough. But *p* < *n* appeared in Euclid's proof and, in Chapter 11, *n* + 1 ≤ 2*ⁿ*. Inequalities have their own rules: you can add them, but you can't always multiply them; squaring is only sure to keep the order if the numbers are positive… How does Lean handle them, and what tactics are there for them? We'll see it in **Inequalities**.
+For induction and divisibility, equalities have been enough. But *p* < *n* appeared in Euclid's proof and, in Chapter 11, *n* + 1 ≤ 2*ⁿ*. Inequalities have their own rules: you can add them, but you can't always multiply them; squaring is only guaranteed to keep the order if the numbers are positive… How does Lean handle them, and what tactics are there for them? We'll see it in **Inequalities**.
 
 ## Exercises
 

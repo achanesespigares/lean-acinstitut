@@ -11,7 +11,7 @@ subtitle: Talking about every number, or about some number, and proving it
 
 “For every real number *x*, *x*² ≥ 0.” “There exists a natural number *n* such that *n*² = 49.” Almost every interesting statement in mathematics has one of these two expressions, or both: the **quantifiers**.
 
-We already know half of ∀: in Chapter 3, `intro n` said “let *n* be any natural number”. Two things are missing: the other half, using a hypothesis that holds for every number, and all of ∃. On the board you do it like this:
+We already know half of ∀: in Chapter 3, `intro n` said “let *n* be any natural number”. Two things are missing: the other half (using a hypothesis that holds for every number) and all of ∃. On the board, this is how you handle ∃:
 
 - To prove that something **exists**, you give an example and check it.
 - If you **know** that something exists, you give it a name and work with it: “let *k* be such that *n* = 2*k*”.
@@ -140,7 +140,7 @@ example : ¬ ∀ n : ℕ, n ≤ 10 := by
 - In `∀ n, ∃ m, m > n`, you choose the *m* **after** you know *n*, so it can depend on it: *m* = *n* + 1.
 - In `∃ n, ∀ m, m ≤ n`, the same *n* would have to work for every *m* at once. To show that it doesn't exist, you assume it does (`intro ⟨n, hn⟩`, which also takes the “there exists” apart) and use `hn` with *m* = *n* + 1.
 - `have h := hn (n + 1)` adds the specific case to the panel under a name, without removing `hn`.
-- `push Not` knows how to negate quantifiers: “it's not true that all of them satisfy *P*” becomes “there exists one that doesn't satisfy *P*”. And the other way around: “there isn't any that satisfies *P*” becomes “all of them fail to satisfy *P*”.
+- `push Not` knows how to negate quantifiers: “it's not true that all of them satisfy *P*” becomes “there exists one that doesn't satisfy *P*”. And the other way around: “there isn't one that satisfies *P*” becomes “all of them fail to satisfy *P*”.
 
 ::::{div}
 :class: afondo
@@ -188,7 +188,7 @@ example (a b : ℕ) (ha : ∃ k, a = 2 * k) (hb : ∃ k, b = 2 * k) :
 ```
 
 ```coq
-(* Rocq (Coq): the patterns [x hx] take each hypothesis apart as it comes in; exists gives the witness *)
+(* Rocq (Coq): [x hx] takes a hypothesis apart as it comes in; exists gives the witness *)
 Require Import Lia.
 Theorem sum_of_evens : forall a b : nat,
   (exists k, a = 2 * k) -> (exists k, b = 2 * k) -> exists k, a + b = 2 * k.

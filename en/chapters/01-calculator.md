@@ -56,13 +56,13 @@ What will Lean answer on each line? Think especially about the fourth and the fi
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"Calculating with natural numbers","etiqueta":"#eval · Nat","idea":"Each `#eval` is a question, and Lean answers in **Lean messages**. All these numbers are natural: no negatives and no fractions.","notas":{"2":"It's **integer division**: 2 goes into 7 three times.","3":"`%` is the **remainder** of the division: 7 = 2 · 3 + 1.","4":"The natural numbers have no negatives: the subtraction stops at 0. It's called **truncated subtraction**.","5":"Dividing by 0 gives 0. It's a convention, and it doesn't break anything: the theorems that need it come with the condition that the divisor isn't 0.","6":"Natural numbers in Lean have no limit on their digits: you get 2¹⁰⁰ in full, all 31 digits."}},"archivo":"datos/trazas/01-calculator-1.json"}
+{"config":{"titulo":"Calculating with natural numbers","etiqueta":"#eval · Nat","idea":"Each `#eval` is a question, and Lean answers in **Lean messages**. All these numbers are natural: no negatives and no fractions.","notas":{"2":"It's **integer division**: 2 goes into 7 three times.","3":"`%` is the **remainder** of the division: 7 = 2 · 3 + 1.","4":"The natural numbers have no negatives: the subtraction stops at 0. It's called **truncated subtraction**.","5":"Dividing by 0 gives 0. It's a convention, and it doesn't break anything: the theorems that would fail with 0 come with the condition that the divisor isn't 0.","6":"Natural numbers in Lean have no limit on their digits: you get 2¹⁰⁰ in full, all 31 digits."}},"archivo":"datos/trazas/01-calculator-1.json"}
 ```
 
 - `2 + 3` gives `5`, as on any calculator.
 - `7 / 2` gives `3`: it's the **quotient** of the integer division. And `7 % 2` gives `1`, the **remainder**: 7 = 2 · 3 + 1.
 - `2 - 5` gives `0`. Among the natural numbers there is no −3, so the subtraction stops at zero.
-- `10 / 0` gives `0`. Lean needs division to always give some number, and it picks 0. The theorems that need it come with the condition that the divisor isn't 0, so this convention doesn't spoil any of them.
+- `10 / 0` gives `0`. Lean needs division to always give some number, and it picks 0. The theorems that would fail with 0 come with the condition that the divisor isn't 0, so this convention doesn't spoil any of them.
 - `2 ^ 100` gives `1267650600228229401496703205376`, all 31 digits: natural numbers in Lean have no limit.
 
 ### 2 · The type is in charge
@@ -177,7 +177,7 @@ In Rocq you first need `Require Import Arith.` to use `/`. In Isabelle, integer 
 - In Python, integer division is `7 // 2`, and the remainder of −7 divided by 2 is also 1.
 - `0.1 + 0.2` doesn't give 0.3 with computer decimals in any language in the collection. In Lean, with `ℚ` or `ℝ`, it does.
 - The **remainder** `%` is the basis of divisibility and congruences, in Part III.
-- What `decide` and `norm_num` do internally is explained in Part V.
+- What `decide` does internally is explained in Part V.
 
 ## What is still missing
 

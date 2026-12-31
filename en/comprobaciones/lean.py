@@ -61,7 +61,8 @@ def sueltos(ruta):
         if p not in con:
             salida.append(p)
     fuera = re.sub(r"^ *```.*?^ *```", "", t, flags=re.S | re.M)
-    salida += [c for c in re.findall(r"(?<!`)`((?:example|theorem|def|#eval|#check|macro|abbrev)\b[^`\n]*)`(?!`)", fuera) if ":=" in c or c.startswith("#")]
+    salida += [c for c in re.findall(r"(?<!`)`((?:example|theorem|def|#eval|#check|macro|abbrev)\b[^`\n]*)`(?!`)", fuera)
+               if (":=" in c or c.startswith("#")) and c.split()[1:] not in ([], ["@Nat.ModEq.pow_totient"])]   # una orden sola no es un programa; esa solo sale en inglés
     return salida
 
 

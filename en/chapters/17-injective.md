@@ -100,7 +100,7 @@ example : ¬ Function.Surjective (fun n : ℕ => 2 * n) := by
 ```
 
 - Surjective is a ∀ followed by a ∃: `intro y` and then `use` with the candidate (Chapter 9).
-- You find the candidate the same way as on the board: solving *f*(*x*) = *y* for *x*. Lean doesn't look for it; it's up to us to give it.
+- You find the candidate the same way as on the board: solving *f*(*x*) = *y* for *x*. Lean doesn't look for it; it's up to you to give it.
 - To see that 2*n* isn't surjective in ℕ, you choose a value it doesn't reach, 1, and take the ∃ apart with `obtain`. `2 * n = 1` is impossible in the natural numbers, and `omega` knows it.
 
 ### 4 · Composing functions

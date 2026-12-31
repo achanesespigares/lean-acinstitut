@@ -9,7 +9,7 @@ subtitle: “Not” means “it would lead to a contradiction”
 
 ## Starting point
 
-How do you prove that something is **not** true? For example, that 2 + 2 is 5, that there is a natural number whose square is 2, or that √2 is a fraction. You can't check it case by case: you have to show that, if it were true, you'd end up with something impossible.
+How do you prove that something is **not** true? For example, that 2 + 2 isn't 5, that there is no natural number whose square is 2, or that √2 isn't a fraction. You can't check it case by case: you have to show that, if it were true, you'd end up with something impossible.
 
 This is **proof by contradiction**, one of the oldest proof techniques: “suppose it is; then… and that's a contradiction. So it isn't”. Euclid used it in his proof that there are infinitely many primes.
 

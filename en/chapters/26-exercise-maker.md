@@ -84,7 +84,7 @@ example : (3 : ℤ) ^ 2 - 4 * 3 * (-60) = 27 ^ 2 := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"Always a square","etiqueta":"project · discriminant · IsSquare","idea":"In Sage, the discriminants were 9, 729, 0 and 324, and one line of reasoning said it's always a square. Here that reasoning is a theorem: *b*² − 4*ac* = (*a*(*r*₁ − *r*₂))², for any choice.","notas":{"1":"The discriminant identity, expanding both sides.","2":"The discriminant is replaced with (*a*(*r*₁ − *r*₂))², using the previous theorem.","3":"Being a square means “there exists *r* with *x* = *r* · *r*”: the witness is *a*(*r*₁ − *r*₂)…","4":"…and `ring` checks that its square is *r* · *r*.","5":"The case from Sage (3, 3, −60): 9 + 720 = 729 = 27²."}},"archivo":"datos/trazas/26-exercise-maker-2.json"}
+{"config":{"titulo":"Always a square","etiqueta":"project · discriminant · IsSquare","idea":"In Sage, the discriminants were 9, 729, 0 and 324, and one line of reasoning said they would always be squares. Here that reasoning is a theorem: *b*² − 4*ac* = (*a*(*r*₁ − *r*₂))², for any choice.","notas":{"1":"The discriminant identity, expanding both sides.","2":"The discriminant is replaced with (*a*(*r*₁ − *r*₂))², using the previous theorem.","3":"Being a square means “there exists *r* with *x* = *r* · *r*”: the witness is *a*(*r*₁ − *r*₂)…","4":"…and `ring` checks that its square is *r* · *r*.","5":"The case from Sage (3, 3, −60): 9 + 720 = 729 = 27²."}},"archivo":"datos/trazas/26-exercise-maker-2.json"}
 ```
 
 - `IsSquare x` is Mathlib's definition of “*x* is a perfect square”: there exists an *r* with *x* = *r* · *r*. You prove it like any “there exists”: by giving the witness (Chapter 9).

@@ -15,7 +15,7 @@ On the board, that algebra is where most mistakes are made: a sign lost while ex
 
 ## The question
 
-Which equalities can `ring` prove, and which can't it? Why does it fail in the natural numbers with a subtraction, or with *x*/*x* = 1? What do you do with denominators? And how do you use the hypotheses in an algebraic calculation?
+Which equalities can `ring` prove, and which are beyond it? Why does it fail in the natural numbers with a subtraction, or with *x*/*x* = 1? What do you do with denominators? And how do you use the hypotheses in an algebraic calculation?
 
 ## The idea
 

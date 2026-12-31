@@ -38,7 +38,7 @@ This is what the goals panel in the Lean editor shows, and it's what the viewer 
 
 ## The viewer
 
-Below the key proofs there is a viewer. What you see isn't drawn by hand: it comes from running the proof through real Lean, with Mathlib, and saving the goals panel before and after each tactic.
+Below the key proofs there is a viewer. What you see isn't drawn by hand: it comes from running the proof through real Lean, with Mathlib, and saving the goals panel before and after each tactic. The recordings are the ones made for the original book, in Spanish: in this edition, only the names and the text in the programs have been translated.
 
 This is the first one. It proves that the square of an even number is even. You don't need to understand every tactic yet: just watch how the panel changes.
 

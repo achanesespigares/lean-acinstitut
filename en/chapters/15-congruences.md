@@ -133,7 +133,7 @@ example (a : ℤ) (h : IsCoprime a 7) : a ^ 6 ≡ 1 [ZMOD 7] := by
 {"config":{"titulo":"aᵖ⁻¹ = 1","etiqueta":"Fermat · ZMod · ZMOD","idea":"The specific case is calculated with `decide`; the general one is a theorem from Mathlib. `[Fact p.Prime]` is how you tell Lean, once and for all, that *p* is prime.","notas":{"1":"One case: 3⁶ = 729, and 729 = 104 · 7 + 1.","2":"The theorem, for every prime *p* and every *a* ≠ 0 in `ZMod p`.","3":"The version with integers: if *a* and 7 have no common factors, *a*⁶ ≡ 1 (mod 7).","4":"`norm_num` checks that 7 is prime, which the theorem requires."}},"archivo":"datos/trazas/15-congruences-4.json"}
 ```
 
-- `[Fact p.Prime]`, in brackets, is a special hypothesis: Lean looks for it on its own every time a theorem needs it. That's how `ZMod.pow_card_sub_one_eq_one` knows that *p* is prime without us having to say so.
+- `[Fact p.Prime]`, in brackets, is a special hypothesis: Lean looks for it on its own every time a theorem needs it. That's how `ZMod.pow_card_sub_one_eq_one` knows that *p* is prime without us handing it the proof.
 - The version with integers, `Int.ModEq.pow_card_sub_one_eq_one`, asks for two things: that *p* is prime (`by norm_num` checks it for 7) and that *a* and *p* are coprime (`IsCoprime a 7`).
 - There's another version, without the condition *a* ≠ 0: `ZMod.pow_card` says that *x*ᵖ = *x* for every *x* in `ZMod p`. It's the one that settles what the previous chapter left open.
 - `#check @ZMod.pow_card` → `∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (x : ZMod p), x ^ p = x`.
@@ -153,7 +153,7 @@ example (a b : ZMod 5) : (a + b) ^ 5 = a ^ 5 + b ^ 5 := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"The freshman's dream, modulo p","etiqueta":"in depth · Fact · pow_card","idea":"In `ZMod 5`, *x*⁵ = *x* for every *x*. Apply it three times and the goal becomes *a* + *b* = *a* + *b*. This is the “freshman's dream” (*a* + *b*)ᵖ = *a*ᵖ + *b*ᵖ, which is true modulo a prime.","notas":{"1":"First, that 5 is prime, in the form the theorems about `ZMod` ask for: a `Fact`.","2":"`norm_num` checks it.","3":"Three times *x*⁵ = *x*: (*a* + *b*)⁵ becomes *a* + *b*, *a*⁵ becomes *a* and *b*⁵ becomes *b*. That leaves *a* + *b* = *a* + *b*, and `rw` closes it."}},"archivo":"datos/trazas/15-congruences-5.json"}
+{"config":{"titulo":"The freshman's dream, modulo p","etiqueta":"in depth · Fact · pow_card","idea":"In `ZMod 5`, *x*⁵ = *x* for every *x*. Apply it three times and the goal becomes *a* + *b* = *a* + *b*. The statement is the “freshman's dream” (*a* + *b*)ᵖ = *a*ᵖ + *b*ᵖ, which is true modulo a prime.","notas":{"1":"First, that 5 is prime, in the form the theorems about `ZMod` ask for: a `Fact`.","2":"`norm_num` checks it.","3":"Three times *x*⁵ = *x*: (*a* + *b*)⁵ becomes *a* + *b*, *a*⁵ becomes *a* and *b*⁵ becomes *b*. That leaves *a* + *b* = *a* + *b*, and `rw` closes it."}},"archivo":"datos/trazas/15-congruences-5.json"}
 ```
 
 `have : Fact (Nat.Prime 5) := ⟨by norm_num⟩` puts into the context the fact that 5 is prime, in the `Fact` wrapper that the theorems about `ZMod` look for. From then on, you can use `ZMod.pow_card` with *p* = 5.

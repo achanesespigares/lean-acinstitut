@@ -16,7 +16,7 @@ title="Abre esta misma prueba en el editor de Lean en el navegador (live.lean-la
 > Modo predicción<⟹> Prediction mode<
 → paso · ← atrás · P reproducir · Inicio reiniciar · F proyectar · Esc salir⟹→ step · ← back · P play · Home restart · F present · Esc exit
 # ── Qué hace cada táctica (la frase sigue a su nombre: «intro n introduces…») ──
-"introduce lo que hay a la izquierda de la flecha como hipótesis, con el nombre que le das, y la meta pasa a ser lo de la derecha."⟹"introduces the variable of a ∀, or what's to the left of an arrow as a hypothesis, with the name you give it; the goal becomes the rest."
+"introduce lo que hay a la izquierda de la flecha como hipótesis, con el nombre que le das, y la meta pasa a ser lo de la derecha."⟹"introduces the variable of a ∀, or what's to the left of an arrow as a hypothesis, with the name you give it, and the rest becomes the goal."
 "introduce todas las hipótesis que puede."⟹"introduces all the hypotheses it can."
 "da exactamente la prueba de la meta: un término cuyo tipo es justo lo que se pide."⟹"gives exactly the proof of the goal: a term whose type is just what's asked for."
 "usa un resultado cuya conclusión encaja con la meta; lo que queda por demostrar son sus premisas."⟹"uses a result whose conclusion fits the goal; what's left to prove is its premises."
@@ -38,7 +38,7 @@ title="Abre esta misma prueba en el editor de Lean en el navegador (live.lean-la
 "separa los casos posibles de una hipótesis."⟹"separates the possible cases of a hypothesis."
 "desmonta una hipótesis en sus piezas: un «y» en dos hipótesis, un «o» en dos casos, un «existe» en el objeto y su propiedad."⟹"takes a hypothesis apart into its pieces: an “and” into two hypotheses, an “or” into two cases, a “there exists” into the object and its property."
 "desmonta una hipótesis en sus piezas y les pone nombre."⟹"takes a hypothesis apart into its pieces and names them."
-"da el testigo de un «existe»: la meta pasa a ser que ese valor cumple la propiedad."⟹"gives the witness of a “there exists”: now you have to prove that this value satisfies the property."
+"da el testigo de un «existe»: la meta pasa a ser que ese valor cumple la propiedad."⟹"gives the witness of a “there exists”: the new goal says that this value satisfies the property."
 "es intro con patrones: supone y, a la vez, desmonta lo que supone (un «y», un «o»…)."⟹"is intro with patterns: it assumes and, at the same time, takes apart what it assumes (an “and”, an “or”…)."
 "parte la prueba en dos casos: la condición se cumple, o no se cumple."⟹"splits the proof into two cases: the condition holds, or it doesn't."
 "elige demostrar el lado izquierdo del «o»."⟹"chooses to prove the left side of the “or”."

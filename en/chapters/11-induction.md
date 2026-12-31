@@ -32,7 +32,7 @@ How do you do an induction in Lean? What goals are left, and what is this “ind
 | Base | `zero` | the statement for *n* = 0 | nothing new |
 | Step | `succ` | the statement for *k* + 1 | the statement for *k*: the **induction hypothesis** |
 
-You work on each case with `case`, as in Chapter 4. `case` also gives names to what the case comes with: `case succ k ih =>` calls the number `k` and the induction hypothesis `ih` (its initials).
+You work on each case with `case`, as in Chapter 4, and you name what comes with it: `case succ k ih =>` calls the number `k` and the induction hypothesis `ih` (its initials).
 
 :::{important} The induction hypothesis isn't cheating
 In the step you don't assume what you want to prove. You assume the statement for one fixed *k* and prove it for *k* + 1. The trick in the step is always the same: write the *k* + 1 part so that the *k* part appears, and then use `ih`.

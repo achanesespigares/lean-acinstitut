@@ -41,8 +41,8 @@ const CIFRAS = { "27-rsa-7": [["302630", "292529"], ["705788091757", "2503917868
     if (pred.offsetParent) { q(".lm-reinicia").click(); pred.click(); q(".lm-sigue").click(); tapado = t(".lm-ahora") + " " + t(".lm-num"); pred.click(); }
     return { cab: t(".lm-cab") + " · " + t(".lm-idea") + " · " + t(".lm-teclas") + " · " + t(".lm-mandos") + " · " + [...el.querySelectorAll(".lm-barra, .lm-micro")].map(x => x.innerText).join(" · "), tapado, real: q(".lm-real").href, pasos };
   }, [base + raiz, d]);
-  // números que uno de los dos idiomas escribe con letras, leídos uno a uno
-  const LEIDOS = { "01-calculator-1": 2, "01-calculator-2": 5, "04-goals-panel-4": 2, "06-implication-3": 1 };
+  // frases en las que uno de los dos idiomas dice un número de más o lo escribe con letras, leídas una a una
+  const LEIDOS = { "01-calculator-1": [2, 5], "01-calculator-2": [5], "04-goals-panel-4": [2], "06-implication-3": [1], "12-divisibility-5": [9], "27-rsa-6": [17] };
   let todo = "", mal = 0, n = 0; const vistos = [], unicas = new Map();
   const aviso = t => { mal++; if (vistos.length < 80) vistos.push(t.slice(0, 520)); };
   const mira = (donde, s, ref) => {
@@ -62,7 +62,7 @@ const CIFRAS = { "27-rsa-7": [["302630", "292529"], ["705788091757", "2503917868
       if (a.pasos[k] && a.pasos[k].forma !== p.forma) aviso(`${nombre}, paso ${k}: no se pinta lo mismo que en español: ${a.pasos[k].forma} / ${p.forma}`);
       const cambia = s0 => (CIFRAS[nombre] || []).reduce((x, [u, v]) => x.split(u).join(v), s0);
       const [na, nb] = [cambia(a.pasos[k].narr), p.narr].map(s => (s.replace(/(\d)[ ,](?=\d{3}\b)/g, "$1").replace(/\b(one goal|una meta)\b/gi, "1").match(/\d+([.,]\d+)?/g) || []).map(x => x.replace(",", ".")).sort().join(" "));
-      if (na !== nb && LEIDOS[nombre] !== k) aviso(`${nombre}, paso ${k}: no dice los mismos números: ${na} / ${nb}: ${p.narr}`);
+      if (na !== nb && !(LEIDOS[nombre] || []).includes(k)) aviso(`${nombre}, paso ${k}: no dice los mismos números: ${na} / ${nb}: ${p.narr}`);
       mira(`${nombre}, paso ${k}`, [p.narr, p.panel, p.num, p.donde, p.con, p.atr, p.cuenta].join(" ¦ "));
       p.narr.split(/(?<=[.:?!]) /).forEach(f => unicas.set(f.replace(/\d+/g, "#"), (unicas.get(f) || 0) + 1));
     });

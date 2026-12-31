@@ -53,7 +53,7 @@ example (x y : ℕ) (hx : x = 3) (hy : y = 2 * x) : y = 6 := by
 ```
 
 ```{anywidget} ../widgets/metas.mjs
-{"config":{"titulo":"What you know and what you're missing","etiqueta":"context · ⊢ · goal","idea":"Before the first tactic, the panel copies the statement: the data and the hypotheses go above `⊢`, and what has to be proved goes after it.","notas":{"0":"`x y : ℕ`: two natural numbers. `hx` and `hy`: two hypotheses, with what they state. After `⊢`, the goal.","1":"`rw [hy]` changes `y` to `2 * x` in the goal. The context doesn't change.","2":"Now it changes `x` to `3`: that leaves `2 * 3 = 6`, which Lean checks by calculating. There are no goals left."}},"archivo":"datos/trazas/04-goals-panel-1.json"}
+{"config":{"titulo":"What you know and what you're missing","etiqueta":"context · ⊢ · goal","idea":"Before the first tactic, the panel copies the statement: the data and the hypotheses go above `⊢`, and what has to be proved goes after it.","notas":{"0":"`x y : ℕ`: two natural numbers. `hx` and `hy`: two hypotheses, with what they state. After `⊢`, the goal.","1":"`rw [hy]` changes `y` to `2 * x` in the goal. The context doesn't change.","2":"Now `rw [hx]` changes `x` to `3`: that leaves `2 * 3 = 6`, which Lean checks by calculating. There are no goals left."}},"archivo":"datos/trazas/04-goals-panel-1.json"}
 ```
 
 - Before the first tactic, the panel is the statement written vertically. The data `(x y : ℕ)` and the hypotheses `(hx : x = 3)` and `(hy : y = 2 * x)` move above the line. What comes after the last colon, `y = 6`, is the goal.
@@ -112,7 +112,7 @@ example (n : ℕ) (h : n = 4) : n > 3 ∧ n < 5 := by
 
 ### 4 · Adding what you know: `have` and `show`
 
-On the board, halfway through a proof, you write “first we show that *a* = 7”. In Lean, that's `have`.
+On the board, halfway through a proof, you write “first we prove that *a* = 7”. In Lean, that's `have`.
 
 ```lean
 import Mathlib
