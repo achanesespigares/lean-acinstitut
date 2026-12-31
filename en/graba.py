@@ -5,7 +5,7 @@
 
 Para volver a grabar con Lean hace falta Mathlib (unos 7 GB). Mientras no se haga, ningún resultado se escribe a mano:
 1. Cada programa en inglés tiene que ser el español pieza a pieza: solo cambian los nombres propios, los comentarios y
-   los textos entre comillas. El cambio de nombres tiene que ser uno a uno en cada programa (a un nombre español le toca
+   los textos entre comillas (y los números de CIFRAS). El cambio de nombres tiene que ser uno a uno en cada programa (a un nombre español le toca
    siempre el mismo inglés, dos no acaban en uno, y ninguno coincide con otro que ya estuviera), así que para Lean son el
    mismo programa: los nombres no cambian lo que se demuestra.
 2. A la grabación española se le cambian esos nombres y textos, y las columnas se vuelven a contar en el programa inglés.
@@ -24,6 +24,9 @@ PIEZA = re.compile(r"""(?P<com>--.*|/-.*?-/)|(?P<txt>"(?:[^"\\]|\\.)*")|(?P<nom>
 # Lean parte los renglones largos de una meta al llegar a 120 columnas y los de un mensaje, a 120: con nombres de otra longitud,
 # el corte podría caer en otro sitio. Se avisa si una línea con nombres cambiados pasa de aquí.
 ANCHO = 100
+# Los únicos números que cambian: el SOS del libro de Sage en inglés (sin Ñ, S = 29 y O = 25) y su cifrado con la misma llave.
+# Lean 4.36.0, sin Mathlib, acepta la cuenta nueva con decide +kernel: en/comprobaciones/lean.py la repite.
+CIFRAS = {"27-rsa-7": {"302630": "292529", "705788091757": "250391786898"}}
 
 
 def parejas():
@@ -57,9 +60,10 @@ def cambio(es, en, donde):
     if len(a) != len(b):
         i = next((i for i, (x, y) in enumerate(zip(a, b)) if x[0] != y[0] or x[0] == "otro" and x[1] != y[1]), min(len(a), len(b)))
         raise SystemExit(f"{donde}: no son las mismas piezas; la primera distinta: {a[i:i+3]} / {b[i:i+3]}")
+    cifras = CIFRAS.get(donde, {})
     nombres, textos = {}, {}
     for x, y in zip(a, b):
-        if x[0] != y[0] or x[0] in ("num", "otro") and x[1] != y[1]:
+        if x[0] != y[0] or x[0] in ("num", "otro") and cifras.get(x[1], x[1]) != y[1]:
             raise SystemExit(f"{donde}: «{x[1]}» en español, «{y[1]}» en inglés")
         if es.count("\n", 0, x[2]) != en.count("\n", 0, y[2]):
             raise SystemExit(f"{donde}: «{y[1]}» está en otra línea que en español")
@@ -70,7 +74,7 @@ def cambio(es, en, donde):
         raise SystemExit(f"{donde}: dos nombres distintos acaban siendo el mismo")
     if [l for l in es.split("\n") if not l.strip()] and [bool(l.strip()) for l in es.split("\n")] != [bool(l.strip()) for l in en.split("\n")]:
         raise SystemExit(f"{donde}: las líneas en blanco no están en el mismo sitio")
-    return {k: v for k, v in nombres.items() if k != v}, {k: v for k, v in textos.items() if k != v}
+    return {k: v for k, v in nombres.items() if k != v} | cifras, {k: v for k, v in textos.items() if k != v}
 
 
 def columnas(es, en):
@@ -103,7 +107,7 @@ def traduce(s, nombres, trozos, avisa=None):
         s = s.replace(k, v)
     # en los mensajes, Lean escribe los nombres entre comillas simples ('usa'), y la de cierre no es parte del nombre
     s = re.sub(r"'([^\W\d][\w₀-₉!?]*)'", lambda m: "'" + nombres.get(m[1], m[1]) + "'", s)
-    r = "".join(nombres.get(t, t) if g == "nom" else renombra(t, nombres) if g in ("com", "txt") else t for g, t, *_ in piezas(s))
+    r = "".join(nombres.get(t, t) if g in ("nom", "num") else renombra(t, nombres) if g in ("com", "txt") else t for g, t, *_ in piezas(s))
     if avisa and r != s:
         for l in r.split("\n"):
             if len(l) > ANCHO or re.match(r"\s", l):

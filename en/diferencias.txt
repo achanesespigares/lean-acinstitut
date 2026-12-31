@@ -13,3 +13,7 @@
 20-searching.md | texto | LeanSearch se usa «en inglés»: el aviso sobra. Y mul_le_mul_of_nonneg_right no lo encuentra exact? en ningún programa del libro: «exact? can find it for you».
 21-propositions-as-types.md | texto | «Una prueba de “existe” siempre lleva un ejemplo dentro» no vale con lógica clásica (capítulo 24): «built this way always has».
 23-automation.md | cifras | Corregidos dos errores del original: omega cierra metas desde el capítulo 4 (no el 11) y decide y simp salen antes del 5; y las «184 000» afirmaciones son «unas 180 000» en el capítulo 20.
+24-kernel.md | texto | Los dos teoremas del comprobador externo (four y big) se han vuelto a exportar y a comprobar aquí con leanexport y nanoda_bin de Lean 4.36.0: 52 declaraciones y el mismo aviso.
+26-exercise-maker.md | texto | «La regla de Barrow» → «the fundamental theorem of calculus»: en inglés no se llama Barrow. Y «Objetivo» → «Aim» en los proyectos, porque «goal» ya es la meta de Lean.
+27-rsa.md | cifras | Los mensajes son los del libro de Sage en inglés, que no tiene Ñ en el alfabeto: HELLO CLASS, LOCK (22251321, que vuelve como 1815) y SOS (292529, cifrado en 250391786898). El programa con el SOS nuevo se ha comprobado aquí con Lean.
+27-rsa.md | texto | «Funciona, sin explicación»: el reto 8 del libro de Sage sí lo explica a mano. «Termina el libro, y la colección»: hay más libros después; en inglés, solo el libro.
